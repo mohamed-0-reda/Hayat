@@ -679,3 +679,29 @@ img,svg{max-width:100%}
 .faq{margin:28px 0}.faq details{background:var(--card,#fff);border-radius:16px;padding:16px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .danger-ghost{color:#b91c1c}
 @media(max-width:500px){.auth-card{padding:24px 18px}}
+
+/* Responsive fix 2026-12-22: chips off doctor face, readable stats */
+.hero.lux{max-width:none}
+.feat-chips{top:auto;bottom:64px;inset-inline:10px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
+.feat-chips span{font-size:12.5px;padding:7px 11px;white-space:nowrap}
+.fc1{top:-16px;inset-inline-start:auto;inset-inline-end:14px}
+.fc2{bottom:118px;inset-inline-end:auto;inset-inline-start:-14px}
+.fc3{bottom:-16px;inset-inline-start:auto;inset-inline-end:18px}
+.showcase-stats span{color:#3d5c55!important;font-weight:600}
+.hero-visual{margin-block:18px}
+@media(max-width:860px){
+ .hero-visual{order:0;width:100%;max-width:420px;margin-inline:auto}
+ .feat-chips{bottom:58px}
+ .fc2{inset-inline-start:2px;bottom:104px}
+ .fc1{inset-inline-end:2px}
+ .fc3{inset-inline-end:8px}
+ .hero-grid{gap:18px}
+}
+@media(max-width:500px){
+ .hero.lux h1{font-size:34px}
+ .feat-chips span{font-size:11px;padding:6px 9px}
+ .float-chip{font-size:11.5px;padding:8px 11px}
+ .hero-photo-wrap,.hero-photo{min-height:300px}
+ .showcase-stats b{font-size:21px}
+}
+@media(max-width:360px){.fc2{display:flex}.feat-chips span:nth-child(2){display:none}}
