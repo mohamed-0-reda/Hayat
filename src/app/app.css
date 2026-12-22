@@ -1431,3 +1431,25 @@ html,body{overflow-x:clip}
 .lux-wrap{overflow-x:clip}
 .marquee-wrap,.marquee-viewport,.steps,.join-doc,.faq,.donate-banner,.spec-tiles{width:100%!important;max-width:100%!important;box-sizing:border-box}
 .marquee-viewport{overflow:hidden!important}
+
+/* ===== Doctor carousel snap alignment 2026-12-23 =====
+   Stepped one-card advance (JS index) instead of continuous marquee, so the
+   track always rests flush with the 1100px container edges: exactly 3 whole
+   cards on desktop, 2 on tablet, 1 on mobile — never a partial sliver. */
+.marquee-viewport{display:block!important;container-type:inline-size;overflow:hidden!important;
+  -webkit-mask-image:none!important;mask-image:none!important;padding:18px 0 30px}
+.marquee-track{animation:none!important;
+  transform:translateX(calc(var(--rail-index,0) * -100% / var(--rail-total,2)));
+  transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.marquee-viewport.no-snap .marquee-track{transition:none!important}
+.marquee-set{gap:20px;padding-inline-end:20px}
+.marquee-set .lux-card{flex:0 0 calc((100cqw - 40px) / 3)!important;max-width:calc((100cqw - 40px) / 3)}
+.marquee-set .lux-card:hover{transform:translateY(-8px)}
+@media(max-width:900px){
+  .marquee-set .lux-card{flex-basis:calc((100cqw - 20px) / 2)!important;max-width:calc((100cqw - 20px) / 2)}
+}
+@media(max-width:640px){
+  .marquee-set{gap:14px;padding-inline-end:14px}
+  .marquee-set .lux-card{flex-basis:100cqw!important;max-width:100cqw}
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{transition:none!important}}

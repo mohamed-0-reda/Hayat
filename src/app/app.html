@@ -106,7 +106,7 @@
   <div class="marquee-wrap">
   <button class="marquee-arrow arrow-start" (click)="scrollRail(1)" [attr.aria-label]="lang()==='ar'?'حرّك الدكاترة لليمين':'Move doctors right'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <button class="marquee-arrow arrow-end" (click)="scrollRail(-1)" [attr.aria-label]="lang()==='ar'?'حرّك الدكاترة لليسار':'Move doctors left'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-  <div class="doc-rail marquee-viewport" id="docRail" [class.reverse]="railReverse()" [class.boost]="railBoost()" (touchstart)="railTouchStart($event)" (touchend)="railTouchEnd($event)"><div class="marquee-track" [style.animation-duration.s]="doctors().length*7">
+  <div class="doc-rail marquee-viewport" id="docRail" [class.no-snap]="railSnap()" (mouseenter)="railPaused.set(true)" (mouseleave)="railPaused.set(false)" (focusin)="railPaused.set(true)" (focusout)="railPaused.set(false)" (touchstart)="railTouchStart($event)" (touchend)="railTouchEnd($event)"><div class="marquee-track" [style.--rail-index]="railDisplayIndex()" [style.--rail-total]="doctors().length*2||1">
   @for(copy of [0,1];track copy){<div class="marquee-set" [attr.aria-hidden]="copy===1?true:null">
   @for(d of doctors();track d.id;let i=$index){
     <article class="card lux-card card-in" [style.animation-delay.ms]="i*70">

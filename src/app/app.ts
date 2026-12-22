@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, HostListener, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, HostListener, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AREAS, EGYPT_GOVERNORATES, DOCTORS, REPORTS, SPEC_IMG, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
 
@@ -133,7 +133,7 @@ const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kh
 const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'قلب':'Cardiology','أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
 
 @Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
-export class App implements AfterViewInit {
+export class App implements AfterViewInit, OnDestroy {
   areas = AREAS; governorates = EGYPT_GOVERNORATES; quickAreas=['شبرا الخيمة','القاهرة','الجيزة','الإسكندرية','المنصورة','طنطا']; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
@@ -149,7 +149,7 @@ export class App implements AfterViewInit {
   joinForm=signal<any>({name:'',specialty:'باطنة',area:'شبرا الخيمة',phone:'',note:''}); joinDone=signal(false);
   userEmail = signal(this.savedSession?.email || '');
   userName = signal(this.savedSession?.name || '');
-  toast = signal(''); railReverse=signal(false); railBoost=signal(false); private railBoostT:any=null; triageResult = signal<any>(null); emergency = signal(false);
+  toast = signal(''); railIndex=signal(0); railSnap=signal(false); railPaused=signal(false); private railDir=1; private railTimer:any=null; private railAnimating=false; triageResult = signal<any>(null); emergency = signal(false);
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
   donateAmount = signal(100); donateMethod = signal('instapay'); donorName=signal(''); donorPhone=signal(''); donorEmail=signal(''); donorAnon=signal(false); donatePurpose=signal('visit'); donateProcessing=signal(false); lastDonation=signal<any>(null); donations=signal<any[]>(JSON.parse(localStorage.getItem('hayat-donations')||'[]'));
@@ -205,7 +205,25 @@ export class App implements AfterViewInit {
       document.getElementById('doctors')?.scrollIntoView({behavior:'smooth'});
     },()=>{ this.locating.set(false); this.showToast(this.t('locateFail')); },{timeout:10000,maximumAge:300000});
   }
-  scrollRail(dir:number){this.railReverse.set(dir>0);this.railBoost.set(true);clearTimeout(this.railBoostT);this.railBoostT=setTimeout(()=>this.railBoost.set(false),1600);}
+  railDisplayIndex=computed(()=>Math.min(this.railIndex(),this.doctors().length));
+  private railStep(step:number){
+    const n=this.doctors().length;
+    if(n<=1||this.railAnimating)return;
+    const next=this.railIndex()+step;
+    const move=(i:number)=>{this.railAnimating=true;this.railIndex.set(i);setTimeout(()=>this.railAnimating=false,780);};
+    if(next>n||next<0){
+      // Seamless wrap: jump (no transition) to the identical duplicate set, then slide one card.
+      this.railSnap.set(true);this.railIndex.set(next>n?0:n);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{this.railSnap.set(false);requestAnimationFrame(()=>move(next>n?1:n-1));}));
+    }else move(next);
+  }
+  scrollRail(dir:number){this.railDir=dir>0?-1:1;this.railStep(this.railDir);this.startRailTimer();}
+  private startRailTimer(){
+    clearInterval(this.railTimer);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    this.railTimer=setInterval(()=>{if(!this.railPaused()&&!document.hidden&&this.view()==='home')this.railStep(this.railDir);},3400);
+  }
+  ngOnDestroy(){clearInterval(this.railTimer);}
   private railTouchX:number|null=null;
   railTouchStart(e:TouchEvent){this.railTouchX=e.changedTouches[0]?.clientX??null;}
   railTouchEnd(e:TouchEvent){if(this.railTouchX===null)return;const dx=(e.changedTouches[0]?.clientX??this.railTouchX)-this.railTouchX;this.railTouchX=null;if(Math.abs(dx)>42)this.scrollRail(dx>0?1:-1);}
@@ -342,7 +360,7 @@ export class App implements AfterViewInit {
   openAuth(mode:'login'|'register'){ this.switchAuth(mode); this.go('auth'); setTimeout(()=>this.renderTurnstile(),80); }
   logout(){ localStorage.removeItem('hayat-session'); sessionStorage.removeItem('hayat-session');
     this.loggedIn.set(false); this.role.set('patient'); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
-  ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),3300); }
+  ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); this.startRailTimer(); setTimeout(()=>this.showIntro.set(false),3300); }
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
       [0,.28].forEach((d,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=i?55:65;
