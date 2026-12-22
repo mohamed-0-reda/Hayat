@@ -705,3 +705,11 @@ img,svg{max-width:100%}
  .showcase-stats b{font-size:21px}
 }
 @media(max-width:360px){.fc2{display:flex}.feat-chips span:nth-child(2){display:none}}
+.spec-ic2 svg{width:26px;height:26px}
+.spec-tile:hover .spec-ic2 svg{transform:scale(1.12) rotate(-3deg)}
+.spec-ic2 svg{transition:transform .25s}
+
+/* Loading pulse extends full screen width at every size */
+.intro-stage{width:100vw;max-width:none}
+.intro-wide{width:100vw;left:50%}
+@keyframes introWide{0%,55%{opacity:1;width:100vw}82%,100%{opacity:0;width:18vw}}
