@@ -16,6 +16,7 @@
 
 <div class="scroll-progress" [style.width.%]="scrollPct()"></div>
 <div class="main">
+<datalist id="egypt-areas">@for(g of governorates;track g.gov){@for(a of g.areas;track a){<option [value]="a" [label]="g.gov"></option>}}</datalist>
 <header class="top">
   <div class="brand"><img class="logo" src="logo.svg" alt="Hayat حياة" width="44" height="44"><div><b>Hayat <span>· حياة</span></b><small>{{t('tagline')}}</small></div></div>
   
@@ -73,7 +74,12 @@
     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> {{t('trustVerified')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> {{t('trustFast')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('trustReports')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('trustDonate')}}</span>
   </div>
   <div class="panel lux-panel">
-    <div class="areas"><button class="locate-btn" [disabled]="locating()" (click)="locate()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>{{locating()?t('locating'):t('locate')}}</button>@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
+    <div class="area-picker">
+      <label class="area-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>
+      <input list="egypt-areas" [placeholder]="lang()==='ar'?'حدد منطقتك يدويًا — اكتب واختار من كل مناطق مصر':'Pick your area manually — type to search all Egypt'" [ngModel]="area()" (ngModelChange)="pickArea($event)"></label>
+      <button class="locate-btn" [disabled]="locating()" (click)="locate()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>{{locating()?t('locating'):t('locate')}}</button>
+    </div>
+    <div class="areas quick-areas">@for(a of quickAreas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)">{{areaName(a)}}</button>}</div>
     <p class="locate-privacy">{{t('locatePrivacy')}}</p>
     <div class="search">
       <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
@@ -151,7 +157,7 @@
       <label class="auth-field"><span>{{lang()==='ar'?'الاسم':'Name'}}</span><input [placeholder]="lang()==='ar'?'د. ...':'Dr. ...'" [ngModel]="joinForm().name" (ngModelChange)="setJoin('name',$event)"></label>
       <div class="auth-row">
         <label class="auth-field"><span>{{lang()==='ar'?'التخصص':'Specialty'}}</span><select [ngModel]="joinForm().specialty" (ngModelChange)="setJoin('specialty',$event)">@for(sp of specialties.slice(1);track sp){<option [value]="sp">{{specName(sp)}}</option>}</select></label>
-        <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><select [ngModel]="joinForm().area" (ngModelChange)="setJoin('area',$event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
+        <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><input list="egypt-areas" [placeholder]="lang()==='ar'?'اكتب منطقتك واختارها':'Type and pick your area'" [ngModel]="joinForm().area" (ngModelChange)="setJoin('area',$event)"></label>
       </div>
       <label class="auth-field"><span>{{t('phone')}}</span><input placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel" maxlength="11" [ngModel]="joinForm().phone" (ngModelChange)="setJoin('phone',$event.replace(/[^0-9]/g,''))"></label>
       <label class="auth-field"><span>{{lang()==='ar'?'ملحوظة التوثيق (كارنيه النقابة)':'Verification note (syndicate card)'}}</span><input [placeholder]="lang()==='ar'?'مثال: معايا كارنيه النقابة وجاهز أبعته':'e.g. I have my syndicate card ready'" [ngModel]="joinForm().note" (ngModelChange)="setJoin('note',$event)"></label>
@@ -287,7 +293,7 @@
   <label class="auth-field"><span>{{lang()==='ar'?'اسم الدكتور':'Doctor name'}}</span><input placeholder="د. ..." [ngModel]="docForm().name" (ngModelChange)="setDoc('name',$event)"></label>
   <div class="auth-row">
     <label class="auth-field"><span>{{lang()==='ar'?'التخصص':'Specialty'}}</span><select [ngModel]="docForm().specialty" (ngModelChange)="setDoc('specialty',$event)">@for(sp of specialties.slice(1);track sp){<option [value]="sp">{{specName(sp)}}</option>}</select></label>
-    <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><select [ngModel]="docForm().area" (ngModelChange)="setDoc('area',$event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
+    <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><input list="egypt-areas" [placeholder]="lang()==='ar'?'اكتب المنطقة واختارها':'Type and pick area'" [ngModel]="docForm().area" (ngModelChange)="setDoc('area',$event)"></label>
   </div>
   <div class="auth-row">
     <label class="auth-field"><span>{{lang()==='ar'?'سعر الكشف (ج)':'Fee (EGP)'}}</span><input type="number" min="1" inputmode="numeric" placeholder="250" [ngModel]="docForm().fee" (ngModelChange)="setDoc('fee',$event)"></label>
@@ -434,7 +440,7 @@
               <button type="button" [class.on]="authGender()==='أنثى'" (click)="authGender.set('أنثى')">{{lang()==='ar'?'أنثى':'Female'}}</button>
             </div></div>
           <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span>
-          <select [ngModel]="authArea()" (ngModelChange)="authArea.set($event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
+          <input list="egypt-areas" [placeholder]="lang()==='ar'?'اكتب منطقتك واختارها':'Type and pick your area'" [ngModel]="authArea()" (ngModelChange)="authArea.set($event)"></label>
         </div>
       }
       <label class="auth-field"><span>{{authMode()==='login'?(lang()==='ar'?'الإيميل أو اسم المستخدم':'Email or username'):(lang()==='ar'?'الإيميل':'Email')}}</span>

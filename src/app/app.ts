@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, computed, HostListener, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AREAS, DOCTORS, REPORTS, SPEC_IMG, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
+import { AREAS, EGYPT_GOVERNORATES, DOCTORS, REPORTS, SPEC_IMG, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
 
 type Lang = 'ar' | 'en';
 type Theme = 'light' | 'dark';
@@ -134,7 +134,7 @@ const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Inte
 
 @Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
 export class App implements AfterViewInit {
-  areas = AREAS; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
+  areas = AREAS; governorates = EGYPT_GOVERNORATES; quickAreas=['شبرا الخيمة','القاهرة','الجيزة','الإسكندرية','المنصورة','طنطا']; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
@@ -189,6 +189,7 @@ export class App implements AfterViewInit {
     if (this.query()) list = list.filter(d => d.name.includes(this.query()) || d.specialty.includes(this.query()));
     return [...list].sort((a, b) => this.sort() === 'fee' ? a.fee - b.fee : b.rating - a.rating);
   });
+  pickArea(a:string){ const v=a.trim(); if(this.areas.includes(v)) this.setArea(v); }
   setArea(a: string) { this.area.set(a); this.widened.set(false); localStorage.setItem('hayat-area',a); }
   locate(){
     if(!navigator.geolocation){ this.showToast(this.t('locateFail')); return; }
@@ -281,6 +282,7 @@ export class App implements AfterViewInit {
   resetDocForm(){ this.editingId.set(null); this.docForm.set({name:'',specialty:'باطنة',area:'شبرا الخيمة',district:'',fee:'',exp:'',bio:'',phone:'',photo:''}); }
   editDoctor(d:any){ this.editingId.set(d.id); this.docForm.set({name:d.name,specialty:d.specialty,area:d.area,district:d.district||'',fee:d.fee,exp:d.exp||'',bio:d.bio||'',phone:d.phone||'',photo:d.photo||''}); document.getElementById('admin-doc-form')?.scrollIntoView({behavior:'smooth'}); }
   saveDoctor(){ const f=this.docForm(), ar=this.lang()==='ar';
+    if(!this.areas.includes(f.area)){ this.showToast(ar?'اختار منطقة صح من القائمة':'Pick a valid area from the list'); return; }
     if(!f.name?.trim()||!(Number(f.fee)>0)){ this.showToast(ar?'اكتب اسم الدكتور وسعر الكشف':'Enter doctor name and fee'); return; }
     if(f.phone&&!/^01\d{9}$/.test(f.phone.trim())){ this.showToast(this.t('needPhone')); return; }
     const base:any={name:f.name.trim(),specialty:f.specialty,area:f.area,district:f.district?.trim()||f.area,fee:Number(f.fee),exp:f.exp?.trim()||(ar?'خبرة موثقة':'Verified experience'),bio:f.bio?.trim()||'',phone:f.phone?.trim()||'',photo:f.photo?.trim()||'doctors/doc1.svg',verified:true};
@@ -293,6 +295,7 @@ export class App implements AfterViewInit {
     this.allDoctors.update(ds=>ds.filter(x=>x.id!==d.id)); this.saveDoctors(); this.showToast(this.lang()==='ar'?'اتحذف الدكتور':'Doctor deleted'); }
   toggleHideDoctor(d:any){ this.allDoctors.update(ds=>ds.map(x=>x.id===d.id?{...x,hidden:!(x as any).hidden}:x)); this.saveDoctors(); }
   submitJoin(){ const f=this.joinForm(), ar=this.lang()==='ar';
+    if(!this.areas.includes(f.area)){ this.showToast(ar?'اختار منطقة صح من القائمة':'Pick a valid area from the list'); return; }
     if(!f.name?.trim()){ this.showToast(ar?'اكتب اسمك':'Enter your name'); return; }
     if(!/^01\d{9}$/.test((f.phone||'').trim())){ this.showToast(this.t('needPhone')); return; }
     const req={id:Date.now(),...f,name:f.name.trim(),phone:f.phone.trim(),date:new Date().toISOString(),status:'pending'};
