@@ -1284,3 +1284,8 @@ html[data-theme="dark"] .area-search{background:#0a2530;color:#9fc6bd}html[data-
 .chips button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,119,182,.22)}
 .chips button.on{box-shadow:0 8px 18px rgba(0,150,136,.35)}
 .chips button:focus-visible{outline:2px solid #2EE6A8;outline-offset:2px}
+
+/* Container: comfortable side margins, never edge-to-edge on desktop */
+:root{--shell:1240px;--shell-gutter:96px}
+@media(max-width:1100px){:root{--shell-gutter:48px}}
+@media(max-width:640px){:root{--shell-gutter:24px}}
