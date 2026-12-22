@@ -348,12 +348,47 @@
 </section>}
 
 @if(view()==='auth'){
-<section class="wrap page auth-page"><div class="auth-card"><span class="auth-logo" role="img" aria-label="Hayat"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="authBar" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2EE6A8"/><stop offset=".45" stop-color="#009688"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#07181C"/><rect x="140" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><rect x="300" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><path d="M96 256h92l34-84 58 168 38-84h98" fill="none" stroke="#2EE6A8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>{{t('authT')}}</h2><p class="demo">{{t('slogan2')}}</p>
-<input [placeholder]="t('phone')" inputmode="tel" autocomplete="tel" [ngModel]="authPhone()" (ngModelChange)="authPhone.set($event)">
-@if(!otpSent()){<button class="primary big" (click)="sendOtp()">{{t('otpSend')}}</button>}@else{
-<input [placeholder]="t('otpCode')" inputmode="numeric" autocomplete="one-time-code" [ngModel]="otp()" (ngModelChange)="otp.set($event)">
-<button class="primary big" (click)="verifyOtp()">{{t('otpVerify')}}</button>}
-<button class="ghost" (click)="go('home')">{{t('cancel')}}</button></div></section>}
+<section class="wrap page auth-page">
+  <div class="auth-shell">
+    <aside class="auth-side">
+      <img src="doctors/hero-doctor.svg" alt="">
+      <div class="auth-side-copy"><b>Hayat · حياة</b><h3>{{lang()==='ar'?'دكتورك الصح، في منطقتك':'Your right doctor, in your area'}}</h3>
+      <p>{{lang()==='ar'?'احجز وتابع تقاريرك وروشتاتك من مكان واحد، بأمان وخصوصية.':'Book and follow your reports and prescriptions in one safe, private place.'}}</p></div>
+    </aside>
+    <div class="auth-card">
+      <span class="auth-logo" role="img" aria-label="Hayat"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="authBar" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2EE6A8"/><stop offset=".45" stop-color="#009688"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#07181C"/><rect x="140" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><rect x="300" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><path d="M96 256h92l34-84 58 168 38-84h98" fill="none" stroke="#2EE6A8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="auth-tabs" role="tablist">
+        <button [class.on]="authMode()==='login'" (click)="authMode.set('login');changePhone()">{{lang()==='ar'?'تسجيل الدخول':'Log in'}}</button>
+        <button [class.on]="authMode()==='register'" (click)="authMode.set('register');changePhone()">{{lang()==='ar'?'إنشاء حساب':'Create account'}}</button>
+      </div>
+      <h2>{{authMode()==='login'?t('authT'):(lang()==='ar'?'اعمل حسابك في حياة':'Create your Hayat account')}}</h2>
+      <p class="demo">{{t('slogan2')}}</p>
+      @if(authError()){<p class="auth-error" role="alert">{{authError()}}</p>}
+      @if(!otpSent()){
+        @if(authMode()==='register'){<label class="auth-field"><span>{{lang()==='ar'?'الاسم الكامل':'Full name'}}</span>
+        <input [placeholder]="lang()==='ar'?'مثال: محمد رضا':'e.g. Mohamed Reda'" autocomplete="name" [ngModel]="authName()" (ngModelChange)="authName.set($event)"></label>}
+        <label class="auth-field"><span>{{t('phone')}}</span>
+        <input [placeholder]="'01xxxxxxxxx'" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11"
+          [ngModel]="authPhone()" (ngModelChange)="authPhone.set($event.replace(/[^0-9]/g,''))" (keyup.enter)="sendOtp()"></label>
+        <button class="primary big" (click)="sendOtp()">{{t('otpSend')}}</button>
+        <p class="auth-note">{{lang()==='ar'?'هنبعت كود تحقق من 4 أرقام على موبايلك. في النسخة التجريبية الكود هيظهر هنا.':'We send a 4-digit code to your mobile. In this demo the code appears here.'}}</p>
+      }@else{
+        <p class="auth-sent">{{lang()==='ar'?'بعتنا الكود لـ':'Code sent to'}} <b dir="ltr">{{authPhone()}}</b>
+          <button class="link-btn" (click)="changePhone()">{{lang()==='ar'?'غيّر الرقم':'Change number'}}</button></p>
+        <div class="demo-code"><span>{{lang()==='ar'?'كود تجريبي (للعرض بس)':'Demo code (preview only)'}}</span><b dir="ltr">{{demoCode()}}</b></div>
+        <label class="auth-field"><span>{{t('otpCode')}}</span>
+        <input class="otp-input" placeholder="• • • •" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="4"
+          [ngModel]="otp()" (ngModelChange)="otp.set($event.replace(/[^0-9]/g,''))" (keyup.enter)="verifyOtp()"></label>
+        <button class="primary big" (click)="verifyOtp()">{{t('otpVerify')}}</button>
+        <p class="auth-note">
+          @if(otpTimer()>0){{{lang()==='ar'?'تقدر تطلب كود جديد بعد':'You can request a new code in'}} <b>{{otpTimer()}}</b> {{lang()==='ar'?'ثانية':'s'}}}
+          @else{<button class="link-btn" (click)="resendOtp()">{{lang()==='ar'?'ابعت الكود تاني':'Resend code'}}</button>}
+        </p>
+      }
+      <button class="ghost" (click)="go('home')">{{t('cancel')}}</button>
+    </div>
+  </div>
+</section>}
 @if(view()==='success'&&lastBooking()){
 <section class="wrap page success-page">
   <div class="success-card"><span class="success-big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>

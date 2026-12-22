@@ -138,7 +138,7 @@ export class App implements AfterViewInit {
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
-  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); online=signal(navigator.onLine);
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); private otpInt:any=null; online=signal(navigator.onLine);
   toast = signal(''); triageResult = signal<any>(null); emergency = signal(false);
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
@@ -201,8 +201,27 @@ export class App implements AfterViewInit {
     const bk={doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
-  sendOtp(){ if(!/^01\d{9}$/.test(this.authPhone().trim())){this.showToast(this.t('needPhone'));return;} this.otpSent.set(true); this.showToast(this.t('otpCode')); }
-  verifyOtp(){ if(!/^\d{4}$/.test(this.otp().trim())){this.showToast(this.t('otpCode'));return;} localStorage.setItem('hayat-user',this.authPhone()); this.go('patient'); }
+  sendOtp(){
+    this.authError.set('');
+    if(this.authMode()==='register'&&this.authName().trim().length<3){this.authError.set(this.lang()==='ar'?'اكتب اسمك الكامل (3 حروف على الأقل)':'Enter your full name (at least 3 characters)');return;}
+    if(!/^01\d{9}$/.test(this.authPhone().trim())){this.authError.set(this.t('needPhone'));return;}
+    this.demoCode.set(String(Math.floor(1000+Math.random()*9000)));
+    this.otp.set(''); this.otpSent.set(true); this.startOtpTimer();
+    this.showToast(this.lang()==='ar'?'اتولّد كود تجريبي — شوفه تحت':'Demo code generated — see it below');
+  }
+  startOtpTimer(){ clearInterval(this.otpInt); this.otpTimer.set(30);
+    this.otpInt=setInterval(()=>{ const v=this.otpTimer()-1; this.otpTimer.set(Math.max(0,v)); if(v<=0)clearInterval(this.otpInt); },1000); }
+  resendOtp(){ if(this.otpTimer()>0)return; this.sendOtp(); }
+  changePhone(){ this.otpSent.set(false); this.otp.set(''); this.demoCode.set(''); this.authError.set(''); clearInterval(this.otpInt); this.otpTimer.set(0); }
+  verifyOtp(){
+    if(!/^\d{4}$/.test(this.otp().trim())){this.authError.set(this.lang()==='ar'?'الكود 4 أرقام':'The code is 4 digits');return;}
+    if(this.otp().trim()!==this.demoCode()){this.authError.set(this.lang()==='ar'?'الكود غلط — جرّب الكود التجريبي الظاهر تحت':'Wrong code — use the demo code shown below');return;}
+    clearInterval(this.otpInt);
+    localStorage.setItem('hayat-user',this.authPhone());
+    if(this.authMode()==='register')localStorage.setItem('hayat-user-name',this.authName().trim());
+    this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
+    this.go('patient');
+  }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
   donate() {
     const amt=Number(this.donateAmount());
