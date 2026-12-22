@@ -841,3 +841,6 @@ html[data-theme="dark"] .top nav button:hover{background:rgba(46,230,168,.14);co
 html[data-theme="dark"] .top .pref{background:rgba(255,255,255,.08);color:#eaf6f8;border-color:rgba(46,230,168,.3)}
 @media(max-width:860px){.hero.lux{margin-top:-82px;padding-top:112px}}
 @media(max-width:500px){.top{top:10px;margin-top:10px}.hero.lux{margin-top:-78px;padding-top:104px;border-radius:28px}}
+
+/* Doctor cards: entrance animation on render, never hidden after search/filter */
+.card-in{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}

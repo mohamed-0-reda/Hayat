@@ -211,10 +211,15 @@ export class App implements AfterViewInit {
       g.gain.setValueAtTime(.0001,t0+.55); g.gain.exponentialRampToValueAtTime(.06,t0+.62); g.gain.exponentialRampToValueAtTime(.0001,t0+1.1);
       o.connect(g).connect(ctx.destination); o.start(t0+.55); o.stop(t0+1.15);
     }catch(e){} }
+  private revealIo?: IntersectionObserver;
   observeReveals(){
-    const els=document.querySelectorAll('.reveal:not(.in)');
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-    els.forEach(el=>io.observe(el));
+    if(!this.revealIo){
+      this.revealIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');this.revealIo?.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px 60px 0px'});
+      // Any reveal element added later (search/filter/view change) gets observed automatically
+      new MutationObserver(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>this.revealIo?.observe(el)))
+        .observe(document.body,{childList:true,subtree:true});
+    }
+    document.querySelectorAll('.reveal:not(.in)').forEach(el=>this.revealIo?.observe(el));
   }
   animateCounters(){
     const t0=performance.now(), dur=1400;

@@ -92,7 +92,7 @@
   @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
   <div class="grid">
   @for(d of doctors();track d.id;let i=$index){
-    <article class="card lux-card reveal" [style.animation-delay.ms]="i*70">
+    <article class="card lux-card card-in" [style.animation-delay.ms]="i*70">
       <div class="portrait photo-portrait"><img [src]="d.photo" [alt]="d.name" loading="lazy">
         <span class="avail-pill"><span class="live-dot"></span>{{t('availToday')}}</span>
         <span class="demo-photo">{{lang()==='ar'?'صورة تجريبية':'Demo photo'}}</span>
