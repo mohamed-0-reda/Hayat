@@ -64,7 +64,8 @@
     </div>
   </div>
   <div class="panel lux-panel">
-    <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
+    <div class="areas"><button class="locate-btn" [disabled]="locating()" (click)="locate()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>{{locating()?t('locating'):t('locate')}}</button>@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
+    <p class="locate-privacy">{{t('locatePrivacy')}}</p>
     <div class="search">
       <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
       <input [placeholder]="t('searchPh')" [ngModel]="query()" (ngModelChange)="query.set($event)">@if(query()){<button class="clear-q" (click)="query.set('')" aria-label="Clear">×</button>}</label>

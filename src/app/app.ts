@@ -130,7 +130,7 @@ const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Inte
 export class App implements AfterViewInit {
   areas = AREAS; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
-  area = signal('شبرا الخيمة'); widened = signal(false);
+  area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
   selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); online=signal(navigator.onLine);
   toast = signal(''); triageResult = signal<any>(null); emergency = signal(false);
@@ -173,7 +173,21 @@ export class App implements AfterViewInit {
     if (this.query()) list = list.filter(d => d.name.includes(this.query()) || d.specialty.includes(this.query()));
     return [...list].sort((a, b) => this.sort() === 'fee' ? a.fee - b.fee : b.rating - a.rating);
   });
-  setArea(a: string) { this.area.set(a); this.widened.set(false); }
+  setArea(a: string) { this.area.set(a); this.widened.set(false); localStorage.setItem('hayat-area',a); }
+  locate(){
+    if(!navigator.geolocation){ this.showToast(this.t('locateFail')); return; }
+    this.locating.set(true);
+    const centers:[string,number,number][]=[['شبرا الخيمة',30.125,31.243],['قليوب',30.179,31.205],['بنها',30.466,31.184],['القاهرة',30.044,31.236]];
+    navigator.geolocation.getCurrentPosition(pos=>{
+      this.locating.set(false);
+      const {latitude:la,longitude:lo}=pos.coords;
+      const dist=(a:number,b:number)=>{const R=6371,dLa=(a-la)*Math.PI/180,dLo=(b-lo)*Math.PI/180;const h=Math.sin(dLa/2)**2+Math.cos(la*Math.PI/180)*Math.cos(a*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+      const nearest=centers.map(c=>[c[0],dist(c[1],c[2])] as [string,number]).sort((x,y)=>x[1]-y[1])[0];
+      this.setArea(nearest[0]);
+      this.showToast(this.t('located')+' '+this.areaName(nearest[0])+' · '+nearest[1].toFixed(1)+' km');
+      document.getElementById('doctors')?.scrollIntoView({behavior:'smooth'});
+    },()=>{ this.locating.set(false); this.showToast(this.t('locateFail')); },{timeout:10000,maximumAge:300000});
+  }
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
     if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
