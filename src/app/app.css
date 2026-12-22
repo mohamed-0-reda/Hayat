@@ -1272,3 +1272,8 @@ html[dir="ltr"] .marquee-set{direction:ltr}
 .quick-areas{margin-top:12px}
 html[data-theme="dark"] .area-search{background:#0a2530;color:#9fc6bd}html[data-theme="dark"] .area-search input{color:#eaf6f8}
 @media(max-width:500px){.area-picker .locate-btn{flex:1;justify-content:center}}
+
+/* Password eye never overlaps text (input is LTR inside RTL page) */
+.pw-wrap{direction:ltr}
+.pw-wrap input{padding-left:18px!important;padding-right:60px!important;text-align:left}
+.pw-eye{left:auto!important;right:6px!important;inset-inline-end:auto!important}
