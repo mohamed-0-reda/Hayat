@@ -126,7 +126,7 @@ const STR: Record<string, { ar: string; en: string }> = {
   successT:{ar:'تم حجز موعدك بنجاح',en:'Your appointment is booked'},
   successP:{ar:'هنبعتلك تأكيد واتساب قبل المعاد.',en:'We will send a WhatsApp confirmation before your visit.'},
   account:{ar:'حسابي',en:'My account'},heroBig1:{ar:'حياة أفضل..',en:'A better life..'},heroBig2:{ar:'لصحة أجمل',en:'for better health'},heroPlatform:{ar:'منصة حياة تجمع بين الرعاية الطبية الحديثة والدعم المجتمعي في مكان واحد',en:'Hayat combines modern medical care and community support in one place'},explore:{ar:'استكشف المنصة',en:'Explore platform'},feat1:{ar:'رعاية طبية متقدمة',en:'Advanced medical care'},feat2:{ar:'دعم مجتمعي حقيقي',en:'Real community support'},feat3:{ar:'أمان وخصوصية تامة',en:'Full safety & privacy'},slogan2:{ar:'صحتك .. مسؤوليتنا',en:'Your health.. our responsibility'},chooseTime:{ar:'اختر الموعد المناسب',en:'Choose the right time'},dec2026:{ar:'ديسمبر 2026',en:'December 2026'},aboutDoc:{ar:'نبذة عن الدكتور',en:'About the doctor'},addFav:{ar:'أضف للمفضلة',en:'Add to favorites'},tabs:{ar:'المواعيد · الخبرة · التقييمات',en:'Times · Experience · Reviews'},welcome:{ar:'مرحبًا محمد رضا',en:'Welcome Mohamed Reda'},welcomeP:{ar:'نتمنى لك دوام الصحة والعافية',en:'Wishing you lasting health'},donateBalance:{ar:'رصيد التبرعات',en:'Donation balance'},reportsCount:{ar:'التقارير الطبية',en:'Medical reports'},nextAppt:{ar:'موعد قادم',en:'Next appointment'},apptDetails:{ar:'تفاصيل الموعد',en:'Appointment details'},donationsT:{ar:'التبرعات',en:'Donations'},donationsP:{ar:'معًا .. نساهم في إنقاذ حياة. تبرع الآن وساهم في دعم المرضى وتوفير العلاج لمن يحتاجه',en:'Together we help save lives. Donate now to support patients in need'},donors:{ar:'متبرع',en:'donors'},donatedAmt:{ar:'مبلغ التبرعات',en:'donated'},beneficiaries:{ar:'مستفيد',en:'beneficiaries'},clinicStats:{ar:'إحصائيات العيادة',en:'Clinic statistics'},commit:{ar:'معدل الالتزام',en:'commitment rate'},todayPatients:{ar:'مواعيد اليوم',en:'Today appointments'},newPatients:{ar:'المرضى الجدد',en:'New patients'},avgRating:{ar:'متوسط التقييم',en:'Average rating'},backAppts:{ar:'العودة إلى مواعيدي',en:'Back to my appointments'},bookingNo:{ar:'رقم الحجز',en:'Booking no.'},download:{ar:'تنزيل',en:'Download'},viewReport:{ar:'عرض التقرير',en:'View report'},phone:{ar:'رقم الموبايل',en:'Mobile number'},reason:{ar:'سبب الزيارة (اختياري)',en:'Reason for visit (optional)'},freeCancel:{ar:'إلغاء مجاني قبل المعاد بـ3 ساعات · الدفع عند العيادة',en:'Free cancellation up to 3h before · Pay at clinic'},specMed:{ar:'التخصصات الطبية',en:'Medical specialties'},specMedP:{ar:'اكتشف جميع التخصصات الطبية مع أفضل الأطباء',en:'Discover all medical specialties with the best doctors'},login:{ar:'تسجيل الدخول',en:'Log in'},createAccount:{ar:'إنشاء حساب جديد',en:'Create account'},withHayat:{ar:'مع حياة .. تعيش بصحة أفضل',en:'With Hayat.. live healthier'},statUsers:{ar:'مستخدم سعيد',en:'happy users'},statCert:{ar:'دكتور معتمد',en:'certified doctors'},statSpec:{ar:'تخصص طبي',en:'medical specialties'},statSat:{ar:'رضا المرضى',en:'patient satisfaction'},
-  authT:{ar:'تسجيل الدخول برقم الموبايل',en:'Log in with your mobile'},otpSend:{ar:'ابعت كود التحقق',en:'Send verification code'},otpCode:{ar:'كود التحقق (تجريبي: أي 4 أرقام)',en:'Verification code (demo: any 4 digits)'},otpVerify:{ar:'تأكيد ودخول',en:'Verify & enter'},needPhone:{ar:'اكتب رقم موبايل صحيح 11 رقم يبدأ بـ01',en:'Enter a valid 11-digit mobile starting 01'},cancelBooking:{ar:'إلغاء الحجز',en:'Cancel booking'},cancelled:{ar:'اتلغى الحجز',en:'Booking cancelled'},offline:{ar:'انت أوفلاين — الحجوزات المحفوظة ظاهرة، والحجز الجديد محتاج نت',en:'You are offline — saved bookings shown, new booking needs internet'},faqEyebrow:{ar:'كل اللي محتاج تعرفه',en:'Everything you need to know'},faqP:{ar:'إجابات واضحة عن الحجز والدفع والخصوصية، من غير لف ودوران.',en:'Clear answers about booking, payment and privacy.'},faqHelpT:{ar:'لسه عندك سؤال؟',en:'Still have a question?'},faqHelpP:{ar:'فريق حياة بيرد عليك على واتساب في أوقات العمل.',en:'The Hayat team replies on WhatsApp during working hours.'},faq4q:{ar:'أقدر ألغي أو أغيّر معادي؟',en:'Can I cancel or reschedule?'},faq4a:{ar:'أيوه، الإلغاء مجاني قبل المعاد بـ3 ساعات من حسابك، وتقدر تحجز معاد جديد على طول.',en:'Yes — free cancellation up to 3 hours before, right from your account.'},faq5q:{ar:'تقاريري وروشتاتي سرية؟',en:'Are my reports private?'},faq5a:{ar:'أيوه، ملفك الطبي خاص بيك، ومفيش دكتور بيشوفه إلا اللي انت حاجز عنده وبموافقتك.',en:'Yes — your medical file is yours; only your chosen doctor sees it, with your consent.'},donateEyebrow:{ar:'حياة | دعم مجتمعي',en:'Hayat | Community support'},donateNote:{ar:'الدفع الإلكتروني بيتربط قريبًا',en:'Online payment is being connected'},dTrust1:{ar:'دعم كشوفات حقيقية',en:'Funds real visits'},dTrust2:{ar:'شفافية في أوجه الصرف',en:'Transparent spending'},dTrust3:{ar:'المنصة مجانية للمرضى',en:'Free for patients'},faqT:{ar:'أسئلة شائعة',en:'FAQ'},faq1q:{ar:'هل حياة بتشخّص حالتي؟',en:'Does Hayat diagnose me?'},faq1a:{ar:'لا، بنوجّهك للتخصص المناسب بس، والتشخيص عند الدكتور.',en:'No — we only point you to the right specialty.'},faq2q:{ar:'ليه بشوف دكاترة منطقتي بس؟',en:'Why only my area?'},faq2a:{ar:'عشان متسافرش وانت تعبان، وتقدر توسّع البحث باختيارك.',en:'So you do not travel while unwell; widen only if you choose.'},faq3q:{ar:'الدفع إزاي؟',en:'How do I pay?'},faq3a:{ar:'الدفع عند العيادة، والتبرع الإلكتروني لسه بيتربط.',en:'Pay at the clinic; online donation is being connected.'}, donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
+  authT:{ar:'تسجيل الدخول بالإيميل والباسورد',en:'Log in with email & password'},needPhone:{ar:'اكتب رقم موبايل صحيح 11 رقم يبدأ بـ01',en:'Enter a valid 11-digit mobile starting 01'},cancelBooking:{ar:'إلغاء الحجز',en:'Cancel booking'},cancelled:{ar:'اتلغى الحجز',en:'Booking cancelled'},offline:{ar:'انت أوفلاين — الحجوزات المحفوظة ظاهرة، والحجز الجديد محتاج نت',en:'You are offline — saved bookings shown, new booking needs internet'},faqEyebrow:{ar:'كل اللي محتاج تعرفه',en:'Everything you need to know'},faqP:{ar:'إجابات واضحة عن الحجز والدفع والخصوصية، من غير لف ودوران.',en:'Clear answers about booking, payment and privacy.'},faqHelpT:{ar:'لسه عندك سؤال؟',en:'Still have a question?'},faqHelpP:{ar:'فريق حياة بيرد عليك على واتساب في أوقات العمل.',en:'The Hayat team replies on WhatsApp during working hours.'},faq4q:{ar:'أقدر ألغي أو أغيّر معادي؟',en:'Can I cancel or reschedule?'},faq4a:{ar:'أيوه، الإلغاء مجاني قبل المعاد بـ3 ساعات من حسابك، وتقدر تحجز معاد جديد على طول.',en:'Yes — free cancellation up to 3 hours before, right from your account.'},faq5q:{ar:'تقاريري وروشتاتي سرية؟',en:'Are my reports private?'},faq5a:{ar:'أيوه، ملفك الطبي خاص بيك، ومفيش دكتور بيشوفه إلا اللي انت حاجز عنده وبموافقتك.',en:'Yes — your medical file is yours; only your chosen doctor sees it, with your consent.'},donateEyebrow:{ar:'حياة | دعم مجتمعي',en:'Hayat | Community support'},donateNote:{ar:'الدفع الإلكتروني بيتربط قريبًا',en:'Online payment is being connected'},dTrust1:{ar:'دعم كشوفات حقيقية',en:'Funds real visits'},dTrust2:{ar:'شفافية في أوجه الصرف',en:'Transparent spending'},dTrust3:{ar:'المنصة مجانية للمرضى',en:'Free for patients'},faqT:{ar:'أسئلة شائعة',en:'FAQ'},faq1q:{ar:'هل حياة بتشخّص حالتي؟',en:'Does Hayat diagnose me?'},faq1a:{ar:'لا، بنوجّهك للتخصص المناسب بس، والتشخيص عند الدكتور.',en:'No — we only point you to the right specialty.'},faq2q:{ar:'ليه بشوف دكاترة منطقتي بس؟',en:'Why only my area?'},faq2a:{ar:'عشان متسافرش وانت تعبان، وتقدر توسّع البحث باختيارك.',en:'So you do not travel while unwell; widen only if you choose.'},faq3q:{ar:'الدفع إزاي؟',en:'How do I pay?'},faq3a:{ar:'الدفع عند العيادة، والتبرع الإلكتروني لسه بيتربط.',en:'Pay at the clinic; online donation is being connected.'}, donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
 };
 
 const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kheima', 'القاهرة': 'Cairo', 'بنها': 'Benha', 'قليوب': 'Qalyub' };
@@ -138,11 +138,12 @@ export class App implements AfterViewInit {
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
-  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); otpReal=signal(false); otpBusy=signal(false); pendingView=signal(''); private otpInt:any=null; online=signal(navigator.onLine);
-  // Demo login state: only true after completing the OTP flow; persisted so a refresh keeps the account.
-  loggedIn = signal(!!localStorage.getItem('hayat-user'));
-  userPhone = signal(localStorage.getItem('hayat-user') || '');
-  userName = signal(localStorage.getItem('hayat-user-name') || '');
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authMode=signal<'login'|'register'>('login'); authName=signal(''); authAge=signal(''); authPhone=signal(''); authGender=signal(''); authArea=signal('شبرا الخيمة'); humanChecked=signal(false); mathA=signal(0); mathB=signal(0); mathAnswer=signal(''); turnstileToken=signal(''); turnstileKey=(window as any).HAYAT_TURNSTILE_SITE_KEY||''; authEmail=signal(''); authPassword=signal(''); authConfirm=signal(''); showPassword=signal(false); showConfirm=signal(false); rememberMe=signal(true); authError=signal(''); authBusy=signal(false); pendingView=signal(''); online=signal(navigator.onLine);
+  // Local demo auth (until Supabase): users + SHA-256 salted hash in this browser only, never the plain password.
+  private savedSession = (()=>{ try{ return JSON.parse(localStorage.getItem('hayat-session')||sessionStorage.getItem('hayat-session')||'null'); }catch{ return null; } })();
+  loggedIn = signal(!!this.savedSession?.email);
+  userEmail = signal(this.savedSession?.email || '');
+  userName = signal(this.savedSession?.name || '');
   toast = signal(''); railReverse=signal(false); railBoost=signal(false); private railBoostT:any=null; triageResult = signal<any>(null); emergency = signal(false);
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
@@ -157,7 +158,7 @@ export class App implements AfterViewInit {
     if (ql === 'ar' || ql === 'en') this.lang.set(ql);
     if (qt === 'light' || qt === 'dark') this.theme.set(qt);
     if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) if((qv==='patient'||qv==='reports')&&!this.loggedIn()){this.pendingView.set(qv);this.view.set('auth');}else this.view.set(qv as any);
-    this.applyPrefs();
+    this.applyPrefs(); this.newMath();
   }
 
   t(key: string) { return STR[key]?.[this.lang()] ?? key; }
@@ -205,52 +206,61 @@ export class App implements AfterViewInit {
     const bk={doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
-  async sendOtp(){
-    if(this.otpBusy())return;
-    this.authError.set('');
-    if(this.authMode()==='register'&&this.authName().trim().length<3){this.authError.set(this.lang()==='ar'?'اكتب اسمك الكامل (3 حروف على الأقل)':'Enter your full name (at least 3 characters)');return;}
-    if(!/^01\d{9}$/.test(this.authPhone().trim())){this.authError.set(this.t('needPhone'));return;}
-    this.otpBusy.set(true);
-    try{
-      const r=await fetch('/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:this.authPhone().trim()})});
-      const d=await r.json().catch(()=>({}));
-      if(r.status===429){this.authError.set(this.lang()==='ar'?'طلبت الكود كذا مرة — استنى شوية وجرّب تاني':'Too many code requests — wait a bit and retry');return;}
-      if(!r.ok){this.authError.set(this.lang()==='ar'?'معرفناش نبعت الكود دلوقتي — جرّب تاني':'Could not send the code — try again');return;}
-      // demo=true means Twilio keys are not configured on the server yet:
-      // fall back to a clearly-labelled on-screen demo code.
-      this.otpReal.set(!d.demo);
-      this.demoCode.set(d.demo?String(Math.floor(1000+Math.random()*9000)):'');
-      this.otp.set(''); this.otpSent.set(true); this.startOtpTimer();
-    }catch{
-      this.authError.set(this.lang()==='ar'?'في مشكلة في الاتصال — جرّب تاني':'Connection problem — try again');
-    }finally{this.otpBusy.set(false);}
+  private async hashPassword(password:string,salt:string){
+    const data=new TextEncoder().encode(salt+':'+password);
+    if(crypto?.subtle){ const buf=await crypto.subtle.digest('SHA-256',data);
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+    let h=0; for(const b of data)h=(h*31+b)>>>0; return 'fallback-'+h.toString(16);
   }
-  startOtpTimer(){ clearInterval(this.otpInt); this.otpTimer.set(30);
-    this.otpInt=setInterval(()=>{ const v=this.otpTimer()-1; this.otpTimer.set(Math.max(0,v)); if(v<=0)clearInterval(this.otpInt); },1000); }
-  resendOtp(){ if(this.otpTimer()>0)return; this.sendOtp(); }
-  changePhone(){ this.otpReal.set(false); this.otpSent.set(false); this.otp.set(''); this.demoCode.set(''); this.authError.set(''); clearInterval(this.otpInt); this.otpTimer.set(0); }
-  async verifyOtp(){
-    if(this.otpBusy())return;
-    if(!/^\d{4}$/.test(this.otp().trim())){this.authError.set(this.lang()==='ar'?'الكود 4 أرقام':'The code is 4 digits');return;}
-    if(this.otpReal()){
-      this.otpBusy.set(true);
-      try{
-        const r=await fetch('/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:this.authPhone().trim(),code:this.otp().trim()})});
-        const d=await r.json().catch(()=>({}));
-        if(r.status===429){this.authError.set(this.lang()==='ar'?'محاولات كتير — استنى شوية':'Too many attempts — wait a bit');return;}
-        if(!r.ok||!d.ok){this.authError.set(this.lang()==='ar'?'الكود غلط أو انتهت صلاحيته — اطلب كود جديد':'Wrong or expired code — request a new one');return;}
-      }catch{this.authError.set(this.lang()==='ar'?'في مشكلة في الاتصال — جرّب تاني':'Connection problem — try again');return;}
-      finally{this.otpBusy.set(false);}
-    }else if(this.otp().trim()!==this.demoCode()){
-      this.authError.set(this.lang()==='ar'?'الكود غلط — جرّب الكود التجريبي الظاهر تحت':'Wrong code — use the demo code shown below');return;
-    }
-    clearInterval(this.otpInt);
-    localStorage.setItem('hayat-user',this.authPhone());
-    this.userPhone.set(this.authPhone()); this.loggedIn.set(true);
-    if(this.authMode()==='register'){localStorage.setItem('hayat-user-name',this.authName().trim());this.userName.set(this.authName().trim());}
+  private authUsers():any[]{ try{ return JSON.parse(localStorage.getItem('hayat-users')||'[]'); }catch{ return []; } }
+  private startSession(u:any){
+    const sess={name:u.name,email:u.email,area:u.area||''}; if(u.area)this.setArea(u.area);
+    (this.rememberMe()?localStorage:sessionStorage).setItem('hayat-session',JSON.stringify(sess));
+    if(!this.rememberMe())localStorage.removeItem('hayat-session'); else sessionStorage.removeItem('hayat-session');
+    this.userName.set(u.name); this.userEmail.set(u.email); this.loggedIn.set(true);
+    this.authPassword.set(''); this.authConfirm.set('');
     this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
     const dest=this.pendingView()||'patient'; this.pendingView.set(''); this.go(dest);
   }
+  async submitAuth(){
+    if(this.authBusy())return;
+    const ar=this.lang()==='ar', email=this.authEmail().trim().toLowerCase(), pw=this.authPassword();
+    const err=(a:string,e:string)=>this.authError.set(ar?a:e);
+    this.authError.set('');
+    if(this.turnstileKey){ if(!this.turnstileToken()){err('أكد إنك مش روبوت الأول','Please complete the human check first');return;} }
+    else if(!this.humanChecked()||Number(this.mathAnswer())!==this.mathA()+this.mathB()){err('أكد إنك مش روبوت وحل السؤال الحسابي صح','Confirm you are human and solve the math question');this.newMath();this.mathAnswer.set('');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('اكتب إيميل صحيح','Enter a valid email');return;}
+    if(pw.length<8){err('الباسورد 8 حروف على الأقل','Password must be at least 8 characters');return;}
+    const users=this.authUsers(), existing=users.find(u=>u.email===email);
+    this.authBusy.set(true);
+    try{
+      if(this.authMode()==='register'){
+        const name=this.authName().trim(), age=Number(this.authAge()), phone=this.authPhone().trim();
+        if(name.length<3){err('اكتب اسمك الكامل (3 حروف على الأقل)','Enter your full name (at least 3 characters)');return;}
+        if(!Number.isInteger(age)||age<1||age>120){err('اكتب عمر صحيح','Enter a valid age');return;}
+        if(!['ذكر','أنثى'].includes(this.authGender())){err('اختر النوع','Select gender');return;}
+        if(!this.areas.includes(this.authArea())){err('اختر المنطقة','Select your area');return;}
+        if(!/^01\d{9}$/.test(phone)){err('اكتب رقم موبايل صحيح 11 رقم يبدأ بـ01','Enter a valid 11-digit mobile starting 01');return;}
+        if(pw!==this.authConfirm()){err('تأكيد الباسورد مش زي الباسورد','Password confirmation does not match');return;}
+        if(existing){err('الإيميل ده مسجل قبل كده — سجل دخول بيه','This email is already registered — log in with it');return;}
+        const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+        const user={name,age,phone,gender:this.authGender(),area:this.authArea(),email,salt,hash:await this.hashPassword(pw,salt),created:new Date().toISOString()};
+        localStorage.setItem('hayat-users',JSON.stringify([...users,user]));
+        this.startSession(user);
+      }else{
+        if(!existing){err('مفيش حساب بالإيميل ده — اعمل حساب جديد','No account with this email — create one');return;}
+        if(await this.hashPassword(pw,existing.salt)!==existing.hash){err('الباسورد غلط — جرّب تاني','Wrong password — try again');return;}
+        this.startSession(existing);
+      }
+    }finally{this.authBusy.set(false);}
+  }
+  switchAuth(mode:'login'|'register'){ this.authMode.set(mode); this.authError.set(''); this.authPassword.set(''); this.authConfirm.set(''); this.humanChecked.set(false); this.mathAnswer.set(''); this.newMath(); setTimeout(()=>this.renderTurnstile(),60); }
+  newMath(){ this.mathA.set(2+Math.floor(Math.random()*8)); this.mathB.set(1+Math.floor(Math.random()*9)); }
+  renderTurnstile(){ if(!this.turnstileKey)return; const w=window as any;
+    const draw=()=>{ const el=document.getElementById('turnstile-box'); if(el&&w.turnstile&&!el.hasChildNodes())
+      w.turnstile.render(el,{sitekey:this.turnstileKey,callback:(tok:string)=>this.turnstileToken.set(tok),'expired-callback':()=>this.turnstileToken.set('')}); };
+    if(w.turnstile){draw();return;}
+    const sc=document.createElement('script'); sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async=true; sc.onload=draw; document.head.appendChild(sc); }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
   donate() {
     const amt=Number(this.donateAmount());
@@ -276,9 +286,9 @@ export class App implements AfterViewInit {
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { if((v==='patient'||v==='reports')&&!this.loggedIn()){this.pendingView.set(v);v='auth';} this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
   openAccount(){ this.go(this.loggedIn()?'patient':'auth'); }
-  openAuth(mode:'login'|'register'){ this.authMode.set(mode); this.changePhone(); this.go('auth'); }
-  logout(){ localStorage.removeItem('hayat-user'); localStorage.removeItem('hayat-user-name');
-    this.loggedIn.set(false); this.userPhone.set(''); this.userName.set(''); this.changePhone(); this.go('home'); }
+  openAuth(mode:'login'|'register'){ this.switchAuth(mode); this.go('auth'); setTimeout(()=>this.renderTurnstile(),80); }
+  logout(){ localStorage.removeItem('hayat-session'); sessionStorage.removeItem('hayat-session');
+    this.loggedIn.set(false); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
   ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),3300); }
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
