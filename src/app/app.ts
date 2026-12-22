@@ -100,6 +100,25 @@ const STR: Record<string, { ar: string; en: string }> = {
   donateCardT:{ar:'التبرع من أجل حياة أفضل',en:'Donate for a better life'},donateCardP:{ar:'ساهم في دعم كشوفات الحالات غير القادرة وتطوير المنصة.',en:'Help fund visits for patients who cannot afford them.'},
   trust1:{ar:'أطباء موثّقون',en:'Verified doctors'},trust2:{ar:'استجابة سريعة',en:'Fast response'},trust3:{ar:'أمان وخصوصية',en:'Safety & privacy'},
   slogan:{ar:'صحتك في منطقتك، بأيد أمينة',en:'Your health, in your area, in trusted hands'},newsletter:{ar:'اشترك في نشرتنا الصحية',en:'Join our health newsletter'},emailPh:{ar:'أدخل بريدك الإلكتروني',en:'Enter your email'},
+  heroTitle1:{ar:'دكتورك الصح،',en:'The right doctor,'},
+  heroTitle2:{ar:'في منطقتك.',en:'in your area.'},
+  heroSub:{ar:'احجز كشفك بسهولة، وتابع تقاريرك وروشتاتك بكل أمان — من غير مشاوير بعيدة وانت تعبان.',en:'Book easily and follow your reports and prescriptions safely — no long trips while unwell.'},
+  bookNow:{ar:'احجز كشفك الآن',en:'Book your visit now'},
+  triageCta:{ar:'أروح لمين؟',en:'Who do I see?'},
+  availToday:{ar:'متاح اليوم',en:'Available today'},
+  nearest:{ar:'أقرب دكاترة ليك',en:'Nearest doctors to you'},
+  specTitle:{ar:'اختار تخصصك',en:'Choose your specialty'},
+  specSub:{ar:'دوس على التخصص وهنوريك دكاترته في منطقتك على طول.',en:'Tap a specialty and we show its doctors in your area instantly.'},
+  whyTitle:{ar:'ليه حياة؟',en:'Why Hayat?'},
+  trustVerified:{ar:'أطباء موثّقون بالكارنيه',en:'Doctors verified by syndicate card'},
+  trustFast:{ar:'حجز في دقيقة',en:'Booking in a minute'},
+  trustReports:{ar:'متابعة وتقارير في ملفك',en:'Reports & follow-up in your file'},
+  trustDonate:{ar:'تبرع لدعم المرضى',en:'Donate to support patients'},
+  donateBannerT:{ar:'تبرعك بيوصّل كشف لمريض محتاج',en:'Your donation funds a visit for a patient in need'},
+  donateBannerP:{ar:'ساعدنا نخلي حياة مجانية للمرضى وندعم كشوفات الحالات غير القادرة.',en:'Help keep Hayat free for patients and fund visits for those who cannot afford them.'},
+  portal:{ar:'بوابة الدكتور والأدمن',en:'Doctor & admin portal'},
+  successT:{ar:'تم حجز موعدك بنجاح',en:'Your appointment is booked'},
+  successP:{ar:'هنبعتلك تأكيد واتساب قبل المعاد.',en:'We will send a WhatsApp confirmation before your visit.'},
   donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
 };
 
@@ -119,7 +138,7 @@ export class App implements AfterViewInit {
   donateAmount = signal(100); donateMethod = signal('instapay');
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
-  triageStep = signal(0); heartBurst = signal(false); justBooked = signal(false);
+  triageStep = signal(0); scrollPct = signal(0); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
@@ -160,6 +179,8 @@ export class App implements AfterViewInit {
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); setTimeout(()=>this.justBooked.set(false),2600); this.selected.set(null); this.slot.set('');
   }
   donate() { this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200); this.showToast(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
+  pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
+  @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
   ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); }
   observeReveals(){

@@ -1,3 +1,4 @@
+<div class="scroll-progress" [style.width.%]="scrollPct()"></div>
 <div class="main">
 <header class="top">
   <div class="brand"><img class="logo" src="logo.svg" alt="Hayat حياة" width="44" height="44"><div><b>Hayat <span>· حياة</span></b><small>{{t('tagline')}}</small></div></div>
@@ -6,8 +7,7 @@
     <button [class.on]="view()==='home'" (click)="go('home')">{{t('doctors')}}</button>
     <button [class.on]="view()==='triage'" (click)="go('triage')">{{t('triage')}}</button>
     <button [class.on]="view()==='reports'" (click)="go('reports')">{{t('reports')}}</button>
-    <button [class.on]="view()==='doctor'" (click)="go('doctor')">{{t('doctorDash')}}</button>
-    <button [class.on]="view()==='admin'" (click)="go('admin')">{{t('admin')}}</button>
+    <button class="cta-nav" (click)="pickSpecialty('الكل')">{{t('bookNow')}}</button>
     <button class="donate-nav" [class.on]="view()==='donate'" (click)="go('donate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>{{t('donate')}}</button>
   </nav>
     <div class="prefs">
@@ -21,38 +21,68 @@
 @if(toast()){<div class="toast">{{toast()}}</div>}
 
 @if(view()==='home'){
-<section class="hero">
-  <svg class="pulse-line" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path class="ecg-base" d="M0 84h300l34-52 58 104 36-52h300l30-40 50 80 32-40h360" fill="none" stroke="rgba(143,245,220,.22)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path class="ecg-run" d="M0 84h300l34-52 58 104 36-52h300l30-40 50 80 32-40h360" fill="none" stroke="#5ff2d6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
-  <div class="hero-in">
-    <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('heroBadge')}}</span>
-    <h1>{{t('hero1')}}<br><span>{{t('hero2')}}</span></h1>
-    <p>{{t('heroP1')}} <b>{{areaName(area())}}</b>{{t('heroP2')}} {{areaName(area())}} {{t('heroP3')}}</p>
-    <div class="panel">
-      <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
-      <div class="search">
-        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
-        <input [placeholder]="t('searchPh')" [ngModel]="query()" (ngModelChange)="query.set($event)">@if(query()){<button class="clear-q" (click)="query.set('')" aria-label="Clear">×</button>}</label>
-        <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">{{t('sortRating')}}</option><option value="fee">{{t('sortFee')}}</option></select>
+<section class="hero lux">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('heroBadge')}}</span>
+      <h1>{{t('heroTitle1')}}<br><span>{{t('heroTitle2')}}</span></h1>
+      <p>{{t('heroSub')}}</p>
+      <div class="hero-ctas">
+        <button class="primary hero-cta" (click)="pickSpecialty('الكل')">{{t('bookNow')}}</button>
+        <button class="ghost hero-ghost" (click)="go('triage')">{{t('triageCta')}}</button>
       </div>
-      <div class="chips">@for(s of specialties;track s){<button [class.on]="specialty()===s" (click)="specialty.set(s)">{{specName(s)}}</button>}</div>
+      <div class="hero-stats">
+        <div><b>{{statDoctors()}}+</b><span>{{t('statDoctors')}}</span></div>
+        <div><b>{{statAreas()}}</b><span>{{t('statAreas')}}</span></div>
+        <div><b>{{statRating()}} ★</b><span>{{t('statRating')}}</span></div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><b>{{statDoctors()}}+</b><span>{{t('statDoctors')}}</span></div>
-      <div><b>{{statAreas()}}</b><span>{{t('statAreas')}}</span></div>
-      <div><b>{{statRating()}}</b><span>{{t('statRating')}}</span></div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="arch">
+        <img class="arch-logo" src="logo.svg" alt="" width="120" height="120">
+        <b class="arch-brand">Hayat · حياة</b>
+        <small>{{t('slogan')}}</small>
+        <svg class="pulse-line arch-pulse" viewBox="0 0 600 120" preserveAspectRatio="none"><path class="ecg-base" d="M0 62h150l22-38 38 76 24-38h150l20-30 34 60 22-30h140" fill="none" stroke="rgba(143,245,220,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path class="ecg-run" d="M0 62h150l22-38 38 76 24-38h150l20-30 34 60 22-30h140" fill="none" stroke="#5ff2d6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <div class="avatar-stack"><span>أ</span><span>م</span><span>س</span><span>ه</span><em>+{{statDoctors()}}</em></div>
+      </div>
+      <div class="float-chip fc1"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('trustVerified')}}</div>
+      <div class="float-chip fc2"><b>4.9 ★</b> {{t('statRating')}}</div>
+      <div class="float-chip fc3"><span class="live-dot"></span>{{t('availToday')}} · {{areaName(area())}}</div>
     </div>
-    
+  </div>
+  <div class="panel lux-panel">
+    <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
+    <div class="search">
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
+      <input [placeholder]="t('searchPh')" [ngModel]="query()" (ngModelChange)="query.set($event)">@if(query()){<button class="clear-q" (click)="query.set('')" aria-label="Clear">×</button>}</label>
+      <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">{{t('sortRating')}}</option><option value="fee">{{t('sortFee')}}</option></select>
+    </div>
+    <div class="chips">@for(sp of specialties;track sp){<button [class.on]="specialty()===sp" (click)="specialty.set(sp)">{{specName(sp)}}</button>}</div>
+  </div>
+  <div class="trust-strip">
+    <span>✓ {{t('trustVerified')}}</span><span>⚡ {{t('trustFast')}}</span><span>▤ {{t('trustReports')}}</span><span>♥ {{t('trustDonate')}}</span>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="row"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small>{{doctors().length}}</small></h2>
+<section class="wrap lux-wrap">
+  <div class="sec-head reveal"><h2>{{t('specTitle')}}</h2><p>{{t('specSub')}}</p></div>
+  <div class="spec-tiles">
+    @for(sp of specialties.slice(1);track sp;let i=$index){
+    <button class="spec-tile reveal" [class.on]="specialty()===sp" [style.animation-delay.ms]="i*60" (click)="pickSpecialty(sp)">
+      <span class="spec-ic2 hue-{{i%6}}">{{specName(sp).slice(0,1)}}</span><b>{{specName(sp)}}</b>
+    </button>}
+  </div>
+  <div class="row" id="doctors"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small>{{doctors().length}}</small></h2>
   @if(!widened()){<button class="ghost" (click)="widened.set(true)">{{t('widen')}}</button>}@else{<button class="ghost" (click)="widened.set(false)">{{t('backArea')}}</button>}</div>
   <p class="demo">{{t('demo')}}</p>
   @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
   <div class="grid">
   @for(d of doctors();track d.id;let i=$index){
-    <article class="card reveal" [style.animation-delay.ms]="i*70">
+    <article class="card lux-card reveal" [style.animation-delay.ms]="i*70">
+      <div class="portrait hue-{{d.id%6}}"><span class="portrait-initial">{{d.name.slice(3,4)}}</span>
+        <span class="avail-pill"><span class="live-dot"></span>{{t('availToday')}}</span>
+        <svg class="portrait-pulse" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32h90l14-22 24 44 15-22h157" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </div>
       <div class="card-head">
         <div class="avatar">{{d.name.slice(3,4)}}</div>
         <div class="info">
@@ -84,6 +114,11 @@
       <div class="step reveal"><span class="step-n">٢</span><h3>{{t('step2t')}}</h3><p>{{t('step2d')}}</p></div>
       <div class="step reveal"><span class="step-n">٣</span><h3>{{t('step3t')}}</h3><p>{{t('step3d')}}</p></div>
     </div>
+  </section>
+  @if(justBooked()){<div class="success-banner"><span class="success-check">✓</span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
+  <section class="donate-banner reveal">
+    <div><h2>{{t('donateBannerT')}}</h2><p>{{t('donateBannerP')}}</p></div>
+    <button class="donate-banner-btn" (click)="go('donate')">♥ {{t('donateNow')}}</button>
   </section>
 </section>
 }
@@ -155,7 +190,8 @@
   </div>
 </section>}
 
-<footer class="rich-footer"><div class="foot-brand"><img class="logo" src="logo.svg" alt="" width="36" height="36"><div><b>Hayat · حياة</b><small>{{t('slogan')}}</small></div></div><span class="foot-copy">© 2026 — {{t('footer')}}</span></footer>
+<footer class="rich-footer"><div class="foot-brand"><img class="logo" src="logo.svg" alt="" width="36" height="36"><div><b>Hayat · حياة</b><small>{{t('slogan')}}</small></div></div><div class="portal-links"><span>{{t('portal')}}</span><button (click)="go('doctor')">{{t('doctorDash')}}</button><button (click)="go('admin')">{{t('admin')}}</button></div>
+<span class="foot-copy">© 2026 — {{t('footer')}}</span></footer>
 </div>
 <nav class="bottom">
   <button [class.on]="view()==='home'" (click)="go('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3z"/></svg><span>{{t('doctors')}}</span></button>
