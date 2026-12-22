@@ -664,3 +664,12 @@ section{margin-block:clamp(24px,5vw,56px)}
 [dir="ltr"] .triage-progress i::after{transform-origin:left}
 img,svg{max-width:100%}
 @media (max-width:560px){.intro-logo{width:96px;height:96px}.intro-name{font-size:28px}}
+
+/* Hayat logo lockup like Mirsad app-icon treatment: prominent badge + name + loading bar */
+.intro-badge{width:172px;height:172px;border-radius:38px;position:relative;transform:translateY(-52px);box-shadow:0 30px 70px rgba(0,150,136,.45),0 0 0 1px rgba(46,230,168,.25);animation:introBadge .9s var(--ease-spring) .55s both}
+.intro-tag{position:absolute;top:calc(50% + 104px);font-size:16px;color:#bfe9dd;animation:fadeUp .7s var(--ease-out) 1.75s both}
+.intro-bar{position:absolute;top:calc(50% + 148px);width:190px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;animation:fadeUp .6s var(--ease-out) 1.9s both}
+.intro-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#009688,#2EE6A8);animation:introLoad 1.5s var(--ease-out) 1.05s both}
+@keyframes introBadge{from{opacity:0;transform:translateY(-30px) scale(.72)}to{opacity:1;transform:translateY(-52px) scale(1)}}
+@keyframes introLoad{to{width:100%}}
+@media (max-width:560px){.intro-badge{width:132px;height:132px;border-radius:30px}}

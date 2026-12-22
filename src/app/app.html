@@ -1,10 +1,13 @@
 @if(showIntro()){<div class="intro" (click)="showIntro.set(false)" role="status" aria-label="Hayat loading">
   <div class="intro-stage" aria-hidden="true">
     <svg class="intro-wide" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="intro-line" d="M0 60 H430 l18-34 22 62 18-28 H1000" fill="none" stroke="#2EE6A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <svg class="intro-logo" viewBox="0 0 120 120"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00BFA6"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><rect class="bar bar-l" x="28" y="18" width="18" height="84" rx="7" fill="url(#hg2)"/><rect class="bar bar-r" x="74" y="18" width="18" height="84" rx="7" fill="url(#hg2)"/><path class="intro-pulse2" d="M38 60h14l7-20 11 38 8-18h14" fill="none" stroke="#2EE6A8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img class="intro-badge" src="logo.svg" alt="">
     <div class="intro-name">Hayat <span>|</span> حياة</div>
+    <div class="intro-tag">صحتك.. مسؤوليتنا</div>
+    <div class="intro-bar"><i></i></div>
   </div>
 </div>}
+
 <div class="scroll-progress" [style.width.%]="scrollPct()"></div>
 <div class="main">
 <header class="top">
