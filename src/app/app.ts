@@ -119,16 +119,17 @@ const STR: Record<string, { ar: string; en: string }> = {
   portal:{ar:'بوابة الدكتور والأدمن',en:'Doctor & admin portal'},
   successT:{ar:'تم حجز موعدك بنجاح',en:'Your appointment is booked'},
   successP:{ar:'هنبعتلك تأكيد واتساب قبل المعاد.',en:'We will send a WhatsApp confirmation before your visit.'},
+  account:{ar:'حسابي',en:'My account'},heroBig1:{ar:'حياة أفضل..',en:'A better life..'},heroBig2:{ar:'لصحة أجمل',en:'for better health'},heroPlatform:{ar:'منصة حياة تجمع بين الرعاية الطبية الحديثة والدعم المجتمعي في مكان واحد',en:'Hayat combines modern medical care and community support in one place'},explore:{ar:'استكشف المنصة',en:'Explore platform'},feat1:{ar:'رعاية طبية متقدمة',en:'Advanced medical care'},feat2:{ar:'دعم مجتمعي حقيقي',en:'Real community support'},feat3:{ar:'أمان وخصوصية تامة',en:'Full safety & privacy'},slogan2:{ar:'صحتك .. مسؤوليتنا',en:'Your health.. our responsibility'},chooseTime:{ar:'اختر الموعد المناسب',en:'Choose the right time'},dec2026:{ar:'ديسمبر 2026',en:'December 2026'},aboutDoc:{ar:'نبذة عن الدكتور',en:'About the doctor'},addFav:{ar:'أضف للمفضلة',en:'Add to favorites'},tabs:{ar:'المواعيد · الخبرة · التقييمات',en:'Times · Experience · Reviews'},welcome:{ar:'مرحبًا محمد رضا',en:'Welcome Mohamed Reda'},welcomeP:{ar:'نتمنى لك دوام الصحة والعافية',en:'Wishing you lasting health'},donateBalance:{ar:'رصيد التبرعات',en:'Donation balance'},reportsCount:{ar:'التقارير الطبية',en:'Medical reports'},nextAppt:{ar:'موعد قادم',en:'Next appointment'},apptDetails:{ar:'تفاصيل الموعد',en:'Appointment details'},donationsT:{ar:'التبرعات',en:'Donations'},donationsP:{ar:'معًا .. نساهم في إنقاذ حياة. تبرع الآن وساهم في دعم المرضى وتوفير العلاج لمن يحتاجه',en:'Together we help save lives. Donate now to support patients in need'},donors:{ar:'متبرع',en:'donors'},donatedAmt:{ar:'مبلغ التبرعات',en:'donated'},beneficiaries:{ar:'مستفيد',en:'beneficiaries'},clinicStats:{ar:'إحصائيات العيادة',en:'Clinic statistics'},commit:{ar:'معدل الالتزام',en:'commitment rate'},todayPatients:{ar:'مواعيد اليوم',en:'Today appointments'},newPatients:{ar:'المرضى الجدد',en:'New patients'},avgRating:{ar:'متوسط التقييم',en:'Average rating'},backAppts:{ar:'العودة إلى مواعيدي',en:'Back to my appointments'},bookingNo:{ar:'رقم الحجز',en:'Booking no.'},download:{ar:'تنزيل',en:'Download'},viewReport:{ar:'عرض التقرير',en:'View report'},phone:{ar:'رقم الموبايل',en:'Mobile number'},reason:{ar:'سبب الزيارة (اختياري)',en:'Reason for visit (optional)'},freeCancel:{ar:'إلغاء مجاني قبل المعاد بـ3 ساعات · الدفع عند العيادة',en:'Free cancellation up to 3h before · Pay at clinic'},specMed:{ar:'التخصصات الطبية',en:'Medical specialties'},specMedP:{ar:'اكتشف جميع التخصصات الطبية مع أفضل الأطباء',en:'Discover all medical specialties with the best doctors'},login:{ar:'تسجيل الدخول',en:'Log in'},createAccount:{ar:'إنشاء حساب جديد',en:'Create account'},withHayat:{ar:'مع حياة .. تعيش بصحة أفضل',en:'With Hayat.. live healthier'},statUsers:{ar:'مستخدم سعيد',en:'happy users'},statCert:{ar:'دكتور معتمد',en:'certified doctors'},statSpec:{ar:'تخصص طبي',en:'medical specialties'},statSat:{ar:'رضا المرضى',en:'patient satisfaction'},
   donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
 };
 
 const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kheima', 'القاهرة': 'Cairo', 'بنها': 'Benha', 'قليوب': 'Qalyub' };
-const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
+const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'قلب':'Cardiology','أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
 
 @Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
 export class App implements AfterViewInit {
   areas = AREAS; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
-  view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate'>('home');
+  view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success'>('home');
   area = signal('شبرا الخيمة'); widened = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
   selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>([]);
@@ -138,14 +139,14 @@ export class App implements AfterViewInit {
   donateAmount = signal(100); donateMethod = signal('instapay');
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
-  triageStep = signal(0); scrollPct = signal(0); heartBurst = signal(false); justBooked = signal(false);
+  triageStep = signal(0); calDay=signal(7); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; bookedDays=[3,9,15]; scrollPct = signal(0); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
     const ql = q.get('lang'), qt = q.get('theme'), qv = q.get('view');
     if (ql === 'ar' || ql === 'en') this.lang.set(ql);
     if (qt === 'light' || qt === 'dark') this.theme.set(qt);
-    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate'].includes(qv)) this.view.set(qv as any);
+    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success'].includes(qv)) this.view.set(qv as any);
     this.applyPrefs();
   }
 
@@ -175,8 +176,8 @@ export class App implements AfterViewInit {
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
     if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; }
-    this.booked.update(b => [{ doctor: this.selected()!.name, slot: this.slot(), name: this.patientName(), area: this.selected()!.area }, ...b]);
-    this.showToast(this.t('bookedOk')); this.justBooked.set(true); setTimeout(()=>this.justBooked.set(false),2600); this.selected.set(null); this.slot.set('');
+    const bk={doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); this.lastBooking.set(bk);
+    this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
   donate() { this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200); this.showToast(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }

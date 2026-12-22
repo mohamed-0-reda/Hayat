@@ -553,3 +553,67 @@ html[data-theme="dark"] .float-chip{background:rgba(10,37,48,.95);color:#eaf6f8}
   .hero.lux h1{font-size:38px}
 }
 @media(max-width:360px){.spec-tiles{grid-template-columns:repeat(4,1fr)}.fc2{display:none}}
+
+/* ===== Approved showcase UI (Hayat_Healthcare_UI_Showcase) ===== */
+:root{--teal:#009688;--blue:#0077B6;--mint:#2EE6A8;--deep:#07181C}
+h1,h2,h3,.brand b{font-family:'IBM Plex Sans Arabic',sans-serif}
+.hero.lux{background:linear-gradient(135deg,#07181C 0%,#07332F 55%,#009688 130%);color:#F0F8F6;border-radius:0 0 36px 36px;padding-bottom:34px}
+.hero.lux h1{color:#fff}.hero.lux h1 span{color:var(--mint)}
+.hero.lux p{color:#cfe8e2}.hero-area-line{font-weight:700;color:var(--mint)!important}
+.hero-photo-wrap{position:relative;border-radius:28px;overflow:hidden;min-height:420px;background:#0D2A30}
+.hero-photo{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:top center;display:block;animation:heroZoom 8s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.feat-chips{position:absolute;inset-inline-start:14px;top:18%;display:flex;flex-direction:column;gap:10px}
+.feat-chips span{background:rgba(7,24,28,.72);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(46,230,168,.5);padding:9px 14px;border-radius:999px;font-weight:600;animation:floaty 3.4s ease-in-out infinite}
+.feat-chips span:nth-child(2){animation-delay:.5s}.feat-chips span:nth-child(3){animation-delay:1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-photo-wrap .arch-pulse{position:absolute;bottom:8px;inset-inline:0;width:100%}
+.showcase-stats{background:rgba(255,255,255,.96);color:#07332F;border-radius:20px;padding:16px 10px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.showcase-stats b{color:var(--teal);font-size:26px}
+.photo-portrait{height:230px;overflow:hidden;position:relative}
+.photo-portrait img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
+.card:hover .photo-portrait img{transform:scale(1.06)}
+.demo-photo{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(7,24,28,.75);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px}
+.avatar-photo{object-fit:cover;object-position:top center;border-radius:50%}
+.big-avatar{width:84px;height:84px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.calendar button{min-height:44px;border-radius:12px;border:1px solid var(--border,#d7e6e2);background:var(--card,#fff);color:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.calendar button:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.calendar button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.calendar button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.profile-tabs{display:flex;gap:14px;border-bottom:2px solid #e3efec;padding:8px 0;font-weight:600}
+.profile-tabs .on{color:var(--teal);border-bottom:3px solid var(--teal)}
+.doc-profile{text-align:start}.doc-profile h4{margin:12px 0 6px}
+.donate-hero-img,.donate-banner-img{width:100%;max-height:320px;object-fit:cover;border-radius:24px}
+.donate-banner-img{max-width:420px}
+.donate-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;text-align:center}
+.donate-stats b{display:block;font-size:28px;color:var(--teal)}
+.pdf-card{display:flex;gap:14px;align-items:flex-start}
+.pdf-ic{background:#e5484d;color:#fff;font-weight:800;border-radius:12px;padding:14px 10px}
+.chart-card{background:var(--card,#fff);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(7,51,47,.08)}
+.line-chart{width:100%;height:190px}
+.chart-area{fill:rgba(46,230,168,.22)}
+.chart-line{stroke:var(--teal);stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart-months{display:flex;justify-content:space-between;color:#6b8580;font-size:13px}
+.ring-wrap{display:flex;align-items:center;gap:16px;margin-top:14px}
+.ring{width:110px;height:110px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring-bg{stroke:#e3efec}.ring-fg{stroke:var(--mint);stroke-dasharray:314;stroke-dashoffset:31;stroke-linecap:round}
+.ring-wrap b{font-size:32px;color:var(--teal);display:block}
+.dash-head,.patient-head,.appt-card{display:flex;align-items:center;gap:14px}
+.patient-head{justify-content:space-between}.bell{font-size:24px;animation:floaty 2.6s infinite}
+.appt-card{background:var(--card,#fff);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(7,51,47,.07)}
+.appt-card div{flex:1}.appt-card p{margin:4px 0;color:#5c7a74}
+.side-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.side-menu button{min-height:52px;border-radius:16px;border:1px solid #d7e6e2;background:var(--card,#fff);color:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.side-menu button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.side-menu .logout{color:#c0392b}
+.success-page{display:grid;place-items:center}
+.success-card{text-align:center;background:var(--card,#fff);border-radius:28px;padding:36px 26px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(7,51,47,.12);animation:popIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.success-big{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--teal));color:#fff;font-size:52px;animation:floaty 2.4s infinite}
+.booking-code{font-weight:800;color:var(--teal)}
+.foot-login{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.hero-photo-wrap,.hero-photo{min-height:340px}.feat-chips{top:12%}.showcase-stats{grid-template-columns:repeat(2,1fr);display:grid}.pdf-card{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.hero-photo,.feat-chips span,.success-big,.bell{animation:none}}

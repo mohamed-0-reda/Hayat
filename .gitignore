@@ -2,3 +2,4 @@ node_modules/
 dist/
 .angular/
 .vercel/
+public/doctors/*.jpg
