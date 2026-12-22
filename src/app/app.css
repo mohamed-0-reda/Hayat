@@ -1417,3 +1417,17 @@ html,body{overflow-x:clip}
 .reports-page .pdf-card{width:100%;max-width:100%}
 .wrap.donate-wrap{width:min(860px,calc(100% - 48px))!important;max-width:860px!important}
 @media(max-width:640px){.wrap.donate-wrap{width:calc(100% - 24px)!important}}
+
+/* Shell literal width (component-scoped :root vars do not apply) 2026-12-23 */
+.top,.hero.lux,.wrap:not(.donate-wrap),.rich-footer,.dash-row{
+  width:min(1100px,calc(100% - 64px))!important;
+  max-width:1100px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box;
+}
+@media(max-width:1200px){.top,.hero.lux,.wrap:not(.donate-wrap),.rich-footer,.dash-row{width:calc(100% - 48px)!important}}
+@media(max-width:640px){.top,.hero.lux,.wrap:not(.donate-wrap),.rich-footer,.dash-row{width:calc(100% - 24px)!important}}
+/* Nothing below hero spills past hero edges */
+.lux-wrap{overflow-x:clip}
+.marquee-wrap,.marquee-viewport,.steps,.join-doc,.faq,.donate-banner,.spec-tiles{width:100%!important;max-width:100%!important;box-sizing:border-box}
+.marquee-viewport{overflow:hidden!important}
