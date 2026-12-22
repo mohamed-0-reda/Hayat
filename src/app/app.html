@@ -259,7 +259,7 @@
 </section>}
 
 @if(view()==='reports'){
-<section class="wrap page"><h2>{{t('reportsTitle')}}</h2>
+<section class="wrap page reports-page"><h2>{{t('reportsTitle')}}</h2>
 @for(r of reports;track r.title;let i=$index){<article class="report pdf-card"><span class="pdf-ic">PDF</span><div><small>{{r.date}} · {{r.doctor}}</small><h3>{{r.title}}</h3><p>{{r.body}}</p><p class="rx">{{r.rx}}</p><small>PDF · {{i===0?'2.4':'1.1'}} MB</small></div><button class="ghost" (click)="showToast(t('viewReport'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> {{t('download')}}</button></article>}
 <button class="primary big" (click)="showToast(t('viewReport'))">{{t('viewReport')}}</button>
 </section>}
