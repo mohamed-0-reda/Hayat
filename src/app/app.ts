@@ -413,12 +413,13 @@ export class App implements AfterViewInit, OnDestroy {
   // alternating right/left/top/zoom with a gentle stagger — premium, not chaotic.
   private tagReveals(){
     const dirs=['reveal-start','reveal-end','reveal-up','reveal-top','reveal-zoom'];
-    const sel='.hero-copy,.hero-visual,.trust-strip,.lux-panel,.sec-head,.spec-tile,.row,.snap-wrap,.how,.step,.join-doc,.faq,.faq-item,.donate-banner,.rich-footer,.wrap.page>h2,.wrap.page>h3,.triage-hero,.triage-alert,.sym-card,.triage-result,.report,.pdf-card,.dash-card,.patient-head,.patient-stats>div,.settings-panel,.admin-row,.donate-card,.auth-shell,.success-card,.empty,.sub-h';
+    const sel='.main h1,.main h2,.main h3,.main h4,.main p,.main button,.main input,.main select,.main textarea,.main label,.main img,.main a,.main li,.hero-copy,.hero-visual,.trust-strip,.lux-panel,.sec-head,.spec-tile,.row,.snap-wrap,.how,.step,.join-doc,.faq,.faq-item,.donate-banner,.rich-footer,.triage-hero,.triage-alert,.sym-card,.triage-result,.report,.pdf-card,.dash-card,.patient-head,.patient-stats>div,.settings-panel,.admin-row,.donate-card,.auth-shell,.success-card,.empty,.sub-h,.chip,.badge,.stat,.card,.lux-card';
     let i=0;
     document.querySelectorAll(sel).forEach(el=>{
-      if(el.classList.contains('reveal')||el.closest('.modal,.sheet,.toast,.intro,.snap-rail'))return;
+      if(el.classList.contains('reveal')||el.closest('.modal,.sheet,.toast,.intro,.snap-rail,.top'))return;
       el.classList.add('reveal',dirs[i%dirs.length]);
-      (el as HTMLElement).style.setProperty('--d',`${(i%5)*80}ms`); i++;
+      const sib=el.parentElement?Array.from(el.parentElement.children).indexOf(el):0;
+      (el as HTMLElement).style.setProperty('--d',`${Math.min(sib,6)*110}ms`); i++;
     });
     document.querySelectorAll('.reveal:not(.in)').forEach(el=>this.revealIo?.observe(el));
   }
