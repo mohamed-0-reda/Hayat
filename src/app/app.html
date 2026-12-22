@@ -148,6 +148,32 @@
     </div>
   </section>
   @if(justBooked()){<div class="success-banner"><span class="success-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
+  <section class="donate-banner reveal reveal-zoom">
+    <svg class="donate-ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H420 l18-28 22 52 16-38 12 14 H760 l18-28 22 52 16-38 12 14 H1200"/></svg>
+    <div class="donate-copy">
+      <span class="donate-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>{{t('donateEyebrow')}}</span>
+      <h2>{{t('donateBannerT')}}</h2>
+      <p>{{t('donateBannerP')}}</p>
+      <div class="donate-amounts" role="group" aria-label="amounts">
+        @for(a of [100,200,500];track a){<button type="button" [class.on]="donateAmount()===a" (click)="donateAmount.set(a)">{{a}} {{t('fee')}}</button>}
+      </div>
+      <div class="donate-actions">
+        <button class="donate-banner-btn" (click)="go('donate')">{{t('donateNow')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+        <span class="donate-note">{{t('donateNote')}}</span>
+      </div>
+      <ul class="donate-trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust1')}}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust2')}}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust3')}}</li>
+      </ul>
+    </div>
+    <figure class="donate-media">
+      <img class="donate-banner-img" src="doctors/donate-heart.svg" alt="">
+      <figcaption class="donate-chip chip-a"><b>+20K</b><span>{{t('donors')}}</span></figcaption>
+      <figcaption class="donate-chip chip-b"><b>+15K</b><span>{{t('beneficiaries')}}</span></figcaption>
+    </figure>
+  </section>
+</section>
   <section class="join-doc reveal reveal-start">
     <div class="join-copy"><span class="faq-eyebrow">{{lang()==='ar'?'للدكاترة':'For doctors'}}</span>
     <h2>{{lang()==='ar'?'إنت دكتور؟ تواصل مع الأدمن':'Are you a doctor? Contact the admin'}}</h2>
@@ -183,32 +209,6 @@
       </details>}
     </div>
   </section>
-  <section class="donate-banner reveal reveal-zoom">
-    <svg class="donate-ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H420 l18-28 22 52 16-38 12 14 H760 l18-28 22 52 16-38 12 14 H1200"/></svg>
-    <div class="donate-copy">
-      <span class="donate-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>{{t('donateEyebrow')}}</span>
-      <h2>{{t('donateBannerT')}}</h2>
-      <p>{{t('donateBannerP')}}</p>
-      <div class="donate-amounts" role="group" aria-label="amounts">
-        @for(a of [100,200,500];track a){<button type="button" [class.on]="donateAmount()===a" (click)="donateAmount.set(a)">{{a}} {{t('fee')}}</button>}
-      </div>
-      <div class="donate-actions">
-        <button class="donate-banner-btn" (click)="go('donate')">{{t('donateNow')}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-        <span class="donate-note">{{t('donateNote')}}</span>
-      </div>
-      <ul class="donate-trust">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust1')}}</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust2')}}</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{t('dTrust3')}}</li>
-      </ul>
-    </div>
-    <figure class="donate-media">
-      <img class="donate-banner-img" src="doctors/donate-heart.svg" alt="">
-      <figcaption class="donate-chip chip-a"><b>+20K</b><span>{{t('donors')}}</span></figcaption>
-      <figcaption class="donate-chip chip-b"><b>+15K</b><span>{{t('beneficiaries')}}</span></figcaption>
-    </figure>
-  </section>
-</section>
 }
 
 @if(selected()){
