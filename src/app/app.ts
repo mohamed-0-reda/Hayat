@@ -206,6 +206,9 @@ export class App implements AfterViewInit {
     },()=>{ this.locating.set(false); this.showToast(this.t('locateFail')); },{timeout:10000,maximumAge:300000});
   }
   scrollRail(dir:number){this.railReverse.set(dir>0);this.railBoost.set(true);clearTimeout(this.railBoostT);this.railBoostT=setTimeout(()=>this.railBoost.set(false),1600);}
+  private railTouchX:number|null=null;
+  railTouchStart(e:TouchEvent){this.railTouchX=e.changedTouches[0]?.clientX??null;}
+  railTouchEnd(e:TouchEvent){if(this.railTouchX===null)return;const dx=(e.changedTouches[0]?.clientX??this.railTouchX)-this.railTouchX;this.railTouchX=null;if(Math.abs(dx)>42)this.scrollRail(dx>0?1:-1);}
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
     if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
