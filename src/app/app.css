@@ -1514,3 +1514,29 @@ html[dir="ltr"] .snap-rail .lux-card{direction:ltr}
 .exp-chip{unicode-bidi:isolate}
 .pw-wrap input{padding-right:64px!important;min-width:0;text-overflow:ellipsis}
 .pw-wrap input::placeholder{font-size:13px;white-space:nowrap}
+
+/* ===== Scroll reveal restored + hero slightly wider 2026-12-23 =====
+   Mohamed: elements gather in from right/left/top while scrolling;
+   hero (site face) a bit bigger than sections below it. */
+.top,.hero.lux{width:min(1320px,calc(100% - 64px))!important;max-width:1320px!important;margin-inline:auto!important;box-sizing:border-box}
+.wrap:not(.donate-wrap),.rich-footer,.dash-row{width:min(1240px,calc(100% - 64px))!important;max-width:1240px!important;margin-inline:auto!important;box-sizing:border-box}
+@media(max-width:1200px){.top,.hero.lux,.wrap:not(.donate-wrap),.rich-footer,.dash-row{width:calc(100% - 48px)!important}}
+@media(max-width:640px){.top,.hero.lux,.wrap:not(.donate-wrap),.rich-footer,.dash-row{width:calc(100% - 24px)!important}}
+
+.reveal{opacity:0;will-change:opacity,transform;
+  transition:opacity .85s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .85s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.reveal-up{transform:translateY(44px)}
+.reveal-top{transform:translateY(-36px)}
+.reveal-start{transform:translateX(56px)}
+.reveal-end{transform:translateX(-56px)}
+html[dir="ltr"] .reveal-start{transform:translateX(-56px)}
+html[dir="ltr"] .reveal-end{transform:translateX(56px)}
+.reveal-zoom{transform:translateY(30px) scale(.94)}
+.reveal.in{opacity:1!important;transform:none!important;animation:none!important}
+@media(max-width:640px){
+  .reveal-start,.reveal-end{transform:translateY(36px)}
+  html[dir="ltr"] .reveal-start,html[dir="ltr"] .reveal-end{transform:translateY(36px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}

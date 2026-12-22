@@ -42,7 +42,7 @@
 @if(view()==='home'){
 <section class="hero lux">
   <div class="hero-grid">
-    <div class="hero-copy">
+    <div class="hero-copy reveal reveal-start">
       <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('heroBadge')}}</span>
       <h1>{{t('heroBig1')}}<br><span>{{t('heroBig2')}}</span></h1>
       <p>{{t('heroPlatform')}}</p><p class="hero-area-line">{{t('heroTitle1')}} {{t('heroTitle2')}} · {{areaName(area())}}</p>
@@ -57,7 +57,7 @@
         <div><b>+99%</b><span>{{t('statSat')}}</span></div>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-visual reveal reveal-end" aria-hidden="true">
       <div class="hero-photo-wrap">
         <img class="hero-photo" src="doctors/hero-doctor.svg" [alt]="lang()==='ar'?'دكتور حياة':'Hayat doctor'">
         <div class="feat-chips">
@@ -70,10 +70,10 @@
       <div class="float-chip fc3"><span class="live-dot"></span>{{t('availToday')}} · {{areaName(area())}}</div>
     </div>
   </div>
-  <div class="trust-strip">
+  <div class="trust-strip reveal reveal-top">
     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> {{t('trustVerified')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> {{t('trustFast')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('trustReports')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('trustDonate')}}</span>
   </div>
-  <div class="panel lux-panel">
+  <div class="panel lux-panel reveal reveal-up">
     <div class="area-picker">
       <label class="area-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>
       <input list="egypt-areas" [placeholder]="lang()==='ar'?'حدد منطقتك يدويًا — اكتب واختار من كل مناطق مصر':'Pick your area manually — type to search all Egypt'" [ngModel]="areaName(area())" (ngModelChange)="pickArea($event)"></label>
@@ -91,19 +91,19 @@
 </section>
 
 <section class="wrap lux-wrap">
-  <div class="sec-head reveal"><h2>{{t('specMed')}}</h2><p>{{t('specMedP')}}</p></div>
+  <div class="sec-head reveal reveal-start"><h2>{{t('specMed')}}</h2><p>{{t('specMedP')}}</p></div>
   <div class="spec-tiles">
     @for(sp of specialties.slice(1);track sp;let i=$index){
-    <button class="spec-tile reveal" [class.on]="specialty()===sp" [style.animation-delay.ms]="i*60" (click)="pickSpecialty(sp)">
+    <button class="spec-tile reveal reveal-zoom" [class.on]="specialty()===sp" [style.--d.ms]="i*70" (click)="pickSpecialty(sp)">
       <img class="spec-photo" [src]="specImg(sp)" [alt]="specName(sp)" loading="lazy"><b>{{specName(sp)}}</b>
     </button>}
   </div>
-  <div class="row" id="doctors"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small class="count-chip">{{doctors().length}}</small></h2>
+  <div class="row reveal reveal-start" id="doctors"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small class="count-chip">{{doctors().length}}</small></h2>
   <span class="rail-nav"><button class="rail-btn" [disabled]="doctors().length<=1" (click)="scrollRail(-1)" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button class="rail-btn" [disabled]="doctors().length<=1" (click)="scrollRail(1)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></span>
   @if(!widened()){<button class="ghost" (click)="widened.set(true)">{{t('widen')}}</button>}@else{<button class="ghost" (click)="widened.set(false)">{{t('backArea')}}</button>}</div>
   <p class="demo">{{t('demo')}}</p>
   @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
-  <div class="marquee-wrap snap-wrap">
+  <div class="marquee-wrap snap-wrap reveal reveal-up">
   <div class="snap-rail" id="docRail" (mouseenter)="railPaused.set(true)" (mouseleave)="railPaused.set(false)" (focusin)="railPaused.set(true)" (focusout)="railPaused.set(false)" (touchstart)="railPaused.set(true)" (touchend)="railPaused.set(false);startRailTimer()">
   @for(d of doctors();track d.id;let i=$index){
     <article class="card lux-card card-in" [attr.dir]="lang()==='ar'?'rtl':'ltr'" [style.animation-delay.ms]="i*70">
@@ -139,16 +139,16 @@
   </div></div>
   @if(booked().length){<h2 class="sub-h">{{t('myBookings')}}</h2>@for(b of booked();track $index){<div class="report ok">{{b.name}} — {{docName(b.doctor)}} · {{bookingDateLabel(b)}} · {{slotLabel(b.slot)}} · {{areaName(b.area)}}</div>}}
 
-  <section class="how">
+  <section class="how reveal reveal-up">
     <h2>{{t('howTitle')}}</h2>
     <div class="steps">
-      <div class="step reveal"><span class="step-n">{{lang()==='ar'?'١':'1'}}</span><h3>{{t('step1t')}}</h3><p>{{t('step1d')}}</p></div>
-      <div class="step reveal"><span class="step-n">{{lang()==='ar'?'٢':'2'}}</span><h3>{{t('step2t')}}</h3><p>{{t('step2d')}}</p></div>
-      <div class="step reveal"><span class="step-n">{{lang()==='ar'?'٣':'3'}}</span><h3>{{t('step3t')}}</h3><p>{{t('step3d')}}</p></div>
+      <div class="step reveal reveal-start" style="--d:0ms"><span class="step-n">{{lang()==='ar'?'١':'1'}}</span><h3>{{t('step1t')}}</h3><p>{{t('step1d')}}</p></div>
+      <div class="step reveal reveal-up" style="--d:110ms"><span class="step-n">{{lang()==='ar'?'٢':'2'}}</span><h3>{{t('step2t')}}</h3><p>{{t('step2d')}}</p></div>
+      <div class="step reveal reveal-end" style="--d:220ms"><span class="step-n">{{lang()==='ar'?'٣':'3'}}</span><h3>{{t('step3t')}}</h3><p>{{t('step3d')}}</p></div>
     </div>
   </section>
   @if(justBooked()){<div class="success-banner"><span class="success-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
-  <section class="join-doc reveal">
+  <section class="join-doc reveal reveal-start">
     <div class="join-copy"><span class="faq-eyebrow">{{lang()==='ar'?'للدكاترة':'For doctors'}}</span>
     <h2>{{lang()==='ar'?'إنت دكتور؟ تواصل مع الأدمن':'Are you a doctor? Contact the admin'}}</h2>
     <p>{{lang()==='ar'?'ابعت بياناتك وهنراجع كارنيه النقابة، وبعد التوثيق هتظهر لمرضى منطقتك على حياة.':'Send your details; we review your syndicate card, then you appear to patients in your area.'}}</p></div>
@@ -165,7 +165,7 @@
       <a class="ghost wa-btn" [href]="joinWhatsApp()" target="_blank" rel="noopener">{{lang()==='ar'?'كلّم الأدمن واتساب':'WhatsApp the admin'}}</a></div>
     </div>
   </section>
-  <section class="faq reveal">
+  <section class="faq reveal reveal-end">
     <div class="faq-intro">
       <span class="faq-eyebrow"><i></i>{{t('faqEyebrow')}}</span>
       <h2>{{t('faqT')}}</h2>
@@ -183,7 +183,7 @@
       </details>}
     </div>
   </section>
-  <section class="donate-banner reveal">
+  <section class="donate-banner reveal reveal-zoom">
     <svg class="donate-ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H420 l18-28 22 52 16-38 12 14 H760 l18-28 22 52 16-38 12 14 H1200"/></svg>
     <div class="donate-copy">
       <span class="donate-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>{{t('donateEyebrow')}}</span>
@@ -486,7 +486,7 @@
   <button class="ghost" (click)="go('home')">{{t('home')}}</button></div>
 </section>}
 
-<footer class="rich-footer"><div class="foot-brand"><img class="logo" src="logo.svg" alt="" width="36" height="36"><div><b>Hayat@if(lang()==='ar'){ · حياة}</b><small>{{t('slogan2')}} · {{t('withHayat')}}</small></div></div><div class="portal-links"><span>{{t('portal')}}</span><button (click)="go('doctor')">{{t('doctorDash')}}</button><button (click)="go('admin')">{{t('admin')}}</button></div>
+<footer class="rich-footer reveal reveal-up"><div class="foot-brand"><img class="logo" src="logo.svg" alt="" width="36" height="36"><div><b>Hayat@if(lang()==='ar'){ · حياة}</b><small>{{t('slogan2')}} · {{t('withHayat')}}</small></div></div><div class="portal-links"><span>{{t('portal')}}</span><button (click)="go('doctor')">{{t('doctorDash')}}</button><button (click)="go('admin')">{{t('admin')}}</button></div>
 <div class="foot-login"><button class="primary" (click)="openAuth('login')">{{t('login')}}</button><button class="ghost" (click)="openAuth('register')">{{t('createAccount')}}</button></div><span class="foot-copy">© 2026 — {{t('footer')}}</span></footer>
 </div>
 <nav class="bottom">

@@ -402,11 +402,24 @@ export class App implements AfterViewInit, OnDestroy {
   private revealIo?: IntersectionObserver;
   observeReveals(){
     if(!this.revealIo){
-      this.revealIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');this.revealIo?.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px 60px 0px'});
+      this.revealIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');this.revealIo?.unobserve(e.target);}}),{threshold:.06,rootMargin:'0px 0px 40px 0px'});
       // Any reveal element added later (search/filter/view change) gets observed automatically
-      new MutationObserver(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>this.revealIo?.observe(el)))
+      new MutationObserver(()=>this.tagReveals())
         .observe(document.body,{childList:true,subtree:true});
     }
+    this.tagReveals();
+  }
+  // Site has a soul: every page/section/card/heading gathers in on scroll,
+  // alternating right/left/top/zoom with a gentle stagger — premium, not chaotic.
+  private tagReveals(){
+    const dirs=['reveal-start','reveal-end','reveal-up','reveal-top','reveal-zoom'];
+    const sel='.hero-copy,.hero-visual,.trust-strip,.lux-panel,.sec-head,.spec-tile,.row,.snap-wrap,.how,.step,.join-doc,.faq,.faq-item,.donate-banner,.rich-footer,.wrap.page>h2,.wrap.page>h3,.triage-hero,.triage-alert,.sym-card,.triage-result,.report,.pdf-card,.dash-card,.patient-head,.patient-stats>div,.settings-panel,.admin-row,.donate-card,.auth-shell,.success-card,.empty,.sub-h';
+    let i=0;
+    document.querySelectorAll(sel).forEach(el=>{
+      if(el.classList.contains('reveal')||el.closest('.modal,.sheet,.toast,.intro,.snap-rail'))return;
+      el.classList.add('reveal',dirs[i%dirs.length]);
+      (el as HTMLElement).style.setProperty('--d',`${(i%5)*80}ms`); i++;
+    });
     document.querySelectorAll('.reveal:not(.in)').forEach(el=>this.revealIo?.observe(el));
   }
   animateCounters(){
