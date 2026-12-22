@@ -138,7 +138,7 @@ export class App implements AfterViewInit {
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
-  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); otpReal=signal(false); otpBusy=signal(false); private otpInt:any=null; online=signal(navigator.onLine);
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); otpReal=signal(false); otpBusy=signal(false); pendingView=signal(''); private otpInt:any=null; online=signal(navigator.onLine);
   // Demo login state: only true after completing the OTP flow; persisted so a refresh keeps the account.
   loggedIn = signal(!!localStorage.getItem('hayat-user'));
   userPhone = signal(localStorage.getItem('hayat-user') || '');
@@ -156,7 +156,7 @@ export class App implements AfterViewInit {
     const ql = q.get('lang'), qt = q.get('theme'), qv = q.get('view');
     if (ql === 'ar' || ql === 'en') this.lang.set(ql);
     if (qt === 'light' || qt === 'dark') this.theme.set(qt);
-    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) this.view.set(qv === 'patient' && !this.loggedIn() ? 'auth' : qv as any);
+    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) if((qv==='patient'||qv==='reports')&&!this.loggedIn()){this.pendingView.set(qv);this.view.set('auth');}else this.view.set(qv as any);
     this.applyPrefs();
   }
 
@@ -249,7 +249,7 @@ export class App implements AfterViewInit {
     this.userPhone.set(this.authPhone()); this.loggedIn.set(true);
     if(this.authMode()==='register'){localStorage.setItem('hayat-user-name',this.authName().trim());this.userName.set(this.authName().trim());}
     this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
-    this.go('patient');
+    const dest=this.pendingView()||'patient'; this.pendingView.set(''); this.go(dest);
   }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
   donate() {
@@ -274,7 +274,7 @@ export class App implements AfterViewInit {
   newDonation(){this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
-  go(v: any) { if(v==='patient'&&!this.loggedIn()) v='auth'; this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
+  go(v: any) { if((v==='patient'||v==='reports')&&!this.loggedIn()){this.pendingView.set(v);v='auth';} this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
   openAccount(){ this.go(this.loggedIn()?'patient':'auth'); }
   openAuth(mode:'login'|'register'){ this.authMode.set(mode); this.changePhone(); this.go('auth'); }
   logout(){ localStorage.removeItem('hayat-user'); localStorage.removeItem('hayat-user-name');
