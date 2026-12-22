@@ -1377,3 +1377,24 @@ html[dir="ltr"] .triage-hero-media::after{background:linear-gradient(to right,tr
   .wrap.donate-wrap{width:calc(100% - 24px)!important}
   .patient-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 }
+
+/* Homepage sections unified, no clipping 2026-12-23 */
+html,body{overflow-x:clip}
+.lux-wrap>*{width:100%;max-width:100%;box-sizing:border-box}
+.lux-wrap h2,.lux-wrap h3{overflow-wrap:break-word;white-space:normal}
+.how{margin-top:52px}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{padding:24px 22px;min-width:0}
+.join-doc{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,52px);align-items:center;margin-top:60px}
+.join-copy{min-width:0;padding-inline-start:2px}
+.join-copy h2{font-size:clamp(28px,3.4vw,40px)}
+.join-form{min-width:0;width:100%;box-sizing:border-box}
+.donate-banner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,4vw,48px);align-items:center;padding:clamp(30px,4vw,48px)}
+.donate-copy,.donate-media{min-width:0}
+.donate-banner-img{height:320px;min-height:0;max-height:320px;object-fit:cover;object-position:center}
+.rich-footer{width:min(var(--shell),calc(100% - var(--shell-gutter)))!important;max-width:var(--shell)!important;margin-inline:auto!important;box-sizing:border-box}
+@media(max-width:860px){
+  .steps{grid-template-columns:1fr}
+  .join-doc,.donate-banner{grid-template-columns:1fr}
+  .donate-banner-img{height:240px;max-height:240px}
+}
