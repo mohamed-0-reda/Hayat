@@ -1,3 +1,10 @@
+@if(showIntro()){<div class="intro" (click)="showIntro.set(false)" role="button" aria-label="Hayat">
+  <div class="intro-glow"></div>
+  <svg class="intro-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#009688"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><rect x="17" y="13" width="8" height="38" rx="4" fill="url(#hg)"/><rect x="39" y="13" width="8" height="38" rx="4" fill="url(#hg)"/><path class="intro-pulse" d="M8 32h13l4-8 7 16 4-8h20" fill="none" stroke="#2EE6A8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="intro-name">Hayat <span>· حياة</span></div>
+  <div class="intro-slogan">{{t('slogan2')}}</div>
+  <button class="intro-sound" (click)="$event.stopPropagation();toggleIntroSound()">{{lang()==='ar'?'الصوت':'Sound'}}</button>
+</div>}
 <div class="scroll-progress" [style.width.%]="scrollPct()"></div>
 <div class="main">
 <header class="top">
@@ -43,12 +50,12 @@
       <div class="arch hero-photo-wrap">
         <img class="hero-photo" src="doctors/hero-doctor.svg" alt="دكتور حياة">
         <div class="feat-chips">
-          <span>♥ {{t('feat1')}}</span><span>◉ {{t('feat2')}}</span><span>⛨ {{t('feat3')}}</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('feat1')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> {{t('feat2')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> {{t('feat3')}}</span>
         </div>
         <svg class="pulse-line arch-pulse" viewBox="0 0 600 120" preserveAspectRatio="none"><path class="ecg-base" d="M0 62h150l22-38 38 76 24-38h150l20-30 34 60 22-30h140" fill="none" stroke="rgba(143,245,220,.25)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path class="ecg-run" d="M0 62h150l22-38 38 76 24-38h150l20-30 34 60 22-30h140" fill="none" stroke="#5ff2d6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
       </div>
       <div class="float-chip fc1"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('trustVerified')}}</div>
-      <div class="float-chip fc2"><b>4.9 ★</b> {{t('statRating')}}</div>
+      <div class="float-chip fc2"><b>4.9 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></b> {{t('statRating')}}</div>
       <div class="float-chip fc3"><span class="live-dot"></span>{{t('availToday')}} · {{areaName(area())}}</div>
     </div>
   </div>
@@ -62,7 +69,7 @@
     <div class="chips">@for(sp of specialties;track sp){<button [class.on]="specialty()===sp" (click)="specialty.set(sp)">{{specName(sp)}}</button>}</div>
   </div>
   <div class="trust-strip">
-    <span>✓ {{t('trustVerified')}}</span><span>⚡ {{t('trustFast')}}</span><span>▤ {{t('trustReports')}}</span><span>♥ {{t('trustDonate')}}</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> {{t('trustVerified')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> {{t('trustFast')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('trustReports')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('trustDonate')}}</span>
   </div>
 </section>
 
@@ -117,10 +124,10 @@
       <div class="step reveal"><span class="step-n">٣</span><h3>{{t('step3t')}}</h3><p>{{t('step3d')}}</p></div>
     </div>
   </section>
-  @if(justBooked()){<div class="success-banner"><span class="success-check">✓</span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
+  @if(justBooked()){<div class="success-banner"><span class="success-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
   <section class="donate-banner reveal"><img class="donate-banner-img" src="doctors/donate-heart.svg" alt="">
     <div><h2>{{t('donateBannerT')}}</h2><p>{{t('donateBannerP')}}</p></div>
-    <button class="donate-banner-btn" (click)="go('donate')">♥ {{t('donateNow')}}</button>
+    <button class="donate-banner-btn" (click)="go('donate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('donateNow')}}</button>
   </section>
 </section>
 }
@@ -154,14 +161,14 @@
 
 @if(view()==='reports'){
 <section class="wrap page"><h2>{{t('reportsTitle')}}</h2>
-@for(r of reports;track r.title;let i=$index){<article class="report pdf-card"><span class="pdf-ic">PDF</span><div><small>{{r.date}} · {{r.doctor}}</small><h3>{{r.title}}</h3><p>{{r.body}}</p><p class="rx">{{r.rx}}</p><small>PDF · {{i===0?'2.4':'1.1'}} MB</small></div><button class="ghost" (click)="showToast(t('viewReport'))">⬇ {{t('download')}}</button></article>}
+@for(r of reports;track r.title;let i=$index){<article class="report pdf-card"><span class="pdf-ic">PDF</span><div><small>{{r.date}} · {{r.doctor}}</small><h3>{{r.title}}</h3><p>{{r.body}}</p><p class="rx">{{r.rx}}</p><small>PDF · {{i===0?'2.4':'1.1'}} MB</small></div><button class="ghost" (click)="showToast(t('viewReport'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> {{t('download')}}</button></article>}
 <button class="primary big" (click)="showToast(t('viewReport'))">{{t('viewReport')}}</button>
 </section>}
 
 @if(view()==='doctor'){
 <section class="wrap page"><h2>{{t('doctorTitle')}} <small>{{t('demoTag')}}</small></h2>
 <div class="dash-head"><img class="avatar avatar-photo" src="doctors/hero-doctor.svg" alt=""><div><h3>د. أحمد محمد علي</h3><small>{{specName('قلب')}}</small></div></div>
-<div class="stats"><div><b>5</b><span>{{t('todayPatients')}}</span></div><div><b>3</b><span>{{t('newPatients')}}</span></div><div><b>4.9 ★</b><span>{{t('avgRating')}}</span></div></div>
+<div class="stats"><div><b>5</b><span>{{t('todayPatients')}}</span></div><div><b>3</b><span>{{t('newPatients')}}</span></div><div><b>4.9 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></b><span>{{t('avgRating')}}</span></div></div>
 <div class="chart-card"><h3>{{t('clinicStats')}}</h3>
 <svg class="line-chart" viewBox="0 0 600 220" preserveAspectRatio="none"><path class="chart-area" d="M0 180 L80 150 L150 165 L220 110 L300 130 L380 80 L460 100 L540 55 L600 70 L600 220 L0 220 Z"/><path class="chart-line" d="M0 180 L80 150 L150 165 L220 110 L300 130 L380 80 L460 100 L540 55 L600 70" fill="none"/></svg>
 <div class="chart-months"><span>يناير</span><span>فبراير</span><span>مارس</span><span>أبريل</span><span>مايو</span></div>
@@ -206,25 +213,25 @@
 
 @if(view()==='patient'){
 <section class="wrap page patient-dash">
-  <div class="patient-head"><div><h2>{{t('welcome')}} 👋</h2><p>{{t('welcomeP')}}</p></div><span class="bell">🔔</span></div>
+  <div class="patient-head"><div><h2>{{t('welcome')}} </h2><p>{{t('welcomeP')}}</p></div><span class="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span></div>
   <div class="stats patient-stats">
-    <div><b>500 {{t('fee')}}</b><span>♥ {{t('donateBalance')}}</span></div>
-    <div><b>3</b><span>▤ {{t('reportsCount')}}</span></div>
-    <div><b>{{booked().length?booked()[0].day+' '+t('dec2026'):'7 '+t('dec2026')}}</b><span>📅 {{t('nextAppt')}}</span></div>
+    <div><b>500 {{t('fee')}}</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('donateBalance')}}</span></div>
+    <div><b>3</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('reportsCount')}}</span></div>
+    <div><b>{{booked().length?booked()[0].day+' '+t('dec2026'):'7 '+t('dec2026')}}</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> {{t('nextAppt')}}</span></div>
   </div>
   <div class="row"><h2>{{t('upcoming')}}</h2><button class="ghost" (click)="go('reports')">{{t('viewAll')}}</button></div>
   @if(booked().length){@for(b of booked();track b.code){<div class="appt-card"><img class="avatar avatar-photo" [src]="b.photo" [alt]="b.doctor"><div><b>{{b.doctor}}</b><p>{{specName(b.specialty)}} · {{b.day}} {{t('dec2026')}} · {{b.slot}}</p><small>{{t('bookingNo')}} #{{b.code}}</small></div><button class="ghost" (click)="showToast(t('apptDetails'))">{{t('apptDetails')}}</button></div>}}
   @else{<div class="appt-card"><img class="avatar avatar-photo" src="doctors/hero-doctor.svg" alt=""><div><b>د. أحمد محمد علي</b><p>{{specName('قلب')}} · 7 {{t('dec2026')}} · 10:00 ص</p></div><button class="ghost" (click)="pickSpecialty('قلب');go('home')">{{t('apptDetails')}}</button></div>}
   <div class="side-menu">
-    <button (click)="go('patient')">▦ {{t('account')}}</button><button (click)="go('patient')">📅 {{t('appointments')}}</button>
-    <button (click)="go('reports')">▤ {{t('reports')}}</button><button (click)="go('donate')">♥ {{t('donationsT')}}</button>
-    <button (click)="showToast(t('settings'))">⚙ {{t('settings')}}</button><button class="logout" (click)="go('home')">{{t('logout')}}</button>
+    <button (click)="go('patient')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> {{t('account')}}</button><button (click)="go('patient')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> {{t('appointments')}}</button>
+    <button (click)="go('reports')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('reports')}}</button><button (click)="go('donate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('donationsT')}}</button>
+    <button (click)="showToast(t('settings'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> {{t('settings')}}</button><button class="logout" (click)="go('home')">{{t('logout')}}</button>
   </div>
 </section>}
 
 @if(view()==='success'&&lastBooking()){
 <section class="wrap page success-page">
-  <div class="success-card"><span class="success-big">✓</span>
+  <div class="success-card"><span class="success-big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
   <h2>{{t('successT')}}!</h2>
   <p>{{lastBooking().name}} — {{lastBooking().doctor}} · {{specName(lastBooking().specialty)}}</p>
   <p>{{lastBooking().day}} {{t('dec2026')}} · {{lastBooking().slot}} · {{lastBooking().fee}} {{t('fee')}}</p>

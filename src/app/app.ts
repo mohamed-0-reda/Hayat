@@ -139,7 +139,7 @@ export class App implements AfterViewInit {
   donateAmount = signal(100); donateMethod = signal('instapay');
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
-  triageStep = signal(0); calDay=signal(7); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; bookedDays=[3,9,15]; scrollPct = signal(0); heartBurst = signal(false); justBooked = signal(false);
+  triageStep = signal(0); calDay=signal(7); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; bookedDays=[3,9,15]; scrollPct = signal(0); showIntro = signal(!matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
@@ -183,7 +183,16 @@ export class App implements AfterViewInit {
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
-  ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); }
+  ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),2400); }
+  toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
+    try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
+      [0,.28].forEach((d,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=i?55:65;
+        g.gain.setValueAtTime(.0001,t0+d); g.gain.exponentialRampToValueAtTime(.22,t0+d+.03); g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);
+        o.connect(g).connect(ctx.destination); o.start(t0+d); o.stop(t0+d+.25); });
+      const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=880;
+      g.gain.setValueAtTime(.0001,t0+.55); g.gain.exponentialRampToValueAtTime(.06,t0+.62); g.gain.exponentialRampToValueAtTime(.0001,t0+1.1);
+      o.connect(g).connect(ctx.destination); o.start(t0+.55); o.stop(t0+1.15);
+    }catch(e){} }
   observeReveals(){
     const els=document.querySelectorAll('.reveal:not(.in)');
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
