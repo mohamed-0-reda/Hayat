@@ -129,7 +129,10 @@ const STR: Record<string, { ar: string; en: string }> = {
   authT:{ar:'تسجيل الدخول بالإيميل والباسورد',en:'Log in with email & password'},needPhone:{ar:'اكتب رقم موبايل صحيح 11 رقم يبدأ بـ01',en:'Enter a valid 11-digit mobile starting 01'},cancelBooking:{ar:'إلغاء الحجز',en:'Cancel booking'},cancelled:{ar:'اتلغى الحجز',en:'Booking cancelled'},offline:{ar:'انت أوفلاين — الحجوزات المحفوظة ظاهرة، والحجز الجديد محتاج نت',en:'You are offline — saved bookings shown, new booking needs internet'},faqEyebrow:{ar:'كل اللي محتاج تعرفه',en:'Everything you need to know'},faqP:{ar:'إجابات واضحة عن الحجز والدفع والخصوصية، من غير لف ودوران.',en:'Clear answers about booking, payment and privacy.'},faqHelpT:{ar:'لسه عندك سؤال؟',en:'Still have a question?'},faqHelpP:{ar:'فريق حياة بيرد عليك على واتساب في أوقات العمل.',en:'The Hayat team replies on WhatsApp during working hours.'},faq4q:{ar:'أقدر ألغي أو أغيّر معادي؟',en:'Can I cancel or reschedule?'},faq4a:{ar:'أيوه، الإلغاء مجاني قبل المعاد بـ3 ساعات من حسابك، وتقدر تحجز معاد جديد على طول.',en:'Yes — free cancellation up to 3 hours before, right from your account.'},faq5q:{ar:'تقاريري وروشتاتي سرية؟',en:'Are my reports private?'},faq5a:{ar:'أيوه، ملفك الطبي خاص بيك، ومفيش دكتور بيشوفه إلا اللي انت حاجز عنده وبموافقتك.',en:'Yes — your medical file is yours; only your chosen doctor sees it, with your consent.'},donateEyebrow:{ar:'حياة | دعم مجتمعي',en:'Hayat | Community support'},donateNote:{ar:'الدفع الإلكتروني بيتربط قريبًا',en:'Online payment is being connected'},dTrust1:{ar:'دعم كشوفات حقيقية',en:'Funds real visits'},dTrust2:{ar:'شفافية في أوجه الصرف',en:'Transparent spending'},dTrust3:{ar:'المنصة مجانية للمرضى',en:'Free for patients'},faqT:{ar:'أسئلة شائعة',en:'FAQ'},faq1q:{ar:'هل حياة بتشخّص حالتي؟',en:'Does Hayat diagnose me?'},faq1a:{ar:'لا، بنوجّهك للتخصص المناسب بس، والتشخيص عند الدكتور.',en:'No — we only point you to the right specialty.'},faq2q:{ar:'ليه بشوف دكاترة منطقتي بس؟',en:'Why only my area?'},faq2a:{ar:'عشان متسافرش وانت تعبان، وتقدر توسّع البحث باختيارك.',en:'So you do not travel while unwell; widen only if you choose.'},faq3q:{ar:'الدفع إزاي؟',en:'How do I pay?'},faq3a:{ar:'الدفع عند العيادة، والتبرع الإلكتروني لسه بيتربط.',en:'Pay at the clinic; online donation is being connected.'}, donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
 };
 
-const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kheima', 'القاهرة': 'Cairo', 'بنها': 'Benha', 'قليوب': 'Qalyub' };
+const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kheima', 'القاهرة': 'Cairo', 'بنها': 'Benha', 'قليوب': 'Qalyub','الجيزة':'Giza','الإسكندرية':'Alexandria','المنصورة':'Mansoura','طنطا':'Tanta','بهتيم':'Bahtim','مسطرد':'Mostorod','الشارع الجديد':'New Street','المنشية':'Mansheya','مدينة نصر':'Nasr City','وسط البلد':'Downtown' };
+const DOC_EN: Record<string,string>={'د. أحمد سامي':'Dr. Ahmed Samy','د. مريم خالد':'Dr. Mariam Khaled','د. كريم عادل':'Dr. Karim Adel','د. سارة محمود':'Dr. Sara Mahmoud','د. عمر فاروق':'Dr. Omar Farouk','د. هبة ناصر':'Dr. Heba Nasser','د. يوسف حاتم':'Dr. Youssef Hatem','د. نورهان علي':'Dr. Nourhan Ali','د. أحمد محمد علي':'Dr. Ahmed Mohamed Ali'};
+const BIO_EN: Record<string,string>={'استشاري باطنة وجهاز هضمي':'Internal medicine & gastroenterology consultant','أخصائية طب الأطفال وحديثي الولادة':'Pediatrics & newborn specialist','زراعة وتجميل الأسنان':'Dental implants & cosmetics','جلدية وتجميل وليزر':'Dermatology, cosmetics & laser','جراحة عظام ومفاصل':'Orthopedic & joint surgery','متابعة حمل وولادة':'Pregnancy follow-up & delivery','ليزك ومياه بيضاء':'LASIK & cataract','أنف وأذن وحنجرة':'ENT specialist','استشاري أمراض القلب والضغط، خبرة أكثر من ٢٠ سنة في تشخيص وعلاج أمراض القلب':'Cardiology & hypertension consultant, 20+ years experience'};
+const TRIAGE_EN: Record<string,[string,string]>={'خفقان / نهجان مع المجهود':['Palpitations / breathlessness','Bring any old ECG or echo'],'وجع بطن / حموضة / إسهال':['Stomach pain / acidity / diarrhea','Bring your medication list'],'طفل سخن / كحة / رضاعة':['Child fever / cough / feeding','Bring vaccination record'],'وجع سنان / لثة':['Tooth / gum pain','Avoid strong painkillers 2h before'],'وجع ضهر / ركبة / مفاصل':['Back / knee / joint pain','Bring old X-rays'],'حبوب / حساسية / شعر':['Acne / allergy / hair','No creams before visit'],'حمل / متابعة نساء':['Pregnancy / OB follow-up','Bring previous tests'],'ضعف نظر / وجع عين':['Weak vision / eye pain','Bring current glasses'],'ودن / مناخير / زور':['Ear / nose / throat','Note when symptoms started']};
 const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'قلب':'Cardiology','أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
 
 @Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
@@ -155,7 +158,7 @@ export class App implements AfterViewInit, OnDestroy {
   donateAmount = signal(100); donateMethod = signal('instapay'); donorName=signal(''); donorPhone=signal(''); donorEmail=signal(''); donorAnon=signal(false); donatePurpose=signal('visit'); donateProcessing=signal(false); lastDonation=signal<any>(null); donations=signal<any[]>(JSON.parse(localStorage.getItem('hayat-donations')||'[]'));
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
-  triageStep = signal(0); calDay=signal(7); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; bookedDays=[3,9,15]; scrollPct = signal(0); showIntro = signal(!matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
+  triageStep = signal(0); calDay=signal(0); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[0,1,2,3,4,5,6,7,8,9,10,11,12,13]; bookedDays:number[]=[]; scrollPct = signal(0); showIntro = signal(!matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
@@ -170,6 +173,31 @@ export class App implements AfterViewInit, OnDestroy {
   areaName(a: string) { return this.lang() === 'en' ? (AREA_EN[a] ?? a) : a; }
   specImg(s: string) { return SPEC_IMG[s] ?? ''; }
   specName(s: string) { return this.lang() === 'en' ? (SPEC_EN[s] ?? s) : s; }
+  docName(n:string){return this.lang()==='en'?(DOC_EN[n]??n):n;}
+  docBio(b:string){return this.lang()==='en'?(BIO_EN[b]??b):b;}
+  docExp(e:string){if(this.lang()!=='en')return e;return e.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace('سنة خبرة','years experience').replace('خبرة موثقة','Verified experience');}
+  docWait(w:string){if(this.lang()!=='en')return w;return w.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace('دقائق','min').replace('دقيقة','min');}
+  slotLabel(sl:string){if(this.lang()!=='en')return sl;return sl.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace('النهاردة','Today').replace('بكرة','Tomorrow').replace(' ص',' AM').replace(' م',' PM');}
+  num(n:any){return this.lang()==='en'?String(n).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))):String(n);}
+  triSymptom(tr:any){return this.lang()==='en'?(TRIAGE_EN[tr.symptom]?.[0]??tr.symptom):tr.symptom;}
+  triNote(tr:any){return this.lang()==='en'?(TRIAGE_EN[tr.symptom]?.[1]??tr.note):tr.note;}
+  // Booking calendar: next 14 days from today
+  calDate(offset:number){const d=new Date();d.setDate(d.getDate()+offset);return d;}
+  calDayNum(offset:number){return this.calDate(offset).getDate();}
+  calWeekday(offset:number){return this.calDate(offset).toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{weekday:'short'});}
+  calMonthLabel(){const a=this.calDate(0),b=this.calDate(13);const f=(d:Date)=>d.toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{month:'long',year:'numeric'});return f(a)===f(b)?f(a):f(a)+' – '+f(b);}
+  bookingDateLabel(b:any){if(b?.dateISO)return new Date(b.dateISO).toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{weekday:'short',day:'numeric',month:'long'});return (b?.day??'')+' '+this.t('dec2026');}
+  nextBookingLabel(){const up=this.booked().filter((b:any)=>!b.dateISO||new Date(b.dateISO)>=new Date(new Date().toDateString())).sort((a:any,b:any)=>(a.dateISO||'').localeCompare(b.dateISO||''));return up.length?this.bookingDateLabel(up[0]):this.calDate(1).toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'long'});}
+  daySlots(offset:number){const base=['٠٩:٠٠ ص','١٠:٣٠ ص','١٢:٠٠ م','٠٤:٠٠ م','٠٦:٠٠ م','٠٧:٣٠ م'];const d=this.calDate(offset);const seed=d.getDate()%3;return base.filter((_,i)=>i%3!==seed||offset===0&&i>2);}
+  pickDay(offset:number){this.calDay.set(offset);this.slot.set('');}
+  triageText=signal(''); analyzeTriage(){const q=this.triageText().trim().toLowerCase();if(!q){document.getElementById('triage-grid')?.scrollIntoView({behavior:'smooth'});return;}
+    const map:[string[],string][]=[[ ['قلب','خفقان','نهجان','صدر','heart','chest'],'قلب'],[['بطن','حموضة','معدة','إسهال','stomach'],'باطنة'],[['طفل','سخن','كحة','child','fever'],'أطفال'],[['سنان','أسنان','ضرس','لثة','tooth'],'أسنان'],[['ضهر','ركبة','مفصل','عظام','back','knee'],'عظام'],[['جلد','حبوب','حساسية','شعر','skin'],'جلدية'],[['حمل','نساء','ولادة','pregnan'],'نساء وتوليد'],[['عين','نظر','eye'],'عيون'],[['ودن','مناخير','زور','حلق','ear','throat'],'أنف وأذن']];
+    const hit=map.find(m=>m[0].some(k=>q.includes(k)));const tr=hit?this.triage.find((x:any)=>x.specialty===hit[1]):null;
+    if(tr)this.pickTriage(tr);else this.showToast(this.lang()==='ar'?'مش واضح التخصص — اختار أقرب عرض من الكروت':'Unclear — pick the closest symptom card');}
+  settingsOpen=signal(false);
+  downloadReport(r:any){const txt=`Hayat | حياة\n${r.title}\n${r.date} · ${r.doctor}\n\n${r.body}\nRx: ${r.rx}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='hayat-report.txt';a.click();URL.revokeObjectURL(a.href);this.showToast(this.lang()==='ar'?'اتنزل التقرير':'Report downloaded');}
+  saveSettings(){localStorage.setItem('hayat-settings',JSON.stringify({name:this.userName(),email:this.userEmail(),area:this.area(),lang:this.lang(),theme:this.theme()}));this.showToast(this.lang()==='ar'?'اتحفظت الإعدادات':'Settings saved');}
+
 
   applyPrefs() {
     const l = this.lang(), th = this.theme();
@@ -229,8 +257,8 @@ export class App implements AfterViewInit, OnDestroy {
   railTouchEnd(e:TouchEvent){if(this.railTouchX===null)return;const dx=(e.changedTouches[0]?.clientX??this.railTouchX)-this.railTouchX;this.railTouchX=null;if(Math.abs(dx)>42)this.scrollRail(dx>0?1:-1);}
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
-    if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
-    const bk={doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
+    if(!this.slot()){this.showToast(this.lang()==='ar'?'اختار اليوم والمعاد الأول':'Pick a day and time first');return;} if (!this.selected() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
+    const bk={dateISO:this.calDate(this.calDay()).toISOString(),doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
   private async hashPassword(password:string,salt:string){
@@ -254,12 +282,12 @@ export class App implements AfterViewInit, OnDestroy {
     const ar=this.lang()==='ar', email=this.authEmail().trim().toLowerCase(), pw=this.authPassword();
     const err=(a:string,e:string)=>this.authError.set(ar?a:e);
     this.authError.set('');
-    if(this.turnstileKey){ if(!this.turnstileToken()){err('أكد إنك مش روبوت الأول','Please complete the human check first');return;} }
-    else if(!this.humanChecked()||Number(this.mathAnswer())!==this.mathA()+this.mathB()){err('أكد إنك مش روبوت وحل السؤال الحسابي صح','Confirm you are human and solve the math question');this.newMath();this.mathAnswer.set('');return;}
     const isStaffLogin=this.authMode()==='login'&&['mohamed','mohamed@hayat.app','doctor@hayat.app'].includes(email);
     if(!isStaffLogin&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('اكتب إيميل صحيح','Enter a valid email');return;}
     if(this.authMode()==='register'&&['mohamed@hayat.app','doctor@hayat.app'].includes(email)){err('الإيميل ده محجوز','This email is reserved');return;}
     if(pw.length<8){err('الباسورد 8 حروف على الأقل','Password must be at least 8 characters');return;}
+    if(this.turnstileKey){ if(!this.turnstileToken()){err('أكد إنك مش روبوت الأول','Please complete the human check first');return;} }
+    else if(!this.humanChecked()||Number(this.mathAnswer())!==this.mathA()+this.mathB()){err('أكد إنك مش روبوت وحل السؤال الحسابي صح','Confirm you are human and solve the math question');this.newMath();this.mathAnswer.set('');return;}
     const users=this.authUsers(), existing=users.find(u=>u.email===email);
     this.authBusy.set(true);
     try{
@@ -336,7 +364,7 @@ export class App implements AfterViewInit, OnDestroy {
   donate() {
     const amt=Number(this.donateAmount());
     if(!amt||amt<10){this.showToast(this.t('needAmount'));return;}
-    if((this.donateMethod()==='vodafone'||this.donateMethod()==='fawry') && !/^01\d{9}$/.test(this.donorPhone().trim())){this.showToast(this.t('needDonorPhone'));return;}
+    if(!/^01\d{9}$/.test(this.donorPhone().trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.donorEmail().trim())){this.showToast(this.lang()==='ar'?'اكتب رقم موبايل أو إيميل صحيح عشان نبعتلك الإيصال':'Enter a valid mobile or email for your receipt');return;}
     if(this.donorPhone().trim() && !/^01\d{9}$/.test(this.donorPhone().trim())){this.showToast(this.t('needDonorPhone'));return;}
     this.donateProcessing.set(true);
     setTimeout(()=>{
