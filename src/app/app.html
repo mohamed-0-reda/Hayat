@@ -1,10 +1,16 @@
 @if(showIntro()){<div class="intro" (click)="showIntro.set(false)" role="status" aria-label="Hayat loading">
   <div class="intro-stage" aria-hidden="true">
-    <svg class="intro-wide" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="intro-line" d="M0 60 H430 l18-34 22 62 18-28 H1000" fill="none" stroke="#2EE6A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <img class="intro-badge" src="logo.svg" alt="">
+    <svg class="intro-wide" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <path class="intro-base" d="M0 60 H300 l16-30 20 56 16-26 H468 l18-38 24 70 18-32 H700 l16-30 20 56 16-26 H1000"/>
+      <path class="intro-trail" d="M0 60 H300 l16-30 20 56 16-26 H468 l18-38 24 70 18-32 H700 l16-30 20 56 16-26 H1000"/>
+      <path class="intro-line" d="M0 60 H300 l16-30 20 56 16-26 H468 l18-38 24 70 18-32 H700 l16-30 20 56 16-26 H1000"/>
+      <circle class="intro-head" r="5"><animateMotion dur="1.7s" begin="0.1s" fill="freeze" path="M0 60 H300 l16-30 20 56 16-26 H468 l18-38 24 70 18-32 H700 l16-30 20 56 16-26 H1000"/></circle>
+    </svg>
+    <div class="intro-badge-wrap"><img class="intro-badge" src="logo.svg" alt=""><span class="intro-shine"></span></div>
     <div class="intro-name">Hayat <span>|</span> حياة</div>
     <div class="intro-tag">صحتك.. مسؤوليتنا</div>
     <div class="intro-bar"><i></i></div>
+    <div class="intro-skip">دوس في أي مكان للتخطي</div>
   </div>
 </div>}
 
@@ -51,7 +57,7 @@
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <div class="arch hero-photo-wrap">
+      <div class="hero-photo-wrap">
         <img class="hero-photo" src="doctors/hero-doctor.svg" alt="دكتور حياة">
         <div class="feat-chips">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('feat1')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> {{t('feat2')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> {{t('feat3')}}</span>
