@@ -143,6 +143,23 @@
     </div>
   </section>
   @if(justBooked()){<div class="success-banner"><span class="success-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>{{t('successT')}}</b><p>{{t('successP')}}</p></div></div>}
+  <section class="join-doc reveal">
+    <div class="join-copy"><span class="faq-eyebrow">{{lang()==='ar'?'للدكاترة':'For doctors'}}</span>
+    <h2>{{lang()==='ar'?'إنت دكتور؟ تواصل مع الأدمن':'Are you a doctor? Contact the admin'}}</h2>
+    <p>{{lang()==='ar'?'ابعت بياناتك وهنراجع كارنيه النقابة، وبعد التوثيق هتظهر لمرضى منطقتك على حياة.':'Send your details; we review your syndicate card, then you appear to patients in your area.'}}</p></div>
+    <div class="join-form">
+      <label class="auth-field"><span>{{lang()==='ar'?'الاسم':'Name'}}</span><input [placeholder]="lang()==='ar'?'د. ...':'Dr. ...'" [ngModel]="joinForm().name" (ngModelChange)="setJoin('name',$event)"></label>
+      <div class="auth-row">
+        <label class="auth-field"><span>{{lang()==='ar'?'التخصص':'Specialty'}}</span><select [ngModel]="joinForm().specialty" (ngModelChange)="setJoin('specialty',$event)">@for(sp of specialties.slice(1);track sp){<option [value]="sp">{{specName(sp)}}</option>}</select></label>
+        <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><select [ngModel]="joinForm().area" (ngModelChange)="setJoin('area',$event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
+      </div>
+      <label class="auth-field"><span>{{t('phone')}}</span><input placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel" maxlength="11" [ngModel]="joinForm().phone" (ngModelChange)="setJoin('phone',$event.replace(/[^0-9]/g,''))"></label>
+      <label class="auth-field"><span>{{lang()==='ar'?'ملحوظة التوثيق (كارنيه النقابة)':'Verification note (syndicate card)'}}</span><input [placeholder]="lang()==='ar'?'مثال: معايا كارنيه النقابة وجاهز أبعته':'e.g. I have my syndicate card ready'" [ngModel]="joinForm().note" (ngModelChange)="setJoin('note',$event)"></label>
+      @if(joinDone()){<p class="join-ok">{{lang()==='ar'?'وصل طلبك ✓ الأدمن هيراجعه ويتواصل معاك.':'Request received ✓ The admin will review and contact you.'}}</p>}
+      <div class="join-actions"><button class="primary" (click)="submitJoin()">{{lang()==='ar'?'ابعت طلب الانضمام':'Send join request'}}</button>
+      <a class="ghost wa-btn" [href]="joinWhatsApp()" target="_blank" rel="noopener">{{lang()==='ar'?'كلّم الأدمن واتساب':'WhatsApp the admin'}}</a></div>
+    </div>
+  </section>
   <section class="faq reveal">
     <div class="faq-intro">
       <span class="faq-eyebrow"><i></i>{{t('faqEyebrow')}}</span>
@@ -254,10 +271,45 @@
 <div class="report">اكتب تقرير المتابعة والروشتة بعد الكشف، وهتوصل للمريض في ملفه على طول.</div>
 </section>}
 
-@if(view()==='admin'){
-<section class="wrap page"><h2>{{t('adminTitle')}} <small>{{t('demoTag')}}</small></h2>
-<div class="stats"><div><b>124</b><span>{{t('verifiedDoctors')}}</span></div><div><b>8.5K</b><span>{{lang()==='ar'?'مستخدم':'users'}}</span></div><div><b>520</b><span>{{t('donate')}}</span></div><div><b>١</b><span>{{t('verifyRequests')}}</span></div><div><b>{{statAreas()}}</b><span>{{t('areasCount')}}</span></div></div>
-<div class="report">طلب توثيق: د. نور الدين — أنف وأذن، بنها. مستني مراجعة كارنيه النقابة قبل الظهور للمرضى.</div>
+@if(view()==='admin'&&role()==='admin'){
+<section class="wrap page admin-page"><h2>{{t('adminTitle')}}</h2>
+<div class="stats"><div><b>{{allDoctors().length}}</b><span>{{lang()==='ar'?'دكتور في المنصة':'doctors on platform'}}</span></div><div><b>{{joinRequests().length}}</b><span>{{lang()==='ar'?'طلب انضمام مستني':'pending join requests'}}</span></div><div><b>{{booked().length}}</b><span>{{lang()==='ar'?'حجز محفوظ':'saved bookings'}}</span></div><div><b>{{donations().length}}</b><span>{{t('donate')}}</span></div></div>
+
+<h3 class="admin-h">{{lang()==='ar'?'طلبات انضمام الدكاترة':'Doctor join requests'}}</h3>
+@if(!joinRequests().length){<div class="report">{{lang()==='ar'?'مفيش طلبات جديدة دلوقتي.':'No new requests right now.'}}</div>}
+@for(r of joinRequests();track r.id){<div class="report admin-row"><div><b>{{r.name}}</b><small>{{specName(r.specialty)}} · {{areaName(r.area)}} · <span dir="ltr">{{r.phone}}</span>@if(r.note){ · {{r.note}}}</small></div>
+<div class="admin-actions"><a class="ghost" [href]="'https://wa.me/2'+r.phone" target="_blank" rel="noopener">WhatsApp</a>
+<button class="primary" (click)="approveJoin(r)">{{lang()==='ar'?'قبول وإضافة':'Approve & add'}}</button>
+<button class="ghost danger-ghost" (click)="rejectJoin(r)">{{lang()==='ar'?'رفض':'Reject'}}</button></div></div>}
+
+<h3 class="admin-h" id="admin-doc-form">{{editingId()?(lang()==='ar'?'تعديل دكتور':'Edit doctor'):(lang()==='ar'?'إضافة دكتور جديد':'Add a new doctor')}}</h3>
+<div class="admin-form">
+  <label class="auth-field"><span>{{lang()==='ar'?'اسم الدكتور':'Doctor name'}}</span><input placeholder="د. ..." [ngModel]="docForm().name" (ngModelChange)="setDoc('name',$event)"></label>
+  <div class="auth-row">
+    <label class="auth-field"><span>{{lang()==='ar'?'التخصص':'Specialty'}}</span><select [ngModel]="docForm().specialty" (ngModelChange)="setDoc('specialty',$event)">@for(sp of specialties.slice(1);track sp){<option [value]="sp">{{specName(sp)}}</option>}</select></label>
+    <label class="auth-field"><span>{{lang()==='ar'?'المنطقة':'Area'}}</span><select [ngModel]="docForm().area" (ngModelChange)="setDoc('area',$event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
+  </div>
+  <div class="auth-row">
+    <label class="auth-field"><span>{{lang()==='ar'?'سعر الكشف (ج)':'Fee (EGP)'}}</span><input type="number" min="1" inputmode="numeric" placeholder="250" [ngModel]="docForm().fee" (ngModelChange)="setDoc('fee',$event)"></label>
+    <label class="auth-field"><span>{{lang()==='ar'?'الخبرة':'Experience'}}</span><input [placeholder]="lang()==='ar'?'مثال: 10 سنة خبرة':'e.g. 10 years'" [ngModel]="docForm().exp" (ngModelChange)="setDoc('exp',$event)"></label>
+  </div>
+  <div class="auth-row">
+    <label class="auth-field"><span>{{lang()==='ar'?'الحي / العنوان':'District'}}</span><input [ngModel]="docForm().district" (ngModelChange)="setDoc('district',$event)"></label>
+    <label class="auth-field"><span>{{lang()==='ar'?'موبايل / واتساب':'Mobile / WhatsApp'}}</span><input placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel" maxlength="11" [ngModel]="docForm().phone" (ngModelChange)="setDoc('phone',$event.replace(/[^0-9]/g,''))"></label>
+  </div>
+  <label class="auth-field"><span>{{lang()==='ar'?'نبذة':'Bio'}}</span><input [ngModel]="docForm().bio" (ngModelChange)="setDoc('bio',$event)"></label>
+  <label class="auth-field"><span>{{lang()==='ar'?'رابط الصورة (اختياري)':'Photo URL (optional)'}}</span><input dir="ltr" placeholder="https://..." [ngModel]="docForm().photo" (ngModelChange)="setDoc('photo',$event)"></label>
+  <div class="join-actions"><button class="primary" (click)="saveDoctor()">{{editingId()?(lang()==='ar'?'حفظ التعديل':'Save changes'):(lang()==='ar'?'إضافة الدكتور':'Add doctor')}}</button>
+  @if(editingId()){<button class="ghost" (click)="resetDocForm()">{{t('cancel')}}</button>}</div>
+</div>
+
+<h3 class="admin-h">{{lang()==='ar'?'كل الدكاترة':'All doctors'}} ({{allDoctors().length}})</h3>
+@for(d of allDoctors();track d.id){<div class="report admin-row" [class.doc-hidden]="d.hidden"><img class="admin-thumb" [src]="d.photo" alt="">
+<div class="admin-doc-info"><b>{{d.name}}@if(d.hidden){ <small>({{lang()==='ar'?'مخفي':'hidden'}})</small>}</b><small>{{specName(d.specialty)}} · {{areaName(d.area)}} — {{d.district}} · {{d.fee}} {{t('fee')}} · <span dir="ltr">{{d.phone}}</span></small></div>
+<div class="admin-actions"><button class="ghost" (click)="editDoctor(d)">{{lang()==='ar'?'تعديل':'Edit'}}</button>
+<button class="ghost" (click)="toggleHideDoctor(d)">{{d.hidden?(lang()==='ar'?'إظهار':'Show'):(lang()==='ar'?'إخفاء':'Hide')}}</button>
+<button class="ghost danger-ghost" (click)="deleteDoctor(d)">{{lang()==='ar'?'حذف':'Delete'}}</button></div></div>}
+<button class="ghost" (click)="logout()">{{lang()==='ar'?'تسجيل خروج الأدمن':'Log out admin'}}</button>
 </section>}
 
 @if(view()==='donate'){
@@ -385,8 +437,8 @@
           <select [ngModel]="authArea()" (ngModelChange)="authArea.set($event)">@for(a of areas;track a){<option [value]="a">{{areaName(a)}}</option>}</select></label>
         </div>
       }
-      <label class="auth-field"><span>{{lang()==='ar'?'الإيميل':'Email'}}</span>
-      <input type="email" placeholder="name@example.com" dir="ltr" autocomplete="email" [ngModel]="authEmail()" (ngModelChange)="authEmail.set($event)"></label>
+      <label class="auth-field"><span>{{authMode()==='login'?(lang()==='ar'?'الإيميل أو اسم المستخدم':'Email or username'):(lang()==='ar'?'الإيميل':'Email')}}</span>
+      <input type="text" placeholder="name@example.com" dir="ltr" autocomplete="email" [ngModel]="authEmail()" (ngModelChange)="authEmail.set($event)"></label>
       <label class="auth-field"><span>{{lang()==='ar'?'الباسورد':'Password'}}</span>
         <span class="pw-wrap"><input [type]="showPassword()?'text':'password'" dir="ltr" [autocomplete]="authMode()==='register'?'new-password':'current-password'" [placeholder]="lang()==='ar'?'8 حروف على الأقل':'At least 8 characters'" [ngModel]="authPassword()" (ngModelChange)="authPassword.set($event)" (keyup.enter)="submitAuth()">
         <button type="button" class="pw-eye" (click)="showPassword.set(!showPassword())" [attr.aria-label]="lang()==='ar'?(showPassword()?'إخفاء الباسورد':'إظهار الباسورد'):(showPassword()?'Hide password':'Show password')">@if(showPassword()){<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>}@else{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>}</button></span></label>

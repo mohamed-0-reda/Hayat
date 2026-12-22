@@ -1245,3 +1245,21 @@ html[dir="ltr"] .marquee-set{direction:ltr}
   .hero.lux{padding-inline:16px}
   .rich-footer{padding-inline:20px}
 }
+
+/* Admin doctor management + doctor join (admin-only management) */
+.join-doc{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:start;margin:64px 0 8px;width:100%;box-sizing:border-box}
+.join-copy h2{font-size:clamp(30px,4vw,44px);line-height:1.25;margin:16px 0 10px}
+.join-copy p{color:var(--muted);line-height:1.95;font-size:16.5px;margin:0}
+.join-form,.admin-form{display:grid;gap:14px;background:var(--card,#fff);border:1px solid rgba(0,150,136,.16);border-radius:28px;padding:26px;box-shadow:0 24px 54px rgba(7,51,47,.09)}
+.join-actions{display:flex;gap:10px;flex-wrap:wrap}.join-actions .primary,.join-actions .ghost{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding-inline:24px;text-decoration:none}
+.wa-btn{color:#00796b!important;border-color:rgba(0,150,136,.45)!important}
+.join-ok{margin:0;padding:13px 16px;border-radius:14px;background:rgba(46,230,168,.16);color:#00796b;font-weight:600}
+.admin-h{margin:40px 0 16px;font-size:24px}
+.admin-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.admin-row small{display:block;color:var(--muted);margin-top:4px;line-height:1.7}
+.admin-doc-info{flex:1;min-width:200px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.admin-actions .primary,.admin-actions .ghost{min-height:44px;display:inline-flex;align-items:center;padding-inline:18px;text-decoration:none}
+.admin-thumb{width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:top center;flex:none}
+.doc-hidden{opacity:.55}
+@media(max-width:860px){.join-doc{grid-template-columns:1fr;margin-top:48px}.join-form,.admin-form{padding:20px 16px}.admin-actions{margin-inline-start:0}}

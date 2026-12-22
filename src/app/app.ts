@@ -142,6 +142,11 @@ export class App implements AfterViewInit {
   // Local demo auth (until Supabase): users + SHA-256 salted hash in this browser only, never the plain password.
   private savedSession = (()=>{ try{ return JSON.parse(localStorage.getItem('hayat-session')||sessionStorage.getItem('hayat-session')||'null'); }catch{ return null; } })();
   loggedIn = signal(!!this.savedSession?.email);
+  role = signal<string>(this.savedSession?.role || 'patient');
+  allDoctors = signal<Doctor[]>((()=>{ try{ const d=JSON.parse(localStorage.getItem('hayat-doctors')||'null'); return Array.isArray(d)&&d.length?d:DOCTORS; }catch{ return DOCTORS; } })());
+  joinRequests = signal<any[]>((()=>{ try{ return JSON.parse(localStorage.getItem('hayat-join-requests')||'[]'); }catch{ return []; } })());
+  docForm=signal<any>({name:'',specialty:'باطنة',area:'شبرا الخيمة',district:'',fee:'',exp:'',bio:'',phone:'',photo:''}); editingId=signal<number|null>(null);
+  joinForm=signal<any>({name:'',specialty:'باطنة',area:'شبرا الخيمة',phone:'',note:''}); joinDone=signal(false);
   userEmail = signal(this.savedSession?.email || '');
   userName = signal(this.savedSession?.name || '');
   toast = signal(''); railReverse=signal(false); railBoost=signal(false); private railBoostT:any=null; triageResult = signal<any>(null); emergency = signal(false);
@@ -157,7 +162,7 @@ export class App implements AfterViewInit {
     const ql = q.get('lang'), qt = q.get('theme'), qv = q.get('view');
     if (ql === 'ar' || ql === 'en') this.lang.set(ql);
     if (qt === 'light' || qt === 'dark') this.theme.set(qt);
-    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) if((qv==='patient'||qv==='reports')&&!this.loggedIn()){this.pendingView.set(qv);this.view.set('auth');}else this.view.set(qv as any);
+    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) if(((qv==='patient'||qv==='reports')&&!this.loggedIn())||(qv==='admin'&&this.role()!=='admin')||(qv==='doctor'&&!['doctor','admin'].includes(this.role()))){this.pendingView.set(qv);this.view.set('auth');}else this.view.set(qv as any);
     this.applyPrefs(); this.newMath();
   }
 
@@ -178,7 +183,7 @@ export class App implements AfterViewInit {
   toggleTheme() { this.theme.set(this.theme() === 'light' ? 'dark' : 'light'); this.applyPrefs(); }
 
   doctors = computed(() => {
-    let list = DOCTORS.filter(d => d.verified);
+    let list = this.allDoctors().filter((d:any) => d.verified && !d.hidden);
     if (!this.widened()) list = list.filter(d => d.area === this.area());
     if (this.specialty() !== 'الكل') list = list.filter(d => d.specialty === this.specialty());
     if (this.query()) list = list.filter(d => d.name.includes(this.query()) || d.specialty.includes(this.query()));
@@ -214,13 +219,13 @@ export class App implements AfterViewInit {
   }
   private authUsers():any[]{ try{ return JSON.parse(localStorage.getItem('hayat-users')||'[]'); }catch{ return []; } }
   private startSession(u:any){
-    const sess={name:u.name,email:u.email,area:u.area||''}; if(u.area)this.setArea(u.area);
+    const sess={name:u.name,email:u.email,area:u.area||'',role:u.role||'patient'}; this.role.set(sess.role); if(u.area)this.setArea(u.area);
     (this.rememberMe()?localStorage:sessionStorage).setItem('hayat-session',JSON.stringify(sess));
     if(!this.rememberMe())localStorage.removeItem('hayat-session'); else sessionStorage.removeItem('hayat-session');
     this.userName.set(u.name); this.userEmail.set(u.email); this.loggedIn.set(true);
     this.authPassword.set(''); this.authConfirm.set('');
     this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
-    const dest=this.pendingView()||'patient'; this.pendingView.set(''); this.go(dest);
+    const dest=this.pendingView()||(sess.role==='admin'?'admin':sess.role==='doctor'?'doctor':'patient'); this.pendingView.set(''); this.go(dest);
   }
   async submitAuth(){
     if(this.authBusy())return;
@@ -229,7 +234,9 @@ export class App implements AfterViewInit {
     this.authError.set('');
     if(this.turnstileKey){ if(!this.turnstileToken()){err('أكد إنك مش روبوت الأول','Please complete the human check first');return;} }
     else if(!this.humanChecked()||Number(this.mathAnswer())!==this.mathA()+this.mathB()){err('أكد إنك مش روبوت وحل السؤال الحسابي صح','Confirm you are human and solve the math question');this.newMath();this.mathAnswer.set('');return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('اكتب إيميل صحيح','Enter a valid email');return;}
+    const isStaffLogin=this.authMode()==='login'&&['mohamed','mohamed@hayat.app','doctor@hayat.app'].includes(email);
+    if(!isStaffLogin&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('اكتب إيميل صحيح','Enter a valid email');return;}
+    if(this.authMode()==='register'&&['mohamed@hayat.app','doctor@hayat.app'].includes(email)){err('الإيميل ده محجوز','This email is reserved');return;}
     if(pw.length<8){err('الباسورد 8 حروف على الأقل','Password must be at least 8 characters');return;}
     const users=this.authUsers(), existing=users.find(u=>u.email===email);
     this.authBusy.set(true);
@@ -247,6 +254,12 @@ export class App implements AfterViewInit {
         const user={name,age,phone,gender:this.authGender(),area:this.authArea(),email,salt,hash:await this.hashPassword(pw,salt),created:new Date().toISOString()};
         localStorage.setItem('hayat-users',JSON.stringify([...users,user]));
         this.startSession(user);
+      }else if(isStaffLogin){
+        const staff=email==='doctor@hayat.app'
+          ?{name:'د. أحمد محمد علي',email,role:'doctor',salt:'b8b6ac38ed475ce1f3a90fa7c6fe6802',hash:'42a3e992673d41b8550414db18b30a8dedcb123b75c93864278147a39fa26b90'}
+          :{name:'Mohamed Reda',email:'mohamed@hayat.app',role:'admin',salt:'207e59a823ed9922166f1549f02824e5',hash:'e71de064d55b25891de7a48de54538b8753cbf6db594d543390ea3231410aa36'};
+        if(await this.hashPassword(pw,staff.salt)!==staff.hash){err('الباسورد غلط — جرّب تاني','Wrong password — try again');return;}
+        this.startSession(staff);
       }else{
         if(!existing){err('مفيش حساب بالإيميل ده — اعمل حساب جديد','No account with this email — create one');return;}
         if(await this.hashPassword(pw,existing.salt)!==existing.hash){err('الباسورد غلط — جرّب تاني','Wrong password — try again');return;}
@@ -261,6 +274,40 @@ export class App implements AfterViewInit {
       w.turnstile.render(el,{sitekey:this.turnstileKey,callback:(tok:string)=>this.turnstileToken.set(tok),'expired-callback':()=>this.turnstileToken.set('')}); };
     if(w.turnstile){draw();return;}
     const sc=document.createElement('script'); sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async=true; sc.onload=draw; document.head.appendChild(sc); }
+
+  private saveDoctors(){ localStorage.setItem('hayat-doctors',JSON.stringify(this.allDoctors())); }
+  setDoc(k:string,v:any){ this.docForm.update(f=>({...f,[k]:v})); }
+  setJoin(k:string,v:any){ this.joinForm.update(f=>({...f,[k]:v})); }
+  resetDocForm(){ this.editingId.set(null); this.docForm.set({name:'',specialty:'باطنة',area:'شبرا الخيمة',district:'',fee:'',exp:'',bio:'',phone:'',photo:''}); }
+  editDoctor(d:any){ this.editingId.set(d.id); this.docForm.set({name:d.name,specialty:d.specialty,area:d.area,district:d.district||'',fee:d.fee,exp:d.exp||'',bio:d.bio||'',phone:d.phone||'',photo:d.photo||''}); document.getElementById('admin-doc-form')?.scrollIntoView({behavior:'smooth'}); }
+  saveDoctor(){ const f=this.docForm(), ar=this.lang()==='ar';
+    if(!f.name?.trim()||!(Number(f.fee)>0)){ this.showToast(ar?'اكتب اسم الدكتور وسعر الكشف':'Enter doctor name and fee'); return; }
+    if(f.phone&&!/^01\d{9}$/.test(f.phone.trim())){ this.showToast(this.t('needPhone')); return; }
+    const base:any={name:f.name.trim(),specialty:f.specialty,area:f.area,district:f.district?.trim()||f.area,fee:Number(f.fee),exp:f.exp?.trim()||(ar?'خبرة موثقة':'Verified experience'),bio:f.bio?.trim()||'',phone:f.phone?.trim()||'',photo:f.photo?.trim()||'doctors/doc1.svg',verified:true};
+    if(this.editingId()){ this.allDoctors.update(ds=>ds.map(d=>d.id===this.editingId()?{...d,...base}:d)); this.showToast(ar?'اتعدل الدكتور':'Doctor updated'); }
+    else{ const id=Math.max(0,...this.allDoctors().map(d=>d.id))+1;
+      this.allDoctors.update(ds=>[{id,rating:5,reviews:0,wait:ar?'١٥ دقيقة':'15 min',slots:['النهاردة ٦:٠٠ م','بكرة ٥:٠٠ م'],...base},...ds]);
+      this.showToast(ar?'اتضاف الدكتور وظهر في الموقع':'Doctor added and live on site'); }
+    this.saveDoctors(); this.resetDocForm(); }
+  deleteDoctor(d:any){ if(!confirm(this.lang()==='ar'?`حذف ${d.name} نهائيًا؟`:`Delete ${d.name}?`))return;
+    this.allDoctors.update(ds=>ds.filter(x=>x.id!==d.id)); this.saveDoctors(); this.showToast(this.lang()==='ar'?'اتحذف الدكتور':'Doctor deleted'); }
+  toggleHideDoctor(d:any){ this.allDoctors.update(ds=>ds.map(x=>x.id===d.id?{...x,hidden:!(x as any).hidden}:x)); this.saveDoctors(); }
+  submitJoin(){ const f=this.joinForm(), ar=this.lang()==='ar';
+    if(!f.name?.trim()){ this.showToast(ar?'اكتب اسمك':'Enter your name'); return; }
+    if(!/^01\d{9}$/.test((f.phone||'').trim())){ this.showToast(this.t('needPhone')); return; }
+    const req={id:Date.now(),...f,name:f.name.trim(),phone:f.phone.trim(),date:new Date().toISOString(),status:'pending'};
+    this.joinRequests.update(r=>[req,...r]); localStorage.setItem('hayat-join-requests',JSON.stringify(this.joinRequests()));
+    this.joinDone.set(true); this.showToast(ar?'وصل طلبك للأدمن — هيتواصل معاك للتوثيق':'Request sent to admin for verification'); }
+  joinWhatsApp(){ const f=this.joinForm();
+    const msg=this.lang()==='ar'?`أهلًا، أنا ${f.name||'دكتور'} — تخصص ${f.specialty} في ${f.area}. عاوز أنضم لمنصة حياة وأتوثق بكارنيه النقابة. رقمي ${f.phone||''}`:`Hello, I am ${f.name||'a doctor'} (${f.specialty}, ${f.area}). I want to join Hayat and verify with my syndicate card. My number ${f.phone||''}`;
+    return 'https://wa.me/201124074802?text='+encodeURIComponent(msg); }
+  approveJoin(r:any){ const id=Math.max(0,...this.allDoctors().map(d=>d.id))+1;
+    this.allDoctors.update(ds=>[{id,name:r.name.startsWith('د.')?r.name:'د. '+r.name,specialty:r.specialty,area:r.area,district:r.area,fee:250,rating:5,reviews:0,wait:'١٥ دقيقة',phone:r.phone,verified:true,photo:'doctors/doc1.svg',exp:'خبرة موثقة',slots:['النهاردة ٦:٠٠ م','بكرة ٥:٠٠ م'],bio:r.note||''},...ds]);
+    this.saveDoctors(); this.joinRequests.update(rs=>rs.filter(x=>x.id!==r.id));
+    localStorage.setItem('hayat-join-requests',JSON.stringify(this.joinRequests()));
+    this.showToast(this.lang()==='ar'?'اتقبل الدكتور وظهر في الموقع — عدّل سعره وبياناته من القائمة':'Doctor approved and live — edit fee/details in the list'); }
+  rejectJoin(r:any){ this.joinRequests.update(rs=>rs.filter(x=>x.id!==r.id));
+    localStorage.setItem('hayat-join-requests',JSON.stringify(this.joinRequests())); }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
   donate() {
     const amt=Number(this.donateAmount());
@@ -284,11 +331,11 @@ export class App implements AfterViewInit {
   newDonation(){this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
-  go(v: any) { if((v==='patient'||v==='reports')&&!this.loggedIn()){this.pendingView.set(v);v='auth';} this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
+  go(v: any) { if(((v==='patient'||v==='reports')&&!this.loggedIn())||(v==='admin'&&this.role()!=='admin')||(v==='doctor'&&!['doctor','admin'].includes(this.role()))){this.pendingView.set(v);v='auth';} this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
   openAccount(){ this.go(this.loggedIn()?'patient':'auth'); }
   openAuth(mode:'login'|'register'){ this.switchAuth(mode); this.go('auth'); setTimeout(()=>this.renderTurnstile(),80); }
   logout(){ localStorage.removeItem('hayat-session'); sessionStorage.removeItem('hayat-session');
-    this.loggedIn.set(false); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
+    this.loggedIn.set(false); this.role.set('patient'); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
   ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),3300); }
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
