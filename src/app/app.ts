@@ -194,6 +194,7 @@ export class App implements AfterViewInit {
       document.getElementById('doctors')?.scrollIntoView({behavior:'smooth'});
     },()=>{ this.locating.set(false); this.showToast(this.t('locateFail')); },{timeout:10000,maximumAge:300000});
   }
+  scrollRail(dir:number){document.getElementById('docRail')?.scrollBy({left:dir*360,behavior:'smooth'});}
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
     if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}

@@ -93,10 +93,11 @@
     </button>}
   </div>
   <div class="row" id="doctors"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small>{{doctors().length}}</small></h2>
+  <span class="rail-nav"><button class="rail-btn" (click)="scrollRail(1)" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button class="rail-btn" (click)="scrollRail(-1)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></span>
   @if(!widened()){<button class="ghost" (click)="widened.set(true)">{{t('widen')}}</button>}@else{<button class="ghost" (click)="widened.set(false)">{{t('backArea')}}</button>}</div>
   <p class="demo">{{t('demo')}}</p>
   @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
-  <div class="grid">
+  <div class="doc-rail" id="docRail">
   @for(d of doctors();track d.id;let i=$index){
     <article class="card lux-card card-in" [style.animation-delay.ms]="i*70">
       <div class="portrait photo-portrait"><img [src]="d.photo" [alt]="d.name" loading="lazy">
@@ -203,14 +204,33 @@
 </div></div>}
 
 @if(view()==='triage'){
-<section class="wrap page triage-page"><h2>{{t('triageTitle')}}</h2>
-<div class="alert">{{t('triageAlert')}}</div>
-<button class="danger" (click)="emergency.set(true);triageResult.set(null)">{{t('emergencyBtn')}}</button>
-@if(emergency()){<div class="alert red">{{t('emergencyMsg')}}</div>}
-<div class="triage-progress"><span [class.on]="triageStep()>=0">١</span><i [class.fill]="triageStep()>=1"></i><span [class.on]="triageStep()>=1">٢</span></div><div class="grid triage-grid">@for(tr of triage;track tr.symptom){<button class="sym" [class.sel]="triageResult()===tr" (click)="pickTriage(tr)">{{tr.symptom}}</button>}</div>
-@if(triageResult()){<div class="report result"><h3>{{t('triageResult1')}} {{specName(triageResult().specialty)}} {{t('triageResult2')}}</h3>
-<p>{{triageResult().note}}</p>
-<button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">{{t('seeDoctors')}} {{specName(triageResult().specialty)}} {{t('seeDoctorsIn')}} {{areaName(area())}}</button></div>}
+<section class="wrap page triage-page">
+  <div class="triage-hero">
+    <div class="triage-hero-copy">
+      <span class="badge">{{t('aiTriage')}}</span>
+      <h2>{{t('triageTitle')}}</h2>
+      <p>{{t('aiTriageP')}}</p>
+      <div class="triage-progress"><span [class.on]="triageStep()>=0">١</span><i [class.fill]="triageStep()>=1"></i><span [class.on]="triageStep()>=1">٢</span></div>
+    </div>
+    <img class="triage-hero-img" src="doctors/hero-doctor.svg" alt="">
+  </div>
+  <div class="alert triage-alert">{{t('triageAlert')}}</div>
+  <button class="danger" (click)="emergency.set(true);triageResult.set(null)">{{t('emergencyBtn')}}</button>
+  @if(emergency()){<div class="alert red">{{t('emergencyMsg')}}</div>}
+  <div class="triage-grid">
+    @for(tr of triage;track tr.symptom;let i=$index){
+    <button class="sym sym-card" [class.sel]="triageResult()===tr" [style.animation-delay.ms]="i*55" (click)="pickTriage(tr)">
+      <img [src]="specImg(tr.specialty)" [alt]="specName(tr.specialty)" loading="lazy">
+      <span class="sym-body"><b>{{tr.symptom}}</b><small>{{specName(tr.specialty)}}</small></span>
+      <span class="sym-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+    </button>}
+  </div>
+  @if(triageResult()){<div class="report result triage-result">
+    <img [src]="specImg(triageResult().specialty)" [alt]="specName(triageResult().specialty)">
+    <div><h3>{{t('triageResult1')}} {{specName(triageResult().specialty)}} {{t('triageResult2')}}</h3>
+    <p>{{triageResult().note}}</p>
+    <button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">{{t('seeDoctors')}} {{specName(triageResult().specialty)}} {{t('seeDoctorsIn')}} {{areaName(area())}}</button></div>
+  </div>}
 </section>}
 
 @if(view()==='reports'){

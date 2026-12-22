@@ -1034,3 +1034,78 @@ html[data-theme="dark"] .hero .lux-panel .locate-privacy{color:#a9cdc4}
   .hero.lux{padding-inline:14px}
   .lux-panel{padding:14px 12px}
 }
+
+/* ===== Doctors horizontal carousel + triage premium + donate wide 2026-12-22 ===== */
+.doc-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin-top:14px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.doc-rail::-webkit-scrollbar{display:none}
+.doc-rail .lux-card{flex:0 0 min(348px,86vw);scroll-snap-align:start;height:auto}
+.rail-nav{display:inline-flex;gap:8px;margin-inline-start:auto}
+.rail-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(0,150,136,.35);background:var(--card);
+  color:#00796b;display:grid;place-items:center;cursor:pointer;transition:.22s;box-shadow:0 10px 24px rgba(7,51,47,.1)}
+.rail-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail-btn:hover{background:linear-gradient(135deg,#009688,#0077B6);color:#fff;transform:translateY(-2px)}
+.rail-btn:active{transform:scale(.94)}
+@media(max-width:640px){.rail-nav{display:none}.doc-rail{gap:14px;padding-inline:2px}.doc-rail .lux-card{flex-basis:min(318px,88vw)}}
+
+/* Triage premium */
+.triage-hero{position:relative;overflow:hidden;border-radius:32px;display:grid;grid-template-columns:1.15fr .85fr;
+  background:linear-gradient(135deg,#07181C 0%,#07332F 55%,#009688 135%);color:#fff;box-shadow:0 30px 64px rgba(7,24,28,.32)}
+.triage-hero-copy{padding:38px 36px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.triage-hero-copy h2{margin:0;font-size:clamp(28px,4.6vw,44px);line-height:1.3;color:#fff}
+.triage-hero-copy p{margin:0;color:#cfe8e2;line-height:1.9;font-size:16.5px;max-width:480px}
+.triage-hero .badge{align-self:flex-start}
+.triage-hero .triage-progress{margin:10px 0 0;max-width:260px}
+.triage-hero-img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:top center;display:block}
+.triage-alert{margin-top:20px}
+.triage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.sym-card{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column;align-items:stretch;
+  border-radius:22px;animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;position:relative}
+.sym-card img{width:100%;height:118px;object-fit:cover;object-position:center;display:block;transition:transform .45s}
+.sym-card:hover img{transform:scale(1.07)}
+.sym-body{display:flex;flex-direction:column;gap:4px;padding:15px 17px 17px}
+.sym-body b{font-size:16px;line-height:1.55}
+.sym-body small{color:#00796b;font-weight:700;font-size:13px}
+.sym-check{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#009688,#0077B6);color:#fff;display:grid;place-items:center;
+  opacity:0;transform:scale(.5);transition:.28s cubic-bezier(.34,1.56,.64,1);box-shadow:0 10px 22px rgba(0,119,182,.4)}
+.sym-check svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sym-card.sel{border-color:#009688;box-shadow:0 0 0 3px rgba(46,230,168,.35),0 22px 44px rgba(0,150,136,.22)}
+.sym-card.sel .sym-check{opacity:1;transform:scale(1)}
+.triage-result{display:flex;gap:20px;align-items:center;margin-top:24px;padding:20px;border-radius:26px;
+  border:1.5px solid rgba(0,150,136,.4);background:linear-gradient(120deg,rgba(46,230,168,.12),transparent 60%),var(--card)}
+.triage-result img{width:150px;height:150px;object-fit:cover;border-radius:20px;flex:none}
+.triage-result h3{margin:0 0 8px;font-size:22px}.triage-result p{color:var(--muted);line-height:1.85;margin:0 0 14px}
+@media(max-width:860px){.triage-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .triage-hero{grid-template-columns:1fr;border-radius:26px}
+  .triage-hero-copy{padding:26px 22px 20px}
+  .triage-hero-img{min-height:190px;max-height:220px}
+  .triage-grid{gap:11px}
+  .sym-card img{height:82px}
+  .sym-body{padding:11px 12px 13px}.sym-body b{font-size:13.5px}.sym-body small{font-size:12px}
+  .triage-result{flex-direction:column;text-align:center}
+  .triage-result img{width:100%;height:150px}
+  .triage-result .primary{width:100%}
+}
+
+/* Donate page: wide premium layout */
+.donate-wrap{max-width:1180px;width:100%}
+.donate-card{padding:clamp(26px,4.5vw,52px);border-radius:36px;text-align:start}
+.donate-card .donate-hero-img{max-height:360px;border-radius:28px}
+.donate-card h2{font-size:clamp(30px,4.4vw,46px);text-align:center}
+.donate-card>p{text-align:center;max-width:680px;font-size:17px}
+.donate-stats{max-width:760px;margin-inline:auto}
+.donate-card .amounts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.donate-card .amounts button{min-height:58px;font-size:17px}
+.donate-card .pay-methods{grid-template-columns:repeat(4,1fr)}
+.donate-card .purpose-grid button{min-height:64px;font-size:16px}
+.donate-summary,.donate-receipt{max-width:760px;margin-inline:auto}
+.donate-btn{display:block;width:min(560px,100%);margin-inline:auto;min-height:60px;font-size:18px}
+@media(max-width:900px){.donate-card .pay-methods{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .donate-wrap{padding-inline:12px}
+  .donate-card{padding:24px 16px;border-radius:26px}
+  .donate-card .amounts{grid-template-columns:repeat(3,1fr)}
+  .donate-card .pay-methods{grid-template-columns:1fr}
+}
