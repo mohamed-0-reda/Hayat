@@ -1558,3 +1558,15 @@ html[data-theme="dark"] .lux-panel .search select,html[data-theme="dark"] .area-
 html[data-theme="dark"] .lux-panel .search select option{background:#0a2530;color:#eaf6f8}
 html[data-theme="dark"] .bottom{background:rgba(7,24,28,.96);color:#eaf6f8}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0a2530;color:#eaf6f8;border-color:#1e4554}
+
+/* Doctor-contact + FAQ live outside .lux-wrap: pin them to the 1240 shell */
+.join-doc,.faq{width:min(1240px,calc(100% - 64px))!important;max-width:1240px!important;margin-inline:auto!important;box-sizing:border-box;overflow-x:clip}
+.join-doc{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.faq{grid-template-columns:minmax(260px,380px) minmax(0,1fr)}
+.join-copy,.join-form,.faq-intro,.faq-list{min-width:0;max-width:100%}
+.join-copy h2,.faq-intro h2{overflow-wrap:break-word;white-space:normal}
+.main{overflow-x:clip}
+.reveal.in{transform:none!important}
+@media(max-width:1200px){.join-doc,.faq{width:calc(100% - 48px)!important}}
+@media(max-width:860px){.join-doc,.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.join-doc,.faq{width:calc(100% - 24px)!important}}
