@@ -1277,3 +1277,10 @@ html[data-theme="dark"] .area-search{background:#0a2530;color:#9fc6bd}html[data-
 .pw-wrap{direction:ltr}
 .pw-wrap input{padding-left:18px!important;padding-right:60px!important;text-align:left}
 .pw-eye{left:auto!important;right:6px!important;inset-inline-end:auto!important}
+
+/* Specialty chips: hover lift/shadow never clipped by scroll container */
+.chips{margin:6px 0 0;padding:14px 8px 18px;gap:10px;scroll-padding-inline:8px}
+.chips button{transition:transform .25s var(--ease-spring),box-shadow .25s,background .25s}
+.chips button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,119,182,.22)}
+.chips button.on{box-shadow:0 8px 18px rgba(0,150,136,.35)}
+.chips button:focus-visible{outline:2px solid #2EE6A8;outline-offset:2px}
