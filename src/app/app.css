@@ -844,3 +844,66 @@ html[data-theme="dark"] .top .pref{background:rgba(255,255,255,.08);color:#eaf6f
 
 /* Doctor cards: entrance animation on render, never hidden after search/filter */
 .card-in{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}
+
+/* ===== Doctor cards premium compact 2026-12-22: consistent heights, aligned foot ===== */
+.grid{align-items:stretch;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.lux-card{height:100%;padding:0;gap:0;display:flex;flex-direction:column;border-radius:24px;overflow:hidden}
+.lux-card:hover{transform:translateY(-6px);border-color:rgba(0,150,136,.4);box-shadow:0 28px 52px var(--shadow-lg)}
+.lux-card .photo-portrait{height:196px;flex:none}
+.lux-card .photo-portrait img{object-position:center 16%}
+.portrait-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,24,28,.14),transparent 34%,transparent 58%,rgba(7,24,28,.42))}
+.lux-card .avail-pill{top:12px;inset-inline-start:12px;z-index:3;padding:6px 11px;font-size:12.5px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lux-card .fav{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:40px;height:40px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 22px rgba(7,24,28,.28);transition:transform .22s,background .22s,color .22s}
+.lux-card .fav:hover{transform:scale(1.1)}
+.lux-card .fav.on{background:#e6f7f2;color:#009688}
+.lux-card .rate-pill{position:absolute;bottom:12px;inset-inline-start:12px;z-index:3;padding:6px 11px;font-size:14px;
+  background:rgba(255,248,225,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 22px rgba(7,24,28,.28)}
+.lux-card:hover .rate-pill{transform:none}
+.lux-card .demo-photo{bottom:14px;inset-inline-end:12px;z-index:3;font-size:10.5px;padding:3px 8px}
+.card-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px}
+.lux-card .info{min-width:0}
+.lux-card .info h3{margin:0;font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lux-card .bio{margin:6px 0 0;font-size:13.5px;line-height:1.65;min-height:44.6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip-row{display:flex;flex-wrap:nowrap;gap:7px;margin-top:12px;overflow:hidden}
+.chip-row .spec-chip,.chip-row .ver-chip,.chip-row .exp-chip{flex:none;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;margin:0}
+.chip-row .exp-chip{background:transparent;border:1px solid var(--line-strong);color:var(--muted)}
+.chip-row .ver-chip svg{width:13px;height:13px}
+.lux-card .meta{margin:0;padding:14px 0 0;border-top:1px dashed var(--line-strong);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;font-size:13px}
+.lux-card .meta>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.lux-card .meta em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lux-card .meta svg{width:15px;height:15px;flex:none}
+.lux-card .meta-wait{justify-self:end}
+.lux-card .meta .slot-chip{grid-column:1/-1;justify-content:center;padding:7px 12px;border-radius:12px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lux-card .card-foot{margin-top:auto;padding:0;display:flex;align-items:stretch;gap:12px}
+.lux-card .fee{flex:none;min-width:66px;display:flex;flex-direction:column;justify-content:center}
+.lux-card .fee b{display:flex;align-items:baseline;gap:4px;font-size:24px;line-height:1.1}
+.lux-card .fee b small{font-size:13px;color:var(--muted);font-weight:600}
+.lux-card .fee>span{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.lux-card .actions{flex:1;display:flex;gap:8px;min-width:0}
+.lux-card .primary{flex:1;min-height:50px;padding:0 14px;border-radius:14px;font-size:15.5px;white-space:nowrap}
+.lux-card .wa{min-height:50px;padding:0 14px;border-radius:14px;font-size:14.5px;justify-content:center;white-space:nowrap}
+.lux-card .wa svg{width:18px;height:18px;flex:none}
+.lux-card .fav:focus-visible,.lux-card .primary:focus-visible,.lux-card .wa:focus-visible{outline:3px solid rgba(46,230,168,.65);outline-offset:2px}
+html[data-theme="dark"] .lux-card .rate-pill{background:rgba(58,44,8,.92);color:#f5c65c;border-color:#6b5210}
+html[data-theme="dark"] .lux-card .fav{background:rgba(13,42,48,.9);color:#cdeee4}
+html[data-theme="dark"] .lux-card .fav.on{color:#2EE6A8}
+@media(max-width:500px){
+  .lux-card .photo-portrait{height:178px}
+  .card-body{padding:16px 16px 18px;gap:12px}
+  .lux-card .info h3{font-size:18px}
+  .lux-card .fee{min-width:58px}.lux-card .fee b{font-size:22px}
+  .lux-card .wa{padding:0 11px;font-size:13.5px}
+}
+@media(max-width:360px){
+  .lux-card .wa span{display:none}
+  .lux-card .wa{width:50px;padding:0}
+  .chip-row .exp-chip{display:none}
+}

@@ -94,28 +94,32 @@
   @for(d of doctors();track d.id;let i=$index){
     <article class="card lux-card card-in" [style.animation-delay.ms]="i*70">
       <div class="portrait photo-portrait"><img [src]="d.photo" [alt]="d.name" loading="lazy">
+        <span class="portrait-shade" aria-hidden="true"></span>
         <span class="avail-pill"><span class="live-dot"></span>{{t('availToday')}}</span>
+        <button class="fav" [class.on]="favs().has(d.id)" (click)="toggleFav(d.id,$event)" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button>
+        <div class="rate-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6z"/></svg><b>{{d.rating}}</b><small>({{d.reviews}})</small></div>
         <span class="demo-photo">{{lang()==='ar'?'صورة تجريبية':'Demo photo'}}</span>
       </div>
-      <div class="card-head">
-        <img class="avatar avatar-photo" [src]="d.photo" [alt]="d.name">
+      <div class="card-body">
         <div class="info">
-          <h3>{{d.name}}</h3>
-          <p class="bio">{{d.bio}}</p>
-          <span class="spec-chip">{{specName(d.specialty)}}</span>
-          <span class="ver-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('verified')}}</span>
+          <h3 [title]="d.name">{{d.name}}</h3>
+          <p class="bio" [title]="d.bio">{{d.bio}}</p>
+          <div class="chip-row">
+            <span class="spec-chip">{{specName(d.specialty)}}</span>
+            <span class="ver-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('verified')}}</span>
+            <span class="exp-chip">{{d.exp}}</span>
+          </div>
         </div>
-        <button class="fav" [class.on]="favs().has(d.id)" (click)="toggleFav(d.id,$event)" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button><div class="rate-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6z"/></svg><b>{{d.rating}}</b><small>({{d.reviews}})</small></div>
-      </div>
-      <div class="meta">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(d.area)}} — {{d.district}}</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 4.2 2.5-.8 1.3L11 13.5V6h2v6.6z"/></svg>{{t('wait')}} {{d.wait}}</span>
-        <span class="slot-chip">{{t('nextSlot')}}: {{d.slots[0]}}</span>
-      </div>
-      <div class="card-foot">
-        <div class="fee"><b>{{d.fee}} {{t('fee')}}</b><small>{{t('visit')}}</small></div>
-        <div class="actions"><button class="primary" (click)="selected.set(d)">{{t('book')}}</button>
-        <a class="wa" [href]="'https://wa.me/2'+d.phone" target="_blank" rel="noopener" [attr.aria-label]="t('whatsapp')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>{{t('whatsapp')}}</span></a></div>
+        <div class="meta">
+          <span class="meta-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg><em>{{areaName(d.area)}} — {{d.district}}</em></span>
+          <span class="meta-wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 4.2 2.5-.8 1.3L11 13.5V6h2v6.6z"/></svg><em>{{t('wait')}} {{d.wait}}</em></span>
+          <span class="slot-chip">{{t('nextSlot')}}: {{d.slots[0]}}</span>
+        </div>
+        <div class="card-foot">
+          <div class="fee"><b>{{d.fee}}<small>{{t('fee')}}</small></b><span>{{t('visit')}}</span></div>
+          <div class="actions"><button class="primary" (click)="selected.set(d)">{{t('book')}}</button>
+          <a class="wa" [href]="'https://wa.me/2'+d.phone" target="_blank" rel="noopener" [attr.aria-label]="t('whatsapp')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>{{t('whatsapp')}}</span></a></div>
+        </div>
       </div>
     </article>}
   </div>
