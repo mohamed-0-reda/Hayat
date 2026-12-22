@@ -713,3 +713,26 @@ img,svg{max-width:100%}
 .intro-stage{width:100vw;max-width:none}
 .intro-wide{width:100vw;left:50%}
 @keyframes introWide{0%,55%{opacity:1;width:100vw}82%,100%{opacity:0;width:18vw}}
+
+/* ===== Fix 2026-12-22 night: centered containers, full-width loading pulse, 9 real-photo specialty tiles ===== */
+/* No sidebar exists in the patient site — the old 238px offset shifted everything left */
+.main{margin-inline-start:0!important;margin-inline:auto;width:100%}
+.sidebar{display:none!important}
+@media(min-width:1100px){.top nav{display:flex}}
+.top,.hero,.wrap,.rich-footer,.dash-row{margin-inline:auto}
+.hero{max-width:1180px;width:calc(100% - 24px)}
+.wrap{width:100%}
+/* Loading pulse: edge to edge of the screen at every size, no width-shrink animation */
+.intro-stage{width:100vw;max-width:none;height:100dvh}
+.intro-wide{position:absolute;top:calc(50% - 52px);left:0;right:0;width:100vw;height:120px;transform:translateY(-50%);animation:introFade 2.4s var(--ease-out) both}
+@keyframes introFade{0%,70%{opacity:1}100%{opacity:0}}
+/* Specialty tiles: 9 real photos — 9 across desktop, 3x3 tablet/mobile, never a lone 9th */
+.spec-tiles{grid-template-columns:repeat(9,1fr);gap:10px}
+.spec-tile{padding:8px 8px 14px;gap:10px;overflow:hidden}
+.spec-photo{width:100%;height:88px;object-fit:cover;object-position:center;border-radius:16px;display:block;transition:transform .35s var(--ease-spring)}
+.spec-tile:hover .spec-photo{transform:scale(1.07)}
+.spec-tile.on{outline:2px solid var(--mint);outline-offset:-2px}
+@media(max-width:1024px){.spec-tiles{grid-template-columns:repeat(9,1fr)}.spec-photo{height:72px}.spec-tile b{font-size:12.5px}}
+@media(max-width:860px){.spec-tiles{grid-template-columns:repeat(3,1fr);gap:10px}.spec-photo{height:96px}.spec-tile b{font-size:14px}}
+@media(max-width:500px){.spec-tiles{grid-template-columns:repeat(3,1fr);gap:8px}.spec-photo{height:70px;border-radius:13px}.spec-tile{padding:6px 6px 11px;border-radius:18px}.spec-tile b{font-size:12.5px}}
+@media(max-width:360px){.spec-tiles{grid-template-columns:repeat(3,1fr)}.spec-photo{height:60px}}

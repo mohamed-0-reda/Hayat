@@ -3,6 +3,7 @@
 // when the Hayat Supabase project is created. Demo doctors are labelled in UI.
 export interface Doctor{id:number;name:string;specialty:string;area:string;district:string;fee:number;rating:number;reviews:number;wait:string;phone:string;verified:boolean;photo:string;exp:string;slots:string[];bio:string}
 export const AREAS=['شبرا الخيمة','القاهرة','بنها','قليوب'];
+export const SPEC_IMG:Record<string,string>={'قلب':'specialties/heart.svg','باطنة':'specialties/internal.svg','أطفال':'specialties/kids.svg','أسنان':'specialties/teeth.svg','عظام':'specialties/bones.svg','جلدية':'specialties/skin.svg','نساء وتوليد':'specialties/women.svg','عيون':'specialties/eyes.svg','أنف وأذن':'specialties/ent.svg'};
 export const SPECIALTIES=['الكل','قلب','باطنة','أطفال','أسنان','عظام','جلدية','نساء وتوليد','عيون','أنف وأذن'];
 export const DOCTORS:Doctor[]=[
 {id:1,name:'د. أحمد سامي',specialty:'باطنة',area:'شبرا الخيمة',district:'بهتيم',fee:250,rating:4.8,reviews:214,wait:'٢٠ دقيقة',phone:'01000000001',verified:true,photo:'doctors/doc5.svg',exp:'9 سنة خبرة',slots:['النهاردة ٦:٠٠ م','النهاردة ٧:٣٠ م','بكرة ٥:٠٠ م'],bio:'استشاري باطنة وجهاز هضمي'},

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, computed, HostListener, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AREAS, DOCTORS, REPORTS, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
+import { AREAS, DOCTORS, REPORTS, SPEC_IMG, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
 
 type Lang = 'ar' | 'en';
 type Theme = 'light' | 'dark';
@@ -152,6 +152,7 @@ export class App implements AfterViewInit {
 
   t(key: string) { return STR[key]?.[this.lang()] ?? key; }
   areaName(a: string) { return this.lang() === 'en' ? (AREA_EN[a] ?? a) : a; }
+  specImg(s: string) { return SPEC_IMG[s] ?? ''; }
   specName(s: string) { return this.lang() === 'en' ? (SPEC_EN[s] ?? s) : s; }
 
   applyPrefs() {
