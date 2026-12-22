@@ -104,16 +104,14 @@
   <p class="demo">{{t('demo')}}</p>
   @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
   <div class="marquee-wrap snap-wrap">
-  <button class="marquee-arrow arrow-left" [hidden]="doctors().length<=1" (click)="scrollRail(-1)" [attr.aria-label]="lang()==='ar'?'السابق':'Previous'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-  <button class="marquee-arrow arrow-right" [hidden]="doctors().length<=1" (click)="scrollRail(1)" [attr.aria-label]="lang()==='ar'?'التالي':'Next'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <div class="snap-rail" id="docRail" (mouseenter)="railPaused.set(true)" (mouseleave)="railPaused.set(false)" (focusin)="railPaused.set(true)" (focusout)="railPaused.set(false)" (touchstart)="railPaused.set(true)" (touchend)="railPaused.set(false);startRailTimer()">
   @for(d of doctors();track d.id;let i=$index){
-    <article class="card lux-card card-in" [style.animation-delay.ms]="i*70">
+    <article class="card lux-card card-in" [attr.dir]="lang()==='ar'?'rtl':'ltr'" [style.animation-delay.ms]="i*70">
       <div class="portrait photo-portrait"><img [src]="d.photo" [alt]="docName(d.name)" loading="lazy">
         <span class="portrait-shade" aria-hidden="true"></span>
         <span class="avail-pill"><span class="live-dot"></span>{{t('availToday')}}</span>
         <button class="fav" [class.on]="favs().has(d.id)" (click)="toggleFav(d.id,$event)" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button>
-        <div class="rate-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6z"/></svg><b>{{d.rating}}</b><small>({{d.reviews}})</small></div>
+        <div class="rate-pill" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6z"/></svg><b>{{d.rating}}</b><small>({{d.reviews}})</small></div>
         <span class="demo-photo">{{lang()==='ar'?'صورة تجريبية':'Demo photo'}}</span>
       </div>
       <div class="card-body">
@@ -123,7 +121,7 @@
           <div class="chip-row">
             <span class="spec-chip">{{specName(d.specialty)}}</span>
             <span class="ver-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3.6-3.6 1.4-1.4 2.2 2.2 4.6-4.6 1.4 1.4-6 6z"/></svg>{{t('verified')}}</span>
-            <span class="exp-chip">{{docExp(d.exp)}}</span>
+            <span class="exp-chip" [attr.dir]="lang()==='ar'?'rtl':'ltr'">{{docExp(d.exp)}}</span>
           </div>
         </div>
         <div class="meta">
@@ -454,11 +452,11 @@
       <label class="auth-field"><span>{{authMode()==='login'?(lang()==='ar'?'الإيميل أو اسم المستخدم':'Email or username'):(lang()==='ar'?'الإيميل':'Email')}}</span>
       <input type="text" placeholder="name@example.com" dir="ltr" autocomplete="email" [ngModel]="authEmail()" (ngModelChange)="authEmail.set($event)"></label>
       <label class="auth-field"><span>{{lang()==='ar'?'الباسورد':'Password'}}</span>
-        <span class="pw-wrap"><input [type]="showPassword()?'text':'password'" dir="ltr" [autocomplete]="authMode()==='register'?'new-password':'current-password'" [placeholder]="lang()==='ar'?'8 حروف على الأقل':'At least 8 characters'" [ngModel]="authPassword()" (ngModelChange)="authPassword.set($event)" (keyup.enter)="submitAuth()">
+        <span class="pw-wrap"><input [type]="showPassword()?'text':'password'" dir="ltr" [autocomplete]="authMode()==='register'?'new-password':'current-password'" [placeholder]="lang()==='ar'?'8 حروف على الأقل':'8+ characters'" [ngModel]="authPassword()" (ngModelChange)="authPassword.set($event)" (keyup.enter)="submitAuth()">
         <button type="button" class="pw-eye" (click)="showPassword.set(!showPassword())" [attr.aria-label]="lang()==='ar'?(showPassword()?'إخفاء الباسورد':'إظهار الباسورد'):(showPassword()?'Hide password':'Show password')">@if(showPassword()){<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>}@else{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>}</button></span></label>
       @if(authMode()==='register'){
       <label class="auth-field"><span>{{lang()==='ar'?'تأكيد الباسورد':'Confirm password'}}</span>
-        <span class="pw-wrap"><input [type]="showConfirm()?'text':'password'" dir="ltr" autocomplete="new-password" [placeholder]="lang()==='ar'?'اكتب الباسورد تاني':'Repeat your password'" [ngModel]="authConfirm()" (ngModelChange)="authConfirm.set($event)" (keyup.enter)="submitAuth()">
+        <span class="pw-wrap"><input [type]="showConfirm()?'text':'password'" dir="ltr" autocomplete="new-password" [placeholder]="lang()==='ar'?'اكتب الباسورد تاني':'Repeat password'" [ngModel]="authConfirm()" (ngModelChange)="authConfirm.set($event)" (keyup.enter)="submitAuth()">
         <button type="button" class="pw-eye" (click)="showConfirm.set(!showConfirm())" [attr.aria-label]="lang()==='ar'?(showConfirm()?'إخفاء الباسورد':'إظهار الباسورد'):(showConfirm()?'Hide password':'Show password')">@if(showConfirm()){<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>}@else{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>}</button></span></label>
       }
       @if(turnstileKey){<div id="turnstile-box" class="turnstile-box"></div>}@else{

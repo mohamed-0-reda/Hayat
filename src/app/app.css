@@ -1499,3 +1499,18 @@ html[dir="ltr"] .snap-rail .lux-card{direction:ltr}
 .snap-wrap .arrow-right{right:2px;transform:translateY(-50%);animation:arrowNudgeStart 1.6s ease-in-out infinite}
 .snap-wrap .marquee-arrow:active{scale:.9}
 @media(prefers-reduced-motion:reduce){.snap-rail{scroll-behavior:auto}.snap-wrap .marquee-arrow{animation:none!important}}
+
+/* Arrows in heading row only (never over cards) + EN card LTR + pw placeholder 2026-12-23 */
+.snap-wrap .marquee-arrow{display:none!important}
+.rail-nav{display:inline-flex!important;gap:8px;margin-inline-start:auto}
+.rail-btn{animation:railNudge 1.8s ease-in-out infinite}
+.rail-btn:last-child{animation-delay:.9s}
+@keyframes railNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+@media(max-width:640px){.rail-nav{order:3}.rail-btn{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.rail-btn{animation:none}}
+.snap-rail .lux-card[dir="ltr"]{direction:ltr;text-align:left}
+.snap-rail .lux-card[dir="rtl"]{direction:rtl}
+.rate-pill{direction:ltr;unicode-bidi:isolate}
+.exp-chip{unicode-bidi:isolate}
+.pw-wrap input{padding-right:64px!important;min-width:0;text-overflow:ellipsis}
+.pw-wrap input::placeholder{font-size:13px;white-space:nowrap}
