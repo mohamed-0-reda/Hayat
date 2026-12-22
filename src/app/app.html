@@ -372,16 +372,16 @@
         <label class="auth-field"><span>{{t('phone')}}</span>
         <input [placeholder]="'01xxxxxxxxx'" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11"
           [ngModel]="authPhone()" (ngModelChange)="authPhone.set($event.replace(/[^0-9]/g,''))" (keyup.enter)="sendOtp()"></label>
-        <button class="primary big" (click)="sendOtp()">{{t('otpSend')}}</button>
-        <p class="auth-note">{{lang()==='ar'?'هنبعت كود تحقق من 4 أرقام على موبايلك. في النسخة التجريبية الكود هيظهر هنا.':'We send a 4-digit code to your mobile. In this demo the code appears here.'}}</p>
+        <button class="primary big" [disabled]="otpBusy()" (click)="sendOtp()">{{otpBusy()?(lang()==='ar'?'بنبعت الكود…':'Sending code…'):t('otpSend')}}</button>
+        <p class="auth-note">{{lang()==='ar'?'هنبعت كود تحقق من 4 أرقام في رسالة SMS على موبايلك.':'We send a 4-digit code by SMS to your mobile.'}}</p>
       }@else{
         <p class="auth-sent">{{lang()==='ar'?'بعتنا الكود لـ':'Code sent to'}} <b dir="ltr">{{authPhone()}}</b>
           <button class="link-btn" (click)="changePhone()">{{lang()==='ar'?'غيّر الرقم':'Change number'}}</button></p>
-        <div class="demo-code"><span>{{lang()==='ar'?'كود تجريبي (للعرض بس)':'Demo code (preview only)'}}</span><b dir="ltr">{{demoCode()}}</b></div>
+        @if(!otpReal()){<div class="demo-code"><span>{{lang()==='ar'?'كود تجريبي (للعرض بس)':'Demo code (preview only)'}}</span><b dir="ltr">{{demoCode()}}</b></div>}
         <label class="auth-field"><span>{{t('otpCode')}}</span>
         <input class="otp-input" placeholder="• • • •" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="4"
           [ngModel]="otp()" (ngModelChange)="otp.set($event.replace(/[^0-9]/g,''))" (keyup.enter)="verifyOtp()"></label>
-        <button class="primary big" (click)="verifyOtp()">{{t('otpVerify')}}</button>
+        <button class="primary big" [disabled]="otpBusy()" (click)="verifyOtp()">{{otpBusy()?(lang()==='ar'?'بنتأكد…':'Verifying…'):t('otpVerify')}}</button>
         <p class="auth-note">
           @if(otpTimer()>0){{{lang()==='ar'?'تقدر تطلب كود جديد بعد':'You can request a new code in'}} <b>{{otpTimer()}}</b> {{lang()==='ar'?'ثانية':'s'}}}
           @else{<button class="link-btn" (click)="resendOtp()">{{lang()==='ar'?'ابعت الكود تاني':'Resend code'}}</button>}

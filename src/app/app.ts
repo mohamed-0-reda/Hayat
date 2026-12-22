@@ -138,7 +138,7 @@ export class App implements AfterViewInit {
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
-  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); private otpInt:any=null; online=signal(navigator.onLine);
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); otpReal=signal(false); otpBusy=signal(false); private otpInt:any=null; online=signal(navigator.onLine);
   // Demo login state: only true after completing the OTP flow; persisted so a refresh keeps the account.
   loggedIn = signal(!!localStorage.getItem('hayat-user'));
   userPhone = signal(localStorage.getItem('hayat-user') || '');
@@ -205,22 +205,45 @@ export class App implements AfterViewInit {
     const bk={doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
-  sendOtp(){
+  async sendOtp(){
+    if(this.otpBusy())return;
     this.authError.set('');
     if(this.authMode()==='register'&&this.authName().trim().length<3){this.authError.set(this.lang()==='ar'?'اكتب اسمك الكامل (3 حروف على الأقل)':'Enter your full name (at least 3 characters)');return;}
     if(!/^01\d{9}$/.test(this.authPhone().trim())){this.authError.set(this.t('needPhone'));return;}
-    this.demoCode.set(String(Math.floor(1000+Math.random()*9000)));
-    this.otp.set(''); this.otpSent.set(true); this.startOtpTimer();
-    // No toast here: the demo code is shown inline in the card, and a floating
-    // banner used to overlap the top of the login card.
+    this.otpBusy.set(true);
+    try{
+      const r=await fetch('/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:this.authPhone().trim()})});
+      const d=await r.json().catch(()=>({}));
+      if(r.status===429){this.authError.set(this.lang()==='ar'?'طلبت الكود كذا مرة — استنى شوية وجرّب تاني':'Too many code requests — wait a bit and retry');return;}
+      if(!r.ok){this.authError.set(this.lang()==='ar'?'معرفناش نبعت الكود دلوقتي — جرّب تاني':'Could not send the code — try again');return;}
+      // demo=true means Twilio keys are not configured on the server yet:
+      // fall back to a clearly-labelled on-screen demo code.
+      this.otpReal.set(!d.demo);
+      this.demoCode.set(d.demo?String(Math.floor(1000+Math.random()*9000)):'');
+      this.otp.set(''); this.otpSent.set(true); this.startOtpTimer();
+    }catch{
+      this.authError.set(this.lang()==='ar'?'في مشكلة في الاتصال — جرّب تاني':'Connection problem — try again');
+    }finally{this.otpBusy.set(false);}
   }
   startOtpTimer(){ clearInterval(this.otpInt); this.otpTimer.set(30);
     this.otpInt=setInterval(()=>{ const v=this.otpTimer()-1; this.otpTimer.set(Math.max(0,v)); if(v<=0)clearInterval(this.otpInt); },1000); }
   resendOtp(){ if(this.otpTimer()>0)return; this.sendOtp(); }
-  changePhone(){ this.otpSent.set(false); this.otp.set(''); this.demoCode.set(''); this.authError.set(''); clearInterval(this.otpInt); this.otpTimer.set(0); }
-  verifyOtp(){
+  changePhone(){ this.otpReal.set(false); this.otpSent.set(false); this.otp.set(''); this.demoCode.set(''); this.authError.set(''); clearInterval(this.otpInt); this.otpTimer.set(0); }
+  async verifyOtp(){
+    if(this.otpBusy())return;
     if(!/^\d{4}$/.test(this.otp().trim())){this.authError.set(this.lang()==='ar'?'الكود 4 أرقام':'The code is 4 digits');return;}
-    if(this.otp().trim()!==this.demoCode()){this.authError.set(this.lang()==='ar'?'الكود غلط — جرّب الكود التجريبي الظاهر تحت':'Wrong code — use the demo code shown below');return;}
+    if(this.otpReal()){
+      this.otpBusy.set(true);
+      try{
+        const r=await fetch('/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:this.authPhone().trim(),code:this.otp().trim()})});
+        const d=await r.json().catch(()=>({}));
+        if(r.status===429){this.authError.set(this.lang()==='ar'?'محاولات كتير — استنى شوية':'Too many attempts — wait a bit');return;}
+        if(!r.ok||!d.ok){this.authError.set(this.lang()==='ar'?'الكود غلط أو انتهت صلاحيته — اطلب كود جديد':'Wrong or expired code — request a new one');return;}
+      }catch{this.authError.set(this.lang()==='ar'?'في مشكلة في الاتصال — جرّب تاني':'Connection problem — try again');return;}
+      finally{this.otpBusy.set(false);}
+    }else if(this.otp().trim()!==this.demoCode()){
+      this.authError.set(this.lang()==='ar'?'الكود غلط — جرّب الكود التجريبي الظاهر تحت':'Wrong code — use the demo code shown below');return;
+    }
     clearInterval(this.otpInt);
     localStorage.setItem('hayat-user',this.authPhone());
     this.userPhone.set(this.authPhone()); this.loggedIn.set(true);
