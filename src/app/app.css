@@ -1296,3 +1296,15 @@ html[data-theme="dark"] .area-search{background:#0a2530;color:#9fc6bd}html[data-
 .reports-page .pdf-card .ghost{width:auto;min-height:48px;padding-inline:22px;flex:none}
 .reports-page>.primary.big{display:flex;width:auto;min-width:220px;margin:24px auto 0;justify-content:center;padding-inline:34px}
 @media(max-width:640px){.reports-page .pdf-card{padding:18px}.reports-page .pdf-card .ghost{width:100%;justify-content:center}}
+
+/* Triage compact balanced */
+.triage-hero{max-height:300px}
+.triage-hero-copy{padding:28px 32px}
+.triage-hero-copy h2{font-size:clamp(26px,3.4vw,36px)}
+.triage-hero-img{min-height:0;height:300px;max-height:300px}
+.triage-grid{max-width:1080px;margin-inline:auto;gap:14px}
+.sym-card img{height:92px}
+.sym-body{padding:13px 15px 15px}
+.triage-alert,.triage-page .danger{max-width:1080px;margin-inline:auto}
+.triage-page .danger{display:flex;justify-content:center}
+@media(max-width:640px){.triage-hero{max-height:none}.triage-hero-img{height:190px;max-height:190px}.sym-card img{height:76px}}
