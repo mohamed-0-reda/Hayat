@@ -1219,3 +1219,29 @@ html[dir="ltr"] .marquee-set{direction:ltr}
 .human-math input{width:92px;min-height:48px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--input,#fff);color:var(--ink);font:inherit;text-align:center;padding:0 10px}
 .human-math input:focus{outline:0;border-color:#009688;box-shadow:0 0 0 4px rgba(46,230,168,.25)}
 .turnstile-box{display:grid;place-items:center;min-height:65px}
+
+/* ===== Unified container width 2026-12-22: one عرض واحد for every section =====
+   Navbar, hero, content wrap (specialties/doctors/steps/FAQ/donate) and footer
+   share the exact same outer width and side gutter at every breakpoint. */
+:root{--shell:1200px;--shell-gutter:32px}
+.top,.hero.lux,.wrap,.rich-footer,.dash-row{
+  width:min(var(--shell),calc(100% - var(--shell-gutter)))!important;
+  max-width:var(--shell)!important;
+  margin-inline:auto!important;
+  box-sizing:border-box;
+}
+/* Content edges align with hero/footer edges: no extra inner side padding on wrap */
+.wrap,.lux-wrap{padding-inline:0!important}
+/* Hero inner blocks span the full shell content width */
+.hero.lux{padding-inline:clamp(20px,4vw,48px)}
+.hero-grid,.trust-strip,.hero .lux-panel{width:100%;box-sizing:border-box}
+.hero .lux-panel{margin-inline:0}
+.showcase-stats{width:100%;box-sizing:border-box}
+/* Homepage sections inside wrap: full shell width, no narrower caps */
+.spec-tiles,.marquee-viewport,.steps,.faq,.donate-banner{width:100%;box-sizing:border-box}
+.rich-footer{padding-inline:clamp(20px,4vw,48px)}
+@media(max-width:640px){
+  :root{--shell-gutter:24px}
+  .hero.lux{padding-inline:16px}
+  .rich-footer{padding-inline:20px}
+}
