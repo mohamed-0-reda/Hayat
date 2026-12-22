@@ -257,7 +257,7 @@ export class App implements AfterViewInit {
         this.startSession(user);
       }else if(isStaffLogin){
         const staff=email==='doctor@hayat.app'
-          ?{name:'د. أحمد محمد علي',email,role:'doctor',salt:'909ec788e19487b43365e88240fb7287',hash:'8f8f31c4e9e46da1cc76793a4bc14131e58fd0a0b9cc588ca8d7c304c5ff3b04'}
+          ?{name:'د. أحمد محمد علي',email,role:'doctor',salt:'f524befbd0a9e1985a2336ff6a06cf38',hash:'9f641339578545cf7dae9ecdd5860ccf1b667ecbfc015418011d3f04a343be4d'}
           :{name:'Mohamed Reda',email:'mohamed@hayat.app',role:'admin',salt:'1b0342ff2d571b12833ebf94d2313e89',hash:'c3889e418308f2a6e5837aa2affc17d76df61a955a4c3fbb021b10e822d38008'};
         if(await this.hashPassword(pw,staff.salt)!==staff.hash){err('الباسورد غلط — جرّب تاني','Wrong password — try again');return;}
         this.startSession(staff);
