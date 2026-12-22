@@ -47,12 +47,12 @@ const STR: Record<string, { ar: string; en: string }> = {
   confirm: { ar: 'أكّد الحجز', en: 'Confirm booking' },
   cancel: { ar: 'إلغاء', en: 'Cancel' },
   needName: { ar: 'اكتب اسمك واختار معاد الأول', en: 'Enter your name and pick a time first' },
-  bookedOk: { ar: 'اتحجز معادك بنجاح هنبعتلك تأكيد واتساب', en: 'Booked successfully We will send a WhatsApp confirmation' },
+  bookedOk: { ar: 'اتحجز معادك بنجاح، وهنبعتلك تأكيد واتساب', en: 'Booked successfully. We will send you a WhatsApp confirmation.' },
   triageTitle: { ar: 'تعبان من إيه؟ نقولك تروح لمين', en: 'What hurts? We will point you to the right doctor' },
   triageAlert: { ar: 'ده توجيه للتخصص المناسب بس، مش تشخيص، ومش بيغني عن الدكتور. لو عندك وجع صدر، ضيق نفس، نزيف شديد أو فقدان وعي — اتصل بالطوارئ 123 فورًا.', en: 'This only points you to the right specialty — it is not a diagnosis and does not replace a doctor. Chest pain, breathing trouble, heavy bleeding or fainting: call emergency 123 now.' },
   emergencyBtn: { ar: 'عندي عرض طارئ', en: 'I have an emergency symptom' },
   emergencyMsg: { ar: 'اتصل بـ 123 دلوقتي أو روح أقرب طوارئ. متستناش حجز كشف.', en: 'Call 123 now or go to the nearest emergency room. Do not wait for a booking.' },
-  triageResult1: { ar: 'الأعراض دي غالبًا بتتابع مع دكتور', en: 'These symptoms are usually followed by a' },
+  triageResult1: { ar: 'الأعراض دي غالبًا بتتابع مع دكتور', en: 'These symptoms are usually treated by a' },
   triageResult2: { ar: '', en: 'doctor' },
   seeDoctors: { ar: 'شوف دكاترة', en: 'See' },
   seeDoctorsIn: { ar: 'في', en: 'doctors in' },
@@ -145,7 +145,7 @@ export class App implements AfterViewInit, OnDestroy {
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate' | 'patient' | 'success' | 'auth'>('home');
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
-  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authMode=signal<'login'|'register'>('login'); authName=signal(''); authAge=signal(''); authPhone=signal(''); authGender=signal(''); authArea=signal('شبرا الخيمة'); humanChecked=signal(false); mathA=signal(0); mathB=signal(0); mathAnswer=signal(''); turnstileToken=signal(''); turnstileKey=(window as any).HAYAT_TURNSTILE_SITE_KEY||''; authEmail=signal(''); authPassword=signal(''); authConfirm=signal(''); showPassword=signal(false); showConfirm=signal(false); rememberMe=signal(true); authError=signal(''); authBusy=signal(false); pendingView=signal(''); online=signal(navigator.onLine);
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>((()=>{try{const all=JSON.parse(localStorage.getItem('hayat-bookings')||'[]');const sess=JSON.parse(localStorage.getItem('hayat-session')||sessionStorage.getItem('hayat-session')||'null');return sess?.email?all.filter((b:any)=>b.owner===sess.email):[];}catch{return[]}})()); authMode=signal<'login'|'register'>('login'); authName=signal(''); authAge=signal(''); authPhone=signal(''); authGender=signal(''); authArea=signal('شبرا الخيمة'); humanChecked=signal(false); mathA=signal(0); mathB=signal(0); mathAnswer=signal(''); turnstileToken=signal(''); turnstileKey=(window as any).HAYAT_TURNSTILE_SITE_KEY||''; authEmail=signal(''); authPassword=signal(''); authConfirm=signal(''); showPassword=signal(false); showConfirm=signal(false); rememberMe=signal(true); authError=signal(''); authBusy=signal(false); pendingView=signal(''); online=signal(navigator.onLine);
   // Local demo auth (until Supabase): users + SHA-256 salted hash in this browser only, never the plain password.
   private savedSession = (()=>{ try{ return JSON.parse(localStorage.getItem('hayat-session')||sessionStorage.getItem('hayat-session')||'null'); }catch{ return null; } })();
   loggedIn = signal(!!this.savedSession?.email);
@@ -162,7 +162,7 @@ export class App implements AfterViewInit, OnDestroy {
   donateAmount = signal(100); donateMethod = signal('instapay'); donorName=signal(''); donorPhone=signal(''); donorEmail=signal(''); donorAnon=signal(false); donatePurpose=signal('visit'); donateProcessing=signal(false); lastDonation=signal<any>(null); donations=signal<any[]>(JSON.parse(localStorage.getItem('hayat-donations')||'[]'));
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
-  triageStep = signal(0); calDay=signal(0); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[0,1,2,3,4,5,6,7,8,9,10,11,12,13]; bookedDays:number[]=[]; scrollPct = signal(0); showIntro = signal(!matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
+  triageStep = signal(0); calDay=signal(0); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[0,1,2,3,4,5,6,7,8,9,10,11,12,13]; bookedDays:number[]=[]; scrollPct = signal(0); showIntro = signal(!sessionStorage.getItem('hayat-splash-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
@@ -194,15 +194,38 @@ export class App implements AfterViewInit, OnDestroy {
   calMonthLabel(){const a=this.calDate(0),b=this.calDate(13);const f=(d:Date)=>d.toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{month:'long',year:'numeric'});return f(a)===f(b)?f(a):f(a)+' – '+f(b);}
   bookingDateLabel(b:any){if(b?.dateISO)return new Date(b.dateISO).toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{weekday:'short',day:'numeric',month:'long'});return (b?.day??'')+' '+this.t('dec2026');}
   nextBookingLabel(){const up=this.booked().filter((b:any)=>!b.dateISO||new Date(b.dateISO)>=new Date(new Date().toDateString())).sort((a:any,b:any)=>(a.dateISO||'').localeCompare(b.dateISO||''));return up.length?this.bookingDateLabel(up[0]):this.calDate(1).toLocaleDateString(this.lang()==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'long'});}
-  daySlots(offset:number){const base=['٠٩:٠٠ ص','١٠:٣٠ ص','١٢:٠٠ م','٠٤:٠٠ م','٠٦:٠٠ م','٠٧:٣٠ م'];const d=this.calDate(offset);const seed=d.getDate()%3;return base.filter((_,i)=>i%3!==seed||offset===0&&i>2);}
+  daySlots(offset:number){const d=this.selected();const times=(d?.slots?.length?d.slots:['٦:٠٠ م']).map((x:string)=>x.replace(/^(النهاردة|بكرة)\s+/,''));
+    const uniq=[...new Set(times)];const extra=['٠٩:٠٠ ص','١٠:٣٠ ص','١٢:٠٠ م','٠٤:٠٠ م','٠٧:٣٠ م'].filter(x=>!uniq.includes(x));
+    return offset===0?uniq:[...uniq,...extra].slice(0,6);}
+  openBooking(d:any){if(!this.loggedIn()){this.pendingDoctor.set(d);this.pendingView.set('home');this.showToast(this.lang()==='ar'?'سجل دخول الأول عشان تحجز باسمك':'Log in first to book under your name');this.go('auth');return;}
+    this.selected.set(d);this.calDay.set(0);this.slot.set('');
+    if(!this.patientName())this.patientName.set(this.userName());
+    const me=this.authUsers().find(u=>u.email===this.userEmail()); if(me?.phone&&!this.phone())this.phone.set(me.phone);}
+  closeBooking(){this.selected.set(null);this.slot.set('');}
+  isPlaceholderPhone(ph:string){return /^0100000000\d$/.test(ph||'');}
   pickDay(offset:number){this.calDay.set(offset);this.slot.set('');}
-  triageText=signal(''); analyzeTriage(){const q=this.triageText().trim().toLowerCase();if(!q){document.getElementById('triage-grid')?.scrollIntoView({behavior:'smooth'});return;}
-    const map:[string[],string][]=[[ ['قلب','خفقان','نهجان','صدر','heart','chest'],'قلب'],[['بطن','حموضة','معدة','إسهال','stomach'],'باطنة'],[['طفل','سخن','كحة','child','fever'],'أطفال'],[['سنان','أسنان','ضرس','لثة','tooth'],'أسنان'],[['ضهر','ركبة','مفصل','عظام','back','knee'],'عظام'],[['جلد','حبوب','حساسية','شعر','skin'],'جلدية'],[['حمل','نساء','ولادة','pregnan'],'نساء وتوليد'],[['عين','نظر','eye'],'عيون'],[['ودن','مناخير','زور','حلق','ear','throat'],'أنف وأذن']];
-    const hit=map.find(m=>m[0].some(k=>q.includes(k)));const tr=hit?this.triage.find((x:any)=>x.specialty===hit[1]):null;
-    if(tr)this.pickTriage(tr);else this.showToast(this.lang()==='ar'?'مش واضح التخصص — اختار أقرب عرض من الكروت':'Unclear — pick the closest symptom card');}
+  triageText=signal(''); triageError=signal(''); pendingDoctor=signal<any>(null); accountTab=signal('appointments'); donateLocked=signal(false); areaError=signal(''); analyzeTriage(){const raw=this.triageText().trim();const q=raw.toLowerCase();this.triageError.set('');
+    const ar=this.lang()==='ar';
+    if(raw.length<3||!/[\u0600-\u06FFa-z]/i.test(raw)){this.triageError.set(ar?'اكتب الأعراض بكلمات واضحة أو اختار كارت من تحت':'Describe your symptoms in clear words, or pick a card below');return;}
+    // Negation: remove negated clauses so "مفيش وجع صدر" does not escalate
+    const cleaned=q.replace(/(مفيش|ما فيش|لا يوجد|مش عندي|معنديش|بدون|من غير|no|not|without|denies|never)\s+[^،,.؛;]*/gi,' ');
+    const emergencyKeys=['وجع صدر','ألم صدر','الم صدر','وجع في الصدر','ألم في الصدر','ضغط على الصدر','ضيق نفس','ضيق تنفس','مش قادر اتنفس','مش قادرة اتنفس','صعوبة في التنفس','نزيف شديد','فقدان وعي','فقدت الوعي','إغماء','اغماء','chest pain','chest pressure','difficulty breathing','shortness of breath',"can't breathe",'cannot breathe','heavy bleeding','fainting','passed out','unconscious'];
+    if(emergencyKeys.some(k=>cleaned.includes(k))){this.emergency.set(true);this.triageResult.set(null);this.triageStep.set(1);
+      setTimeout(()=>document.querySelector('.emergency-alert')?.scrollIntoView({behavior:'smooth',block:'center'}),80);return;}
+    const map:[string[],string][]=[[ ['قلب','خفقان','نهجان','heart','palpitation'],'قلب'],[['بطن','حموضة','معدة','إسهال','stomach','acidity'],'باطنة'],[['طفل','سخن','كحة','child','fever'],'أطفال'],[['سنان','أسنان','ضرس','لثة','tooth'],'أسنان'],[['ضهر','ركبة','مفصل','عظام','back','knee'],'عظام'],[['جلد','حبوب','حساسية','شعر','skin','acne'],'جلدية'],[['حمل','نساء','ولادة','pregnan'],'نساء وتوليد'],[['عين','نظر','eye'],'عيون'],[['ودن','مناخير','زور','حلق','ear','throat'],'أنف وأذن']];
+    const hit=map.find(m=>m[0].some(k=>cleaned.includes(k)));
+    if(!hit){this.triageError.set(ar?'مش واضح التخصص من الكلام ده — اكتب العرض أوضح أو اختار أقرب كارت':'That was not clear enough — describe the symptom or pick the closest card');return;}
+    const tr=this.triage.find((x:any)=>x.specialty===hit[1]); if(tr)this.pickTriage(tr);}
   settingsOpen=signal(false);
-  downloadReport(r:any){const txt=`${this.lang()==='ar'?'Hayat | حياة':'Hayat'}\n${this.rep(r,'title')}\n${this.rep(r,'date')} · ${this.rep(r,'doctor')}\n\n${this.rep(r,'body')}\nRx: ${this.rep(r,'rx')}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='hayat-report.txt';a.click();URL.revokeObjectURL(a.href);this.showToast(this.lang()==='ar'?'اتنزل التقرير':'Report downloaded');}
-  saveSettings(){localStorage.setItem('hayat-settings',JSON.stringify({name:this.userName(),email:this.userEmail(),area:this.area(),lang:this.lang(),theme:this.theme()}));this.showToast(this.lang()==='ar'?'اتحفظت الإعدادات':'Settings saved');}
+  downloadReport(r:any){const txt=`${this.lang()==='ar'?'Hayat | حياة':'Hayat'}\n${this.rep(r,'title')}\n${this.rep(r,'date')} · ${this.rep(r,'doctor')}\n\n${this.rep(r,'body')}\nRx: ${this.rep(r,'rx')}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='hayat-'+this.rep(r,'title').replace(/[^\w\u0600-\u06FF]+/g,'-')+'.txt';a.click();URL.revokeObjectURL(a.href);this.showToast(this.lang()==='ar'?'اتنزل التقرير':'Report downloaded');}
+  saveSettings(){const ar=this.lang()==='ar';
+    if(this.userName().trim().length<3){this.showToast(ar?'اكتب اسم صحيح (3 حروف على الأقل)':'Enter a valid name');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.userEmail().trim())){this.showToast(ar?'اكتب إيميل صحيح':'Enter a valid email');return;}
+    if(!this.areas.includes(this.area())){this.showToast(ar?'اختار منطقة صح من القائمة':'Pick a valid area');return;}
+    localStorage.setItem('hayat-settings',JSON.stringify({name:this.userName(),email:this.userEmail(),area:this.area(),lang:this.lang(),theme:this.theme()}));
+    const sess={name:this.userName(),email:this.userEmail(),area:this.area(),role:this.role()};
+    (localStorage.getItem('hayat-session')?localStorage:sessionStorage).setItem('hayat-session',JSON.stringify(sess));
+    this.showToast(ar?'اتحفظت الإعدادات':'Settings saved');}
 
 
   applyPrefs() {
@@ -221,9 +244,13 @@ export class App implements AfterViewInit, OnDestroy {
     if (!this.widened()) list = list.filter(d => d.area === this.area());
     if (this.specialty() !== 'الكل') list = list.filter(d => d.specialty === this.specialty());
     if (this.query()){const q=this.query().toLowerCase();list=list.filter(d=>d.name.includes(this.query())||d.specialty.includes(this.query())||(DOC_EN[d.name]||'').toLowerCase().includes(q)||(SPEC_EN[d.specialty]||'').toLowerCase().includes(q));}
-    return [...list].sort((a, b) => this.sort() === 'fee' ? a.fee - b.fee : b.rating - a.rating);
+    return [...list].sort((a,b)=>this.sort()==='fee'?a.fee-b.fee:this.sort()==='wait'?parseInt(a.wait.replace(/[^0-9]/g,''))||99-(parseInt(b.wait.replace(/[^0-9]/g,''))||99):this.sort()==='name'?a.name.localeCompare(b.name):b.rating-a.rating);
   });
-  pickArea(a:string){ const v=this.resolveArea(a); if(this.areas.includes(v)) this.setArea(v); }
+  pickArea(a:string){ const v=this.resolveArea(a); if(this.areas.includes(v)){this.areaError.set('');this.setArea(v);} else if(a.trim().length>2) this.areaError.set(this.lang()==='ar'?'اختار منطقة من القائمة':'Pick an area from the list'); }
+  clearFilters(){this.query.set('');this.specialty.set('الكل');this.widened.set(false);this.sort.set('rating');}
+  railPages(){return Math.max(1,this.doctors().length-2);}
+  railGo(i:number){const rail=document.getElementById('docRail');const card=rail?.querySelector('.lux-card') as HTMLElement|null;if(!rail||!card)return;const gap=parseFloat(getComputedStyle(rail).gap)||20;rail.scrollTo({left:i*(card.offsetWidth+gap)*(this.lang()==='ar'?-1:1),behavior:'smooth'});this.railIndex.set(i);}
+  onRailScroll(){const rail=document.getElementById('docRail');const card=rail?.querySelector('.lux-card') as HTMLElement|null;if(!rail||!card)return;const gap=parseFloat(getComputedStyle(rail).gap)||20;this.railIndex.set(Math.min(this.railPages()-1,Math.round(Math.abs(rail.scrollLeft)/(card.offsetWidth+gap))));}
   setArea(a: string) { this.area.set(a); this.widened.set(false); localStorage.setItem('hayat-area',a); }
   locate(){
     if(!navigator.geolocation){ this.showToast(this.t('locateFail')); return; }
@@ -257,9 +284,9 @@ export class App implements AfterViewInit, OnDestroy {
   }
   ngOnDestroy(){clearInterval(this.railTimer);}
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
-  book() {
+  book() { if(!this.loggedIn()){this.pendingDoctor.set(this.selected());this.selected.set(null);this.go('auth');return;}
     if(!this.slot()){this.showToast(this.lang()==='ar'?'اختار اليوم والمعاد الأول':'Pick a day and time first');return;} if (!this.selected() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
-    const bk={dateISO:this.calDate(this.calDay()).toISOString(),doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.lastBooking.set(bk);
+    const bk={owner:this.userEmail(),dateISO:this.calDate(this.calDay()).toISOString(),doctor:this.selected()!.name,specialty:this.selected()!.specialty,photo:this.selected()!.photo,slot:this.slot(),day:this.calDay(),name:this.patientName(),area:this.selected()!.area,fee:this.selected()!.fee,code:'H2026-'+Math.floor(10000+Math.random()*89999)}; this.booked.update(b=>[bk,...b]); const others=(()=>{try{return JSON.parse(localStorage.getItem('hayat-bookings')||'[]').filter((x:any)=>x.owner&&x.owner!==this.userEmail())}catch{return[]}})(); localStorage.setItem('hayat-bookings',JSON.stringify([...this.booked(),...others])); this.lastBooking.set(bk);
     this.showToast(this.t('bookedOk')); this.justBooked.set(true); this.selected.set(null); this.slot.set(''); this.view.set('success'); window.scrollTo({top:0});
   }
   private async hashPassword(password:string,salt:string){
@@ -276,7 +303,9 @@ export class App implements AfterViewInit, OnDestroy {
     this.userName.set(u.name); this.userEmail.set(u.email); this.loggedIn.set(true);
     this.authPassword.set(''); this.authConfirm.set('');
     this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
+    try{this.booked.set(JSON.parse(localStorage.getItem('hayat-bookings')||'[]').filter((b:any)=>b.owner===sess.email));}catch{this.booked.set([]);}
     const dest=this.pendingView()||(sess.role==='admin'?'admin':sess.role==='doctor'?'doctor':'patient'); this.pendingView.set(''); this.go(dest);
+    if(this.pendingDoctor()&&sess.role==='patient'){const d=this.pendingDoctor();this.pendingDoctor.set(null);setTimeout(()=>this.openBooking(d),120);}
   }
   async submitAuth(){
     if(this.authBusy())return;
@@ -362,9 +391,11 @@ export class App implements AfterViewInit, OnDestroy {
   rejectJoin(r:any){ this.joinRequests.update(rs=>rs.filter(x=>x.id!==r.id));
     localStorage.setItem('hayat-join-requests',JSON.stringify(this.joinRequests())); }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
-  donate() {
+  setDonateAmount(v:any){const n=Number(v);this.donateAmount.set(isFinite(n)?Math.max(0,Math.round(n)):0);this.donateLocked.set(false);this.lastDonation.set(null);}
+  setAnon(v:boolean){this.donorAnon.set(v);if(v)this.donorName.set('');}
+  donate() { if(this.donateProcessing()||this.donateLocked())return;
     const amt=Number(this.donateAmount());
-    if(!amt||amt<10){this.showToast(this.t('needAmount'));return;}
+    if(!isFinite(amt)||amt<10){this.showToast(this.t('needAmount'));return;}
     if(!/^01\d{9}$/.test(this.donorPhone().trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.donorEmail().trim())){this.showToast(this.lang()==='ar'?'اكتب رقم موبايل أو إيميل صحيح عشان نبعتلك الإيصال':'Enter a valid mobile or email for your receipt');return;}
     if(this.donorPhone().trim() && !/^01\d{9}$/.test(this.donorPhone().trim())){this.showToast(this.t('needDonorPhone'));return;}
     this.donateProcessing.set(true);
@@ -372,7 +403,7 @@ export class App implements AfterViewInit, OnDestroy {
       this.donateProcessing.set(false); this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200);
       const ref='HYT-DON-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
       const rec={ref,amount:amt,method:this.donateMethod(),purpose:this.donatePurpose(),name:this.donorAnon()?'':this.donorName().trim(),phone:this.donorPhone().trim(),email:this.donorEmail().trim(),date:new Date().toISOString(),status:'pending_gateway'};
-      this.lastDonation.set(rec); this.donations.update(d=>[rec,...d]); localStorage.setItem('hayat-donations',JSON.stringify(this.donations()));
+      this.donateLocked.set(true); this.lastDonation.set(rec); this.donations.update(d=>[rec,...d]); localStorage.setItem('hayat-donations',JSON.stringify(this.donations()));
       this.showToast(this.t('donateThanks'));
       setTimeout(()=>document.querySelector('.donate-receipt')?.scrollIntoView({behavior:'smooth',block:'center'}),80);
     },1100);
@@ -381,15 +412,16 @@ export class App implements AfterViewInit, OnDestroy {
   purposeLabel(p:string){return this.t(p==='visit'?'purposeVisit':p==='platform'?'purposePlatform':'purposeVerify');}
   copyAccount(){navigator.clipboard?.writeText('01124074802'); this.showToast(this.t('accountCopied'));} copyRef(){const r=this.lastDonation()?.ref; if(r){navigator.clipboard?.writeText(r); this.showToast(this.t('copied'));}}
   downloadReceipt(){const r=this.lastDonation(); if(!r)return; const txt=`${this.lang()==='ar'?'Hayat | حياة':'Hayat'}\n${this.t('receipt')}\n${this.t('refNo')}: ${r.ref}\n${this.t('total')}: ${r.amount} EGP\n${this.t('donateMethod')}: ${this.methodLabel(r.method)}\n${this.t('purpose')}: ${this.purposeLabel(r.purpose)}\n${this.t('statusPending')}\n${new Date(r.date).toLocaleString(this.lang()==='ar'?'ar-EG':'en-GB')}`; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})); a.download=r.ref+'.txt'; a.click(); URL.revokeObjectURL(a.href);}
-  newDonation(){this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
+  newDonation(){this.donateLocked.set(false);this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { if(((v==='patient'||v==='reports')&&!this.loggedIn())||(v==='admin'&&this.role()!=='admin')||(v==='doctor'&&!['doctor','admin'].includes(this.role()))){this.pendingView.set(v);v='auth';} this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
   openAccount(){ this.go(this.loggedIn()?'patient':'auth'); }
   openAuth(mode:'login'|'register'){ this.switchAuth(mode); this.go('auth'); setTimeout(()=>this.renderTurnstile(),80); }
   logout(){ localStorage.removeItem('hayat-session'); sessionStorage.removeItem('hayat-session');
-    this.loggedIn.set(false); this.role.set('patient'); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
-  ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); this.startRailTimer(); setTimeout(()=>this.showIntro.set(false),3300); }
+    this.loggedIn.set(false); this.booked.set([]); this.lastBooking.set(null); this.role.set('patient'); this.userEmail.set(''); this.userName.set(''); this.authPassword.set(''); this.go('home'); }
+  ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); this.startRailTimer(); setTimeout(()=>this.skipIntro(),2200); }
+  skipIntro(){this.showIntro.set(false);sessionStorage.setItem('hayat-splash-seen','1');}
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
       [0,.28].forEach((d,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=i?55:65;
