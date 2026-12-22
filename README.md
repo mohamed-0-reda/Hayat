@@ -1,31 +1,24 @@
-# Medic — Medical Landing Page
+# Medic ✚ عيادتك في منطقتك
 
-Responsive landing page for a medical clinic / hospital: hero banner, about, services, doctors, appointment reservation, patient reviews and blog.
+منصة عيادة عربية (RTL) بتوصل المريض بالدكتور المناسب **في منطقته هو** — اللي في شبرا الخيمة يشوف دكاترة شبرا الخيمة بس، وتوسيع البحث اختياري. حجز كشف، تقييمات، تواصل واتساب، تقارير متابعة وروشتات في ملف المريض، وتوجيه للأعراض نحو التخصص المناسب (مش تشخيص).
 
-## Live Demo
+![Medic على الموبايل](docs/mobile-360.png)
+![Medic ديسكتوب](docs/desktop.png)
 
-https://mohamed-0-reda.github.io/Medic/
+## التقنيات
+- Angular 22 (standalone + signals) — عربي RTL، موبايل أولًا (360/500)
+- Supabase (Postgres + Auth + RLS) — السكيما في `supabase/migrations/`
+- Vercel للنشر
 
-## Sections
+## الحالة
+Phase 1 MVP: بحث وفلترة بالمنطقة والتخصص، كروت دكاترة بالتقييم والسعر، حجز، تقارير متابعة، لوحة دكتور وأدمن (عرض)، فرز أعراض مع تنبيه طوارئ 123.
+البيانات الحالية تجريبية للعرض في `src/app/core/medic-data.ts` ومبنية بنفس شكل جداول Supabase — تتبدل باستعلامات حقيقية لما مشروع Supabase يتعمل. الدكاترة الحقيقيين يظهروا بعد توثيق كارنيه النقابة من الأدمن.
 
-- **Hero banner** — headline, call to action and feature highlights
-- **About** — about the clinic
-- **Services** — medical services offered
-- **Doctors** — team of 4 doctors with photos
-- **Reservation** — appointment booking form
-- **Reviews** — patient testimonials
-- **Blog** — latest articles
+## التشغيل
+```bash
+npm install
+npm start   # http://localhost:4200
+npm run build
+```
 
-## Tech Stack
-
-- HTML5 & CSS3
-- Bootstrap 5
-- Font Awesome 6
-
-## Run Locally
-
-Just open `index.html` in your browser — no build step needed.
-
-## Author
-
-Built by Mohamed Reda — Front-End Developer (Angular)
+إنشاء بواسطة Eng || Mohamed Reda — أحد مشاريعه الرئيسية جنب Mirsad وSouqHub.

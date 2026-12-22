@@ -1,0 +1,90 @@
+<header class="top">
+  <div class="brand"><span class="logo">✚</span><div><b>Medic</b><small>عيادتك في منطقتك</small></div></div>
+  <nav>
+    <button [class.on]="view()==='home'" (click)="go('home')">الدكاترة</button>
+    <button [class.on]="view()==='triage'" (click)="go('triage')">أروح لمين؟</button>
+    <button [class.on]="view()==='reports'" (click)="go('reports')">تقاريري</button>
+    <button [class.on]="view()==='doctor'" (click)="go('doctor')">لوحة الدكتور</button>
+    <button [class.on]="view()==='admin'" (click)="go('admin')">الأدمن</button>
+  </nav>
+</header>
+
+@if(toast()){<div class="toast">{{toast()}}</div>}
+
+@if(view()==='home'){
+<section class="hero">
+  <h1>احجز كشفك عند دكتور<br><span>في منطقتك انت</span></h1>
+  <p>انت في <b>{{area()}}</b>؟ هتشوف دكاترة {{area()}} بس — مش هنبعتك القاهرة وانت تعبان.</p>
+  <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)">📍 {{a}}</button>}</div>
+  <div class="search"><input placeholder="دوّر باسم الدكتور أو التخصص…" [ngModel]="query()" (ngModelChange)="query.set($event)">
+  <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">الأعلى تقييمًا</option><option value="fee">الأقل سعرًا</option></select></div>
+  <div class="chips">@for(s of specialties;track s){<button [class.on]="specialty()===s" (click)="specialty.set(s)">{{s}}</button>}</div>
+</section>
+
+<section class="wrap">
+  <div class="row"><h2>{{widened()?'دكاترة كل المناطق':'دكاترة '+area()}} <small>({{doctors().length}})</small></h2>
+  @if(!widened()){<button class="ghost" (click)="widened.set(true)">وسّع البحث لمناطق قريبة</button>}@else{<button class="ghost" (click)="widened.set(false)">ارجع لمنطقتي بس</button>}</div>
+  <p class="demo">نسخة عرض — الدكاترة دول بيانات تجريبية لحد ما الدكاترة الحقيقيين يتوثقوا بكارنيه النقابة.</p>
+  @if(doctors().length===0){<div class="empty">مفيش دكاترة {{specialty()}} في {{area()}} دلوقتي. <button class="ghost" (click)="widened.set(true)">وسّع البحث</button></div>}
+  <div class="grid">
+  @for(d of doctors();track d.id){
+    <article class="card">
+      <div class="avatar">{{d.name.slice(3,4)}}</div>
+      <div class="info"><h3>{{d.name}} <span class="ver" title="موثّق">✔</span></h3>
+      <p>{{d.specialty}} · {{d.bio}}</p>
+      <p class="mut">📍 {{d.area}} — {{d.district}} · الانتظار {{d.wait}}</p>
+      <p class="rate">★ {{d.rating}} <small>({{d.reviews}} تقييم)</small> · <b>{{d.fee}} ج</b> كشف</p></div>
+      <div class="actions"><button class="primary" (click)="selected.set(d)">احجز كشف</button>
+      <a class="wa" [href]="'https://wa.me/2'+d.phone" target="_blank" rel="noopener">واتساب</a></div>
+    </article>}
+  </div>
+  @if(booked().length){<h2>حجوزاتي</h2>@for(b of booked();track $index){<div class="report">✅ {{b.name}} — {{b.doctor}} · {{b.slot}} · {{b.area}}</div>}}
+</section>
+}
+
+@if(selected()){
+<div class="modal" (click)="selected.set(null)"><div class="sheet" (click)="$event.stopPropagation()">
+  <h3>حجز عند {{selected()!.name}}</h3><p class="mut">{{selected()!.specialty}} · {{selected()!.area}} — {{selected()!.district}} · {{selected()!.fee}} ج</p>
+  <input placeholder="اسم المريض" [ngModel]="patientName()" (ngModelChange)="patientName.set($event)">
+  <div class="slots">@for(s of selected()!.slots;track s){<button [class.on]="slot()===s" (click)="slot.set(s)">{{s}}</button>}</div>
+  <button class="primary big" (click)="book()">أكّد الحجز</button>
+  <button class="ghost" (click)="selected.set(null)">إلغاء</button>
+</div></div>}
+
+@if(view()==='triage'){
+<section class="wrap"><h2>تعبان من إيه؟ نقولك تروح لمين</h2>
+<div class="alert">⚠️ ده توجيه للتخصص المناسب بس، مش تشخيص، ومش بيغني عن الدكتور. لو عندك وجع صدر، ضيق نفس، نزيف شديد أو فقدان وعي — اتصل بالطوارئ <b>123</b> فورًا.</div>
+<button class="danger" (click)="emergency.set(true);triageResult.set(null)">🚨 عندي عرض طارئ</button>
+@if(emergency()){<div class="alert red">اتصل بـ <b>123</b> دلوقتي أو روح أقرب طوارئ. متستناش حجز كشف.</div>}
+<div class="grid">@for(t of triage;track t.symptom){<button class="sym" (click)="pickTriage(t)">{{t.symptom}}</button>}</div>
+@if(triageResult()){<div class="report"><h3>الأعراض دي غالبًا بتتابع مع دكتور {{triageResult().specialty}}</h3>
+<p>{{triageResult().note}}</p>
+<button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">شوف دكاترة {{triageResult().specialty}} في {{area()}}</button></div>}
+</section>}
+
+@if(view()==='reports'){
+<section class="wrap"><h2>تقاريري وروشتاتي</h2>
+@for(r of reports;track r.title){<article class="report"><small>{{r.date}} · {{r.doctor}}</small><h3>{{r.title}}</h3><p>{{r.body}}</p><p class="rx">💊 {{r.rx}}</p></article>}
+</section>}
+
+@if(view()==='doctor'){
+<section class="wrap"><h2>لوحة الدكتور <small>(عرض)</small></h2>
+<div class="stats"><div><b>١٢</b><span>حجز النهاردة</span></div><div><b>٤.٨ ★</b><span>تقييمي</span></div><div><b>٣</b><span>متابعات مستحقة</span></div></div>
+@for(b of booked();track $index){<div class="report">🗓 {{b.name}} — {{b.slot}}</div>}
+<div class="report">🗓 مريض تجريبي — النهاردة ٦:٠٠ م · كشف باطنة</div>
+<div class="report">📝 اكتب تقرير المتابعة والروشتة بعد الكشف، وهتوصل للمريض في ملفه على طول.</div>
+</section>}
+
+@if(view()==='admin'){
+<section class="wrap"><h2>لوحة الأدمن <small>(عرض)</small></h2>
+<div class="stats"><div><b>٧</b><span>دكتور موثّق</span></div><div><b>١</b><span>طلب توثيق</span></div><div><b>٤</b><span>مناطق</span></div></div>
+<div class="report">طلب توثيق: د. نور الدين — أنف وأذن، بنها. مستني مراجعة كارنيه النقابة قبل الظهور للمرضى.</div>
+</section>}
+
+<footer>Medic © 2026 — إنشاء بواسطة Eng || Mohamed Reda · التوجيه للتخصص مش تشخيص · الطوارئ 123</footer>
+<nav class="bottom">
+  <button [class.on]="view()==='home'" (click)="go('home')">🏠<span>الدكاترة</span></button>
+  <button [class.on]="view()==='triage'" (click)="go('triage')">🩺<span>أروح لمين؟</span></button>
+  <button [class.on]="view()==='reports'" (click)="go('reports')">📋<span>تقاريري</span></button>
+  <button [class.on]="view()==='doctor'" (click)="go('doctor')">👨‍⚕️<span>الدكتور</span></button>
+</nav>
