@@ -241,28 +241,72 @@
 @if(view()==='donate'){
 <section class="wrap donate-wrap">
   <div class="donate-card">
-    <img class="donate-hero-img" src="doctors/donate-heart.svg" alt=""><div class="donate-stats"><div><b>+15K</b><span>{{t('beneficiaries')}}</span></div><div><b>+2M</b><span>{{t('donatedAmt')}}</span></div><div><b>+20K</b><span>{{t('donors')}}</span></div></div><h2>{{t('donationsT')}}</h2><p>{{t('donationsP')}}</p><div class="donate-heart" [class.burst]="heartBurst()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-    <h2>{{t('donateTitle')}}</h2>
-    <p>{{t('donateP')}}</p>
-    <h3>{{t('donateAmount')}}</h3>
-    <div class="amounts">
-      @for(a of [50,100,200,500];track a){<button [class.on]="donateAmount()===a" (click)="donateAmount.set(a)">{{a}} {{t('fee')}}</button>}
+    <img class="donate-hero-img" src="doctors/donate-heart.svg" alt="">
+    <div class="donate-stats"><div><b>+15K</b><span>{{t('beneficiaries')}}</span></div><div><b>+2M</b><span>{{t('donatedAmt')}}</span></div><div><b>+20K</b><span>{{t('donors')}}</span></div></div>
+    <h2>{{t('donateTitle')}}</h2><p>{{t('donateP')}}</p>
+    <div class="donate-heart" [class.burst]="heartBurst()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
+
+    <h3><span class="step-no">1</span>{{t('donateAmount')}}</h3>
+    <div class="amounts">@for(a of [50,100,200,500,1000];track a){<button type="button" [class.on]="donateAmount()===a" (click)="donateAmount.set(a)">{{a}} {{t('fee')}}</button>}</div>
+    <input class="donate-range" type="range" min="10" max="2000" step="10" [ngModel]="donateAmount()" (ngModelChange)="donateAmount.set($event)" aria-label="amount">
+    <input type="number" min="10" [placeholder]="t('donateCustom')" [ngModel]="donateAmount()" (ngModelChange)="donateAmount.set($event)">
+
+    <h3><span class="step-no">2</span>{{t('purpose')}}</h3>
+    <div class="purpose-grid">
+      <button type="button" [class.on]="donatePurpose()==='visit'" (click)="donatePurpose.set('visit')">{{t('purposeVisit')}}</button>
+      <button type="button" [class.on]="donatePurpose()==='platform'" (click)="donatePurpose.set('platform')">{{t('purposePlatform')}}</button>
+      <button type="button" [class.on]="donatePurpose()==='verify'" (click)="donatePurpose.set('verify')">{{t('purposeVerify')}}</button>
     </div>
-    <input class="donate-range" type="range" min="10" max="1000" step="10" [ngModel]="donateAmount()" (ngModelChange)="donateAmount.set($event)"><input type="number" min="1" [placeholder]="t('donateCustom')" [ngModel]="donateAmount()" (ngModelChange)="donateAmount.set($event)">
-    <h3>{{t('donateMethod')}}</h3>
-    <div class="methods">
-      <button [class.on]="donateMethod()==='instapay'" (click)="donateMethod.set('instapay')">InstaPay</button>
-      <button [class.on]="donateMethod()==='paymob'" (click)="donateMethod.set('paymob')">Paymob · {{lang()==='ar'?'كارت / محفظة':'Card / Wallet'}}</button>
+
+    <h3><span class="step-no">3</span>{{t('donateMethod')}}</h3>
+    <div class="pay-methods" role="radiogroup">
+      <button type="button" [class.on]="donateMethod()==='instapay'" (click)="donateMethod.set('instapay')"><b class="pay-logo instapay">InstaPay</b><span>{{t('methodInstapayD')}}</span></button>
+      <button type="button" [class.on]="donateMethod()==='vodafone'" (click)="donateMethod.set('vodafone')"><b class="pay-logo vodafone">Vodafone Cash</b><span>{{t('methodVodafoneD')}}</span></button>
+      <button type="button" [class.on]="donateMethod()==='fawry'" (click)="donateMethod.set('fawry')"><b class="pay-logo fawry">Fawry</b><span>{{t('methodFawryD')}}</span></button>
+      <button type="button" [class.on]="donateMethod()==='card'" (click)="donateMethod.set('card')"><b class="pay-logo paymob">Paymob</b><span>{{t('methodCardD')}}</span></button>
     </div>
-    <button class="primary big donate-btn" (click)="donate()">{{t('donateNow')}} · {{donateAmount()}} {{t('fee')}}</button>
-    <p class="demo">{{t('donateSoon')}}</p>
+    @if(donateMethod()==='instapay'||donateMethod()==='vodafone'){
+    <div class="donate-account"><span>{{t('donateAccount')}} · {{methodLabel(donateMethod())}}</span><b dir="ltr">01124074802</b><button type="button" (click)="copyAccount()">{{t('copyAccount')}}</button><small>{{t('verifyRecipient')}}</small></div>}
+    <p class="pay-step">
+      @if(donateMethod()==='instapay'){{{t('instapayStep')}}}
+      @if(donateMethod()==='vodafone'){{{t('vodafoneStep')}}}
+      @if(donateMethod()==='fawry'){{{t('fawryStep')}}}
+      @if(donateMethod()==='card'){{{t('cardStep')}}}
+    </p>
+
+    <h3><span class="step-no">4</span>{{lang()==='ar'?'بيانات المتبرع':'Donor details'}}</h3>
+    <div class="donor-grid">
+      <input [placeholder]="t('donorName')" [disabled]="donorAnon()" [ngModel]="donorName()" (ngModelChange)="donorName.set($event)">
+      <input inputmode="tel" [placeholder]="donateMethod()==='vodafone'?t('walletNumber'):t('donorPhone')" [ngModel]="donorPhone()" (ngModelChange)="donorPhone.set($event)">
+      <input type="email" [placeholder]="t('donorEmail')" [ngModel]="donorEmail()" (ngModelChange)="donorEmail.set($event)">
+      <label class="anon"><input type="checkbox" [ngModel]="donorAnon()" (ngModelChange)="donorAnon.set($event)">{{t('anon')}}</label>
+    </div>
+
+    <div class="donate-summary">
+      <h3>{{t('summary')}}</h3>
+      <div><span>{{t('donateAmount')}}</span><b>{{donateAmount()}} {{t('fee')}}</b></div>
+      <div><span>{{t('donateMethod')}}</span><b>{{methodLabel(donateMethod())}}</b></div>
+      <div><span>{{t('purpose')}}</span><b>{{purposeLabel(donatePurpose())}}</b></div>
+      <div class="total"><span>{{t('total')}}</span><b>{{donateAmount()}} {{t('fee')}}</b></div>
+      <small>{{t('noFees')}}</small>
+    </div>
+
+    <button class="primary big donate-btn" [disabled]="donateProcessing()" (click)="donate()">{{donateProcessing()?t('processing'):t('donateNow')+' · '+donateAmount()+' '+t('fee')}}</button>
+    <p class="demo secure-note">{{t('secureNote')}}</p>
+
+    @if(lastDonation()){
+    <div class="donate-receipt">
+      <span class="receipt-check">✓</span><h3>{{t('receipt')}}</h3>
+      <div><span>{{t('refNo')}}</span><b dir="ltr">{{lastDonation().ref}}</b></div>
+      <div><span>{{t('total')}}</span><b>{{lastDonation().amount}} {{t('fee')}}</b></div>
+      <div><span>{{t('donateMethod')}}</span><b>{{methodLabel(lastDonation().method)}}</b></div>
+      <div><span>{{t('purpose')}}</span><b>{{purposeLabel(lastDonation().purpose)}}</b></div>
+      @if(lastDonation().name){<div><span>{{t('donorName')}}</span><b>{{lastDonation().name}}</b></div>}
+      <p class="pending">{{t('statusPending')}}</p>
+      <div class="receipt-actions"><button type="button" (click)="copyRef()">{{t('copyRef')}}</button><button type="button" (click)="downloadReceipt()">{{t('downloadReceipt')}}</button><button type="button" (click)="newDonation()">{{t('newDonate')}}</button></div>
+    </div>}
   </div>
-  <div class="report">
-    <h3>{{t('donateWhere')}}</h3>
-    <p>{{t('donateWhere1')}}</p>
-    <p>{{t('donateWhere2')}}</p>
-    <p>{{t('donateWhere3')}}</p>
-  </div>
+  <div class="report"><h3>{{t('donateWhere')}}</h3><p>{{t('donateWhere1')}}</p><p>{{t('donateWhere2')}}</p><p>{{t('donateWhere3')}}</p></div>
 </section>}
 
 @if(view()==='patient'){

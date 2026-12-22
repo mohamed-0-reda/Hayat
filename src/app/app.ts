@@ -77,6 +77,7 @@ const STR: Record<string, { ar: string; en: string }> = {
   donateMethod: { ar: 'طريقة الدفع', en: 'Payment method' },
   donateNow: { ar: 'اتبرع دلوقتي', en: 'Donate now' },
   donateSoon: { ar: 'الدفع الإلكتروني لسه بيتربط — بوابات Paymob وInstaPay هتتفعل قريب، ومفيش أي مبلغ هيتخصم دلوقتي.', en: 'Online payment is still being connected — Paymob and InstaPay will be enabled soon, and nothing will be charged now.' },
+  donorName:{ar:'اسم المتبرع (اختياري)',en:'Donor name (optional)'},donorPhone:{ar:'رقم الموبايل للإيصال',en:'Mobile for receipt'},donorEmail:{ar:'البريد الإلكتروني (اختياري)',en:'Email (optional)'},anon:{ar:'تبرع بدون اسم',en:'Donate anonymously'},purpose:{ar:'التبرع موجه لـ',en:'Donation directed to'},purposeVisit:{ar:'كشوفات حالات غير قادرة',en:'Visits for patients in need'},purposePlatform:{ar:'تشغيل وتطوير المنصة',en:'Running & developing the platform'},purposeVerify:{ar:'توثيق الدكاترة',en:'Doctor verification'},summary:{ar:'ملخص التبرع',en:'Donation summary'},total:{ar:'الإجمالي',en:'Total'},noFees:{ar:'بدون رسوم إضافية من حياة',en:'No extra Hayat fees'},processing:{ar:'بنجهز طلب التبرع…',en:'Preparing your donation…'},receipt:{ar:'إيصال طلب التبرع',en:'Donation request receipt'},refNo:{ar:'رقم المرجع',en:'Reference'},statusPending:{ar:'بانتظار تفعيل بوابة الدفع — لم يتم خصم أي مبلغ',en:'Awaiting payment gateway activation — nothing was charged'},copyRef:{ar:'نسخ الرقم المرجعي',en:'Copy reference'},downloadReceipt:{ar:'تنزيل الإيصال',en:'Download receipt'},newDonate:{ar:'تبرع جديد',en:'New donation'},walletNumber:{ar:'رقم محفظة فودافون كاش',en:'Vodafone Cash wallet number'},methodInstapayD:{ar:'تحويل لحظي من تطبيق البنك أو InstaPay',en:'Instant transfer from your bank app or InstaPay'},methodVodafoneD:{ar:'ادفع من محفظة فودافون كاش برقم موبايلك',en:'Pay from your Vodafone Cash wallet'},methodFawryD:{ar:'خد كود مرجعي وادفع في أي منفذ فوري',en:'Get a reference code and pay at any Fawry outlet'},methodCardD:{ar:'فيزا / ماستركارد / ميزة عبر صفحة دفع آمنة',en:'Visa / Mastercard / Meeza via secure checkout'},instapayStep:{ar:'حوّل من InstaPay على رقم 01124074802، وتأكد من اسم المستلم قبل التأكيد، واحتفظ بلقطة التحويل ورقمه المرجعي.',en:'Transfer via InstaPay to 01124074802, verify the recipient name before confirming, and keep your transfer screenshot/reference.'},vodafoneStep:{ar:'حوّل من فودافون كاش على محفظة 01124074802، وتأكد من اسم المستلم قبل التأكيد — حياة مش هتطلب الرقم السري أبدًا.',en:'Transfer via Vodafone Cash to wallet 01124074802 and verify the recipient name — Hayat will never ask for your PIN.'},fawryStep:{ar:'استخدم الرقم المرجعي في الإيصال للدفع في منفذ فوري خلال 48 ساعة بعد تفعيل الخدمة.',en:'Use the receipt reference at a Fawry outlet within 48 hours once enabled.'},cardStep:{ar:'الدفع بالكارت هيتم في صفحة Paymob الآمنة، وحياة مش هتخزن بيانات الكارت.',en:'Card payment happens on Paymob secure page; Hayat never stores card data.'},needDonorPhone:{ar:'اكتب رقم موبايل صحيح للإيصال أو الدفع بالمحفظة',en:'Enter a valid mobile for receipt / wallet payment'},needAmount:{ar:'الحد الأدنى للتبرع 10 جنيه',en:'Minimum donation is 10 EGP'},copied:{ar:'اتنسخ الرقم المرجعي',en:'Reference copied'},donateAccount:{ar:'حساب التبرع',en:'Donation account'},copyAccount:{ar:'نسخ الرقم',en:'Copy number'},accountCopied:{ar:'اتنسخ رقم حساب التبرع',en:'Donation account number copied'},verifyRecipient:{ar:'تأكد من اسم المستلم قبل ما تأكد التحويل',en:'Verify the recipient name before confirming'},secureNote:{ar:'مفيش خصم حقيقي دلوقتي: بوابات الدفع لسه محتاجة بيانات التاجر الرسمية وربط Paymob/InstaPay وفوري.',en:'No real charge yet: gateways still need official merchant credentials for Paymob/InstaPay/Fawry.'},
   donateThanks: { ar: 'شكرًا لدعمك حياة', en: 'Thank you for supporting Hayat' },
   donateWhere: { ar: 'تبرعك بيروح فين؟', en: 'Where does your donation go?' },
   donateWhere1: { ar: 'تشغيل المنصة واستضافتها', en: 'Running and hosting the platform' },
@@ -141,7 +142,7 @@ export class App implements AfterViewInit {
   toast = signal(''); triageResult = signal<any>(null); emergency = signal(false);
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
-  donateAmount = signal(100); donateMethod = signal('instapay');
+  donateAmount = signal(100); donateMethod = signal('instapay'); donorName=signal(''); donorPhone=signal(''); donorEmail=signal(''); donorAnon=signal(false); donatePurpose=signal('visit'); donateProcessing=signal(false); lastDonation=signal<any>(null); donations=signal<any[]>(JSON.parse(localStorage.getItem('hayat-donations')||'[]'));
   favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
   statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
   triageStep = signal(0); calDay=signal(7); phone=signal(''); reason=signal(''); lastBooking=signal<any>(null); calDays=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; bookedDays=[3,9,15]; scrollPct = signal(0); showIntro = signal(!matchMedia('(prefers-reduced-motion: reduce)').matches); soundOn = signal(false); heartBurst = signal(false); justBooked = signal(false);
@@ -202,7 +203,26 @@ export class App implements AfterViewInit {
   sendOtp(){ if(!/^01\d{9}$/.test(this.authPhone().trim())){this.showToast(this.t('needPhone'));return;} this.otpSent.set(true); this.showToast(this.t('otpCode')); }
   verifyOtp(){ if(!/^\d{4}$/.test(this.otp().trim())){this.showToast(this.t('otpCode'));return;} localStorage.setItem('hayat-user',this.authPhone()); this.go('patient'); }
   cancelBooking(code:string){ this.booked.update(b=>b.filter((x:any)=>x.code!==code)); localStorage.setItem('hayat-bookings',JSON.stringify(this.booked())); this.showToast(this.t('cancelled')); }
-  donate() { this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200); this.showToast(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
+  donate() {
+    const amt=Number(this.donateAmount());
+    if(!amt||amt<10){this.showToast(this.t('needAmount'));return;}
+    if((this.donateMethod()==='vodafone'||this.donateMethod()==='fawry') && !/^01\d{9}$/.test(this.donorPhone().trim())){this.showToast(this.t('needDonorPhone'));return;}
+    if(this.donorPhone().trim() && !/^01\d{9}$/.test(this.donorPhone().trim())){this.showToast(this.t('needDonorPhone'));return;}
+    this.donateProcessing.set(true);
+    setTimeout(()=>{
+      this.donateProcessing.set(false); this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200);
+      const ref='HYT-DON-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
+      const rec={ref,amount:amt,method:this.donateMethod(),purpose:this.donatePurpose(),name:this.donorAnon()?'':this.donorName().trim(),phone:this.donorPhone().trim(),email:this.donorEmail().trim(),date:new Date().toISOString(),status:'pending_gateway'};
+      this.lastDonation.set(rec); this.donations.update(d=>[rec,...d]); localStorage.setItem('hayat-donations',JSON.stringify(this.donations()));
+      this.showToast(this.t('donateThanks'));
+      setTimeout(()=>document.querySelector('.donate-receipt')?.scrollIntoView({behavior:'smooth',block:'center'}),80);
+    },1100);
+  }
+  methodLabel(m:string){return ({instapay:'InstaPay',vodafone:'Vodafone Cash',fawry:'Fawry',card:'Paymob · Card'} as any)[m]||m;}
+  purposeLabel(p:string){return this.t(p==='visit'?'purposeVisit':p==='platform'?'purposePlatform':'purposeVerify');}
+  copyAccount(){navigator.clipboard?.writeText('01124074802'); this.showToast(this.t('accountCopied'));} copyRef(){const r=this.lastDonation()?.ref; if(r){navigator.clipboard?.writeText(r); this.showToast(this.t('copied'));}}
+  downloadReceipt(){const r=this.lastDonation(); if(!r)return; const txt=`Hayat | حياة\n${this.t('receipt')}\n${this.t('refNo')}: ${r.ref}\n${this.t('total')}: ${r.amount} EGP\n${this.t('donateMethod')}: ${this.methodLabel(r.method)}\n${this.t('purpose')}: ${this.purposeLabel(r.purpose)}\n${this.t('statusPending')}\n${new Date(r.date).toLocaleString(this.lang()==='ar'?'ar-EG':'en-GB')}`; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})); a.download=r.ref+'.txt'; a.click(); URL.revokeObjectURL(a.href);}
+  newDonation(){this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
