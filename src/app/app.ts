@@ -139,7 +139,11 @@ export class App implements AfterViewInit {
   area = signal(localStorage.getItem('hayat-area')||'شبرا الخيمة'); widened = signal(false); locating = signal(false);
   specialty = signal('الكل'); query = signal(''); sort = signal('rating');
   selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>(JSON.parse(localStorage.getItem('hayat-bookings')||'[]')); authPhone=signal(''); otp=signal(''); otpSent=signal(false); authMode=signal<'login'|'register'>('login'); authName=signal(''); demoCode=signal(''); otpTimer=signal(0); authError=signal(''); private otpInt:any=null; online=signal(navigator.onLine);
-  toast = signal(''); triageResult = signal<any>(null); emergency = signal(false);
+  // Demo login state: only true after completing the OTP flow; persisted so a refresh keeps the account.
+  loggedIn = signal(!!localStorage.getItem('hayat-user'));
+  userPhone = signal(localStorage.getItem('hayat-user') || '');
+  userName = signal(localStorage.getItem('hayat-user-name') || '');
+  toast = signal(''); railReverse=signal(false); railBoost=signal(false); private railBoostT:any=null; triageResult = signal<any>(null); emergency = signal(false);
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
   donateAmount = signal(100); donateMethod = signal('instapay'); donorName=signal(''); donorPhone=signal(''); donorEmail=signal(''); donorAnon=signal(false); donatePurpose=signal('visit'); donateProcessing=signal(false); lastDonation=signal<any>(null); donations=signal<any[]>(JSON.parse(localStorage.getItem('hayat-donations')||'[]'));
@@ -152,7 +156,7 @@ export class App implements AfterViewInit {
     const ql = q.get('lang'), qt = q.get('theme'), qv = q.get('view');
     if (ql === 'ar' || ql === 'en') this.lang.set(ql);
     if (qt === 'light' || qt === 'dark') this.theme.set(qt);
-    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) this.view.set(qv as any);
+    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate','patient','success','auth'].includes(qv)) this.view.set(qv === 'patient' && !this.loggedIn() ? 'auth' : qv as any);
     this.applyPrefs();
   }
 
@@ -194,7 +198,7 @@ export class App implements AfterViewInit {
       document.getElementById('doctors')?.scrollIntoView({behavior:'smooth'});
     },()=>{ this.locating.set(false); this.showToast(this.t('locateFail')); },{timeout:10000,maximumAge:300000});
   }
-  scrollRail(dir:number){document.getElementById('docRail')?.scrollBy({left:dir*360,behavior:'smooth'});}
+  scrollRail(dir:number){this.railReverse.set(dir>0);this.railBoost.set(true);clearTimeout(this.railBoostT);this.railBoostT=setTimeout(()=>this.railBoost.set(false),1600);}
   pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
     if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; } if(!/^01\d{9}$/.test(this.phone().trim())){this.showToast(this.t('needPhone'));return;}
@@ -207,7 +211,8 @@ export class App implements AfterViewInit {
     if(!/^01\d{9}$/.test(this.authPhone().trim())){this.authError.set(this.t('needPhone'));return;}
     this.demoCode.set(String(Math.floor(1000+Math.random()*9000)));
     this.otp.set(''); this.otpSent.set(true); this.startOtpTimer();
-    this.showToast(this.lang()==='ar'?'اتولّد كود تجريبي — شوفه تحت':'Demo code generated — see it below');
+    // No toast here: the demo code is shown inline in the card, and a floating
+    // banner used to overlap the top of the login card.
   }
   startOtpTimer(){ clearInterval(this.otpInt); this.otpTimer.set(30);
     this.otpInt=setInterval(()=>{ const v=this.otpTimer()-1; this.otpTimer.set(Math.max(0,v)); if(v<=0)clearInterval(this.otpInt); },1000); }
@@ -218,7 +223,8 @@ export class App implements AfterViewInit {
     if(this.otp().trim()!==this.demoCode()){this.authError.set(this.lang()==='ar'?'الكود غلط — جرّب الكود التجريبي الظاهر تحت':'Wrong code — use the demo code shown below');return;}
     clearInterval(this.otpInt);
     localStorage.setItem('hayat-user',this.authPhone());
-    if(this.authMode()==='register')localStorage.setItem('hayat-user-name',this.authName().trim());
+    this.userPhone.set(this.authPhone()); this.loggedIn.set(true);
+    if(this.authMode()==='register'){localStorage.setItem('hayat-user-name',this.authName().trim());this.userName.set(this.authName().trim());}
     this.showToast(this.lang()==='ar'?'أهلًا بيك في حياة':'Welcome to Hayat');
     this.go('patient');
   }
@@ -245,7 +251,11 @@ export class App implements AfterViewInit {
   newDonation(){this.lastDonation.set(null); window.scrollTo({top:0,behavior:'smooth'});}
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
-  go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
+  go(v: any) { if(v==='patient'&&!this.loggedIn()) v='auth'; this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
+  openAccount(){ this.go(this.loggedIn()?'patient':'auth'); }
+  openAuth(mode:'login'|'register'){ this.authMode.set(mode); this.changePhone(); this.go('auth'); }
+  logout(){ localStorage.removeItem('hayat-user'); localStorage.removeItem('hayat-user-name');
+    this.loggedIn.set(false); this.userPhone.set(''); this.userName.set(''); this.changePhone(); this.go('home'); }
   ngAfterViewInit(){ addEventListener('online',()=>this.online.set(true)); addEventListener('offline',()=>this.online.set(false)); this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),3300); }
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;

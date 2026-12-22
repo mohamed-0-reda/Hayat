@@ -1155,3 +1155,47 @@ html[data-theme="dark"] .demo-code b{color:#2EE6A8}
   .auth-side-copy p{display:none}
   .auth-shell .auth-card{padding:26px 20px 30px}
 }
+
+/* ===== 2026-12-22 defect fixes: toast placement, triage result, demo chip ===== */
+/* Toast sits at the bottom (above the mobile bottom nav) and never intercepts
+   taps, so it can no longer cover the top of the login card. */
+.toast{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  width:min(560px,calc(100vw - 32px));pointer-events:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+  .toast{bottom:calc(102px + env(safe-area-inset-bottom,0px));padding:14px 16px}
+}
+/* Honest demo labelling on the account page */
+.demo-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:32px;
+  padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;
+  background:rgba(46,230,168,.14);border:1px solid rgba(0,150,136,.35);color:#00796b}
+html[data-theme="dark"] .demo-chip{color:#2EE6A8}
+/* Triage result: balanced card, image + copy fill the width, no empty side */
+.triage-result{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:center;
+  width:min(880px,100%);margin:24px auto 0;padding:26px;text-align:start}
+.triage-result img{width:190px;height:190px}
+.triage-result-copy{min-width:0;max-width:600px}
+.triage-result-copy .primary{min-height:48px;padding-inline:26px}
+@media(max-width:640px){
+  .triage-result{grid-template-columns:1fr;justify-items:center;text-align:center;
+    padding:22px 18px;gap:16px}
+  .triage-result img{width:min(300px,100%);height:170px}
+  .triage-result-copy{max-width:100%;display:grid;justify-items:center}
+  .triage-result-copy .primary{width:min(420px,100%)}
+}
+
+/* ===== Infinite fancy doctors marquee 2026-12-22 ===== */
+.marquee-viewport{overflow:hidden;direction:ltr;position:relative;padding:18px 0 30px;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;will-change:transform;animation:docMarquee 49s linear infinite}
+.marquee-set{display:flex;gap:20px;padding-inline-end:20px;direction:rtl}
+html[dir="ltr"] .marquee-set{direction:ltr}
+.marquee-viewport.reverse .marquee-track{animation-direction:reverse}
+.marquee-viewport.boost .marquee-track{animation-duration:7s!important}
+.marquee-viewport:hover .marquee-track,.marquee-viewport:focus-within .marquee-track,.marquee-viewport:active .marquee-track{animation-play-state:paused}
+@keyframes docMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-set .lux-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,opacity .45s}
+.marquee-set .lux-card:hover{transform:translateY(-10px) scale(1.025);box-shadow:0 34px 70px rgba(7,51,47,.22);z-index:2}
+@media(max-width:640px){.marquee-set{gap:14px;padding-inline-end:14px}.marquee-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+@media(prefers-reduced-motion:reduce){.marquee-viewport{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.marquee-track{animation:none}.marquee-set .lux-card{transition:none}}
