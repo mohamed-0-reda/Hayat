@@ -183,7 +183,7 @@ export class App implements AfterViewInit {
   pickSpecialty(sp:string){ this.specialty.set(sp); document.getElementById('doctors')?.scrollIntoView({behavior:'smooth',block:'start'}); }
   @HostListener('window:scroll') onScroll(){ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; this.scrollPct.set(max>0?Math.min(100,h.scrollTop/max*100):0); }
   go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
-  ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),2400); }
+  ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); setTimeout(()=>this.showIntro.set(false),3300); }
   toggleIntroSound(){ this.soundOn.update(v=>!v); if(!this.soundOn()) return;
     try{ const ctx=new AudioContext(); const t0=ctx.currentTime;
       [0,.28].forEach((d,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=i?55:65;
