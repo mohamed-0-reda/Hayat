@@ -90,6 +90,16 @@ const STR: Record<string, { ar: string; en: string }> = {
   step2d: { ar: 'التقييم والسعر والانتظار قدامك، واحجز المعاد اللي يناسبك.', en: 'Rating, fee and wait time up front — book the slot that suits you.' },
   step3t: { ar: 'تابع تقاريرك', en: 'Follow your reports' },
   step3d: { ar: 'تقرير الكشف والروشتة ومواعيد المتابعة في ملفك على طول.', en: 'Visit report, prescription and follow-ups in your file, always.' },
+  home:{ar:'الرئيسية',en:'Home'},appointments:{ar:'مواعيدي',en:'Appointments'},messages:{ar:'الرسائل',en:'Messages'},settings:{ar:'الإعدادات',en:'Settings'},logout:{ar:'تسجيل الخروج',en:'Log out'},patient:{ar:'مريض',en:'Patient'},
+  topSearch:{ar:'ابحث عن طبيب، تخصص أو عرض…',en:'Search doctor, specialty or symptom…'},
+  healthSummary:{ar:'ملخص صحتك',en:'Your health summary'},healthGood:{ar:'حالة صحية جيدة',en:'Good health status'},lastCheck:{ar:'آخر فحص',en:'Last check'},daysAgo:{ar:'منذ ٥ أيام',en:'5 days ago'},nextFollow:{ar:'المتابعة القادمة',en:'Next follow-up'},inDays:{ar:'بعد ٣ أيام',en:'in 3 days'},viewDetails:{ar:'عرض التفاصيل',en:'View details'},
+  aiTriage:{ar:'فرز الأعراض الذكي',en:'Smart symptom triage'},aiTriageP:{ar:'اكتب أعراضك وهنوجّهك للتخصص المناسب — توجيه مش تشخيص.',en:'Describe symptoms and we point you to the right specialty — guidance, not diagnosis.'},aiTriageBtn:{ar:'حلّل الأعراض',en:'Analyze symptoms'},newTag:{ar:'جديد',en:'New'},
+  specialtiesTitle:{ar:'أقسام التخصصات الطبية',en:'Medical specialties'},viewAll:{ar:'عرض الكل',en:'View all'},topDoctors:{ar:'أفضل الأطباء في منطقتك',en:'Top doctors in your area'},
+  upcoming:{ar:'مواعيدي القادمة',en:'Upcoming appointments'},noAppt:{ar:'مفيش مواعيد قادمة — احجز كشفك الأول.',en:'No upcoming appointments yet.'},
+  healthTrack:{ar:'متابعة الصحة',en:'Health tracking'},bp:{ar:'ضغط الدم',en:'Blood pressure'},pulse:{ar:'معدل النبض',en:'Pulse'},sugar:{ar:'معدل السكر',en:'Blood sugar'},improve:{ar:'تحسّن',en:'improvement'},
+  donateCardT:{ar:'التبرع من أجل حياة أفضل',en:'Donate for a better life'},donateCardP:{ar:'ساهم في دعم كشوفات الحالات غير القادرة وتطوير المنصة.',en:'Help fund visits for patients who cannot afford them.'},
+  trust1:{ar:'أطباء موثّقون',en:'Verified doctors'},trust2:{ar:'استجابة سريعة',en:'Fast response'},trust3:{ar:'أمان وخصوصية',en:'Safety & privacy'},
+  slogan:{ar:'صحتك في منطقتك، بأيد أمينة',en:'Your health, in your area, in trusted hands'},newsletter:{ar:'اشترك في نشرتنا الصحية',en:'Join our health newsletter'},emailPh:{ar:'أدخل بريدك الإلكتروني',en:'Enter your email'},
   donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
 };
 
