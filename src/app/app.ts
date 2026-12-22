@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, HostListener, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AREAS, DOCTORS, REPORTS, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
 
@@ -107,7 +107,7 @@ const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kh
 const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
 
 @Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
-export class App {
+export class App implements AfterViewInit {
   areas = AREAS; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
   view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate'>('home');
   area = signal('شبرا الخيمة'); widened = signal(false);
@@ -117,6 +117,9 @@ export class App {
   lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
   theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
   donateAmount = signal(100); donateMethod = signal('instapay');
+  favs = signal<Set<number>>(new Set(JSON.parse(localStorage.getItem('hayat-favs')||'[]')));
+  statDoctors = signal(0); statAreas = signal(0); statRating = signal(0);
+  triageStep = signal(0); heartBurst = signal(false); justBooked = signal(false);
 
   constructor() {
     const q = new URLSearchParams(location.search);
@@ -150,12 +153,35 @@ export class App {
     return [...list].sort((a, b) => this.sort() === 'fee' ? a.fee - b.fee : b.rating - a.rating);
   });
   setArea(a: string) { this.area.set(a); this.widened.set(false); }
-  pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); }
+  pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); this.triageStep.set(1); setTimeout(()=>document.querySelector('.report.result')?.scrollIntoView({behavior:'smooth',block:'center'}),80); }
   book() {
-    if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.toast.set(this.t('needName')); return; }
+    if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.showToast(this.t('needName')); return; }
     this.booked.update(b => [{ doctor: this.selected()!.name, slot: this.slot(), name: this.patientName(), area: this.selected()!.area }, ...b]);
-    this.toast.set(this.t('bookedOk')); this.selected.set(null); this.slot.set('');
+    this.showToast(this.t('bookedOk')); this.justBooked.set(true); setTimeout(()=>this.justBooked.set(false),2600); this.selected.set(null); this.slot.set('');
   }
-  donate() { this.toast.set(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
-  go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  donate() { this.heartBurst.set(true); setTimeout(()=>this.heartBurst.set(false),1200); this.showToast(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
+  go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(()=>this.observeReveals(),60); }
+  ngAfterViewInit(){ this.observeReveals(); this.animateCounters(); }
+  observeReveals(){
+    const els=document.querySelectorAll('.reveal:not(.in)');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    els.forEach(el=>io.observe(el));
+  }
+  animateCounters(){
+    const t0=performance.now(), dur=1400;
+    const tick=(t:number)=>{const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      this.statDoctors.set(Math.round(7*e)); this.statAreas.set(Math.round(4*e));
+      this.statRating.set(Math.round(4.8*e*10)/10);
+      if(p<1) requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+  }
+  toggleFav(id:number,ev:Event){ ev.stopPropagation();
+    const next=new Set(this.favs()); next.has(id)?next.delete(id):next.add(id);
+    this.favs.set(next); localStorage.setItem('hayat-favs',JSON.stringify([...next])); }
+  showToast(msg:string){ this.toast.set(msg); setTimeout(()=>{if(this.toast()===msg)this.toast.set('');},4200); }
+  @HostListener('document:keydown',['$event']) onKey(e:KeyboardEvent){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+      this.go('home'); setTimeout(()=>document.querySelector<HTMLInputElement>('.search-box input')?.focus(),80);}
+    if(e.key==='Escape'){ this.selected.set(null); }
+  }
 }
