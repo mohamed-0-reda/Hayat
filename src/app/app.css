@@ -18,7 +18,7 @@ svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
 .top nav button:hover{background:var(--chip);color:var(--ink);transform:translateY(-1px)}
 .top nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(0,160,170,.35)}
 .top nav button.donate-nav{color:var(--pink)}
-.top nav button.donate-nav.on{background:linear-gradient(120deg,#e5487c,#c2185b);color:#fff;box-shadow:0 8px 18px rgba(229,72,124,.35)}
+.top nav button.donate-nav.on{background:linear-gradient(120deg,#009688,#0077B6);color:#fff;box-shadow:0 8px 18px rgba(229,72,124,.35)}
 .prefs{display:flex;gap:6px;flex-shrink:0}
 .pref{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--card);color:var(--deep);
   border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
@@ -174,9 +174,9 @@ html[data-theme="dark"] .wa{color:#3ddc84}
 .donate-wrap{max-width:760px}
 .donate-card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:36px 28px;
   box-shadow:0 24px 52px var(--shadow-lg);text-align:center;position:relative;overflow:hidden}
-.donate-card::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,#e5487c,#009688)}
+.donate-card::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,#009688,#009688)}
 .donate-heart{display:grid;place-items:center;width:78px;height:78px;margin:0 auto;border-radius:26px;
-  background:linear-gradient(135deg,#e5487c,#c2185b);color:#fff;box-shadow:0 18px 36px rgba(229,72,124,.4)}
+  background:linear-gradient(135deg,#009688,#0077B6);color:#fff;box-shadow:0 18px 36px rgba(229,72,124,.4)}
 .donate-heart svg{width:38px;height:38px}
 .donate-card h2{margin:20px 0 8px}
 .donate-card>p{color:var(--muted);line-height:1.9;max-width:520px;margin:0 auto}
@@ -188,7 +188,7 @@ html[data-theme="dark"] .wa{color:#3ddc84}
 .amounts button.on,.methods button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(0,160,170,.35)}
 .donate-card input{width:100%;margin-top:10px;padding:15px 17px;border:1.5px solid var(--line-strong);border-radius:15px;
   font-size:16px;background:var(--input);color:var(--ink)}
-.donate-btn{background:linear-gradient(120deg,#e5487c,#c2185b);box-shadow:0 14px 30px rgba(229,72,124,.4);margin-top:22px}
+.donate-btn{background:linear-gradient(120deg,#009688,#0077B6);box-shadow:0 14px 30px rgba(229,72,124,.4);margin-top:22px}
 
 /* ===== Footer / bottom nav ===== */
 footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;
@@ -296,7 +296,7 @@ footer b{color:var(--ink)}
   .side-nav button.on{background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(0,180,170,.4)}
   .side-donate{margin-top:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;text-align:center}
   .side-donate p{color:#bfe6e2;font-size:14px;line-height:1.8}
-  .side-donate button{background:linear-gradient(120deg,#e5487c,#c2185b);color:#fff;border:0;border-radius:13px;padding:12px 20px;font-weight:600;cursor:pointer;width:100%}
+  .side-donate button{background:linear-gradient(120deg,#009688,#0077B6);color:#fff;border:0;border-radius:13px;padding:12px 20px;font-weight:600;cursor:pointer;width:100%}
   .side-foot{text-align:center;color:#7fb5b0}
   .top nav{display:none}
   .top-search{display:flex;flex:1;align-items:center;gap:9px;background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:0 16px;color:var(--muted);max-width:560px}
@@ -334,9 +334,9 @@ button:active{transform:scale(.96)}
 .step,.dash-card{transition:transform .25s,box-shadow .25s}
 .fav{background:var(--chip);border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex-shrink:0}
 .fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
-.fav:hover{transform:scale(1.15);color:#e5487c}
-.fav.on{color:#e5487c;background:#ffeef4}
-.fav.on svg{fill:#e5487c;stroke:#e5487c;animation:heartPop .45s cubic-bezier(.34,1.8,.64,1)}
+.fav:hover{transform:scale(1.15);color:#009688}
+.fav.on{color:#009688;background:#ffeef4}
+.fav.on svg{fill:#009688;stroke:#009688;animation:heartPop .45s cubic-bezier(.34,1.8,.64,1)}
 @keyframes heartPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
 .clear-q{border:0;background:var(--chip);color:var(--muted);width:28px;height:28px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0}
 .search-box:focus-within{box-shadow:0 0 0 4px rgba(95,242,214,.45),0 12px 26px rgba(0,20,30,.25);transform:scale(1.015)}
@@ -364,7 +364,7 @@ button:active{transform:scale(.96)}
 .donate-heart.burst{animation:heartBurst .9s cubic-bezier(.34,1.8,.64,1)}
 @keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.09)}24%{transform:scale(1)}36%{transform:scale(1.06)}}
 @keyframes heartBurst{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(-5deg)}65%{transform:scale(.94)}100%{transform:scale(1)}}
-.donate-range{accent-color:#e5487c;height:34px;cursor:pointer;padding:0!important;border:0!important;background:transparent!important}
+.donate-range{accent-color:#009688;height:34px;cursor:pointer;padding:0!important;border:0!important;background:transparent!important}
 .amounts button.on{animation:chipPop .35s both}
 .bottom button.on svg,.top nav button.on svg{animation:heartPop .4s both}
 .logo{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
@@ -456,8 +456,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(95,242,214,.4)
 .avatar-stack span,.avatar-stack em{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-style:normal;
   border:2.5px solid rgba(255,255,255,.85);margin-inline-start:-10px;color:#fff}
 .avatar-stack span:nth-child(1){background:linear-gradient(135deg,#009688,#0077b6);margin-inline-start:0}
-.avatar-stack span:nth-child(2){background:linear-gradient(135deg,#e5487c,#9c27b0)}
-.avatar-stack span:nth-child(3){background:linear-gradient(135deg,#f0a81c,#e65100)}
+.avatar-stack span:nth-child(2){background:linear-gradient(135deg,#009688,#9c27b0)}
+.avatar-stack span:nth-child(3){background:linear-gradient(135deg,#F5A623,#0077B6)}
 .avatar-stack span:nth-child(4){background:linear-gradient(135deg,#009688,#009688)}
 .avatar-stack em{background:#fff;color:#07181C;font-size:13px}
 .float-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,253,248,.94);color:#07181C;
@@ -490,8 +490,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(95,242,214,.4)
 .spec-ic2{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;color:#fff;
   font-family:'IBM Plex Sans Arabic',sans-serif;font-size:24px;font-weight:700;box-shadow:0 12px 24px rgba(4,60,76,.22)}
 .hue-0{background:linear-gradient(135deg,#009688,#0077b6)}
-.hue-1{background:linear-gradient(135deg,#e5487c,#9c27b0)}
-.hue-2{background:linear-gradient(135deg,#f0a81c,#e65100)}
+.hue-1{background:linear-gradient(135deg,#009688,#9c27b0)}
+.hue-2{background:linear-gradient(135deg,#F5A623,#0077B6)}
 .hue-3{background:linear-gradient(135deg,#009688,#009688)}
 .hue-4{background:linear-gradient(135deg,#42a5f5,#283593)}
 .hue-5{background:linear-gradient(135deg,#ab47bc,#6a1b9a)}
@@ -518,10 +518,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(95,242,214,.4)
 .success-banner b{font-size:19px}.success-banner p{margin:3px 0 0;color:var(--muted)}
 .donate-banner{margin-top:44px;border-radius:32px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
   color:#fff;background:radial-gradient(600px 300px at 90% 0%,rgba(255,217,138,.35),transparent 60%),
-  linear-gradient(120deg,#8e1450,#e5487c 55%,#00a08a);box-shadow:0 28px 56px rgba(160,30,90,.35)}
+  linear-gradient(120deg,#8e1450,#009688 55%,#00a08a);box-shadow:0 28px 56px rgba(160,30,90,.35)}
 .donate-banner h2{color:#fff}
 .donate-banner p{color:#ffe3ee;line-height:1.9;margin:8px 0 0;max-width:560px}
-.donate-banner-btn{border:0;background:#fff;color:#c2185b;border-radius:999px;padding:16px 32px;
+.donate-banner-btn{border:0;background:#fff;color:#0077B6;border-radius:999px;padding:16px 32px;
   font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 16px 34px rgba(0,0,0,.28);animation:heartBeat 1.9s ease-in-out infinite}
 .donate-banner-btn:hover{transform:translateY(-3px) scale(1.03)}
 .portal-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -631,7 +631,7 @@ h2,h3{font-weight:600!important}
 /* Lucide-style icons: 24 grid, stroke 2, round caps/joins, currentColor */
 svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rate-pill svg,.float-chip svg{fill:var(--gold-rating);stroke:var(--gold-rating)}
-.fav.on svg{fill:#e5487c;stroke:#e5487c}
+.fav.on svg{fill:#009688;stroke:#009688}
 /* Gold is for ratings only */
 .scroll-progress{background:linear-gradient(90deg,#009688,#2EE6A8)}
 /* Whitespace + rounded premium, no clutter */
@@ -673,3 +673,9 @@ img,svg{max-width:100%}
 @keyframes introBadge{from{opacity:0;transform:translateY(-30px) scale(.72)}to{opacity:1;transform:translateY(-52px) scale(1)}}
 @keyframes introLoad{to{width:100%}}
 @media (max-width:560px){.intro-badge{width:132px;height:132px;border-radius:30px}}
+.offline-bar{position:sticky;top:0;z-index:60;background:#b45309;color:#fff;text-align:center;padding:10px 16px;font-weight:600}
+.auth-page{display:grid;place-items:center}.auth-card{width:min(440px,100%);background:var(--card,#fff);border-radius:24px;padding:32px;display:grid;gap:14px;text-align:center;box-shadow:0 24px 60px rgba(7,24,28,.16)}
+.auth-card input{min-height:52px;border-radius:14px;padding:0 16px;font:inherit}
+.faq{margin:28px 0}.faq details{background:var(--card,#fff);border-radius:16px;padding:16px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.danger-ghost{color:#b91c1c}
+@media(max-width:500px){.auth-card{padding:24px 18px}}
