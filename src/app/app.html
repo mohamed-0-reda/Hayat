@@ -69,6 +69,9 @@
       <div class="float-chip fc3"><span class="live-dot"></span>{{t('availToday')}} · {{areaName(area())}}</div>
     </div>
   </div>
+  <div class="trust-strip">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> {{t('trustVerified')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> {{t('trustFast')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('trustReports')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('trustDonate')}}</span>
+  </div>
   <div class="panel lux-panel">
     <div class="areas"><button class="locate-btn" [disabled]="locating()" (click)="locate()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>{{locating()?t('locating'):t('locate')}}</button>@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg>{{areaName(a)}}</button>}</div>
     <p class="locate-privacy">{{t('locatePrivacy')}}</p>
@@ -78,9 +81,6 @@
       <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">{{t('sortRating')}}</option><option value="fee">{{t('sortFee')}}</option></select>
     </div>
     <div class="chips">@for(sp of specialties;track sp){<button [class.on]="specialty()===sp" (click)="specialty.set(sp)">{{specName(sp)}}</button>}</div>
-  </div>
-  <div class="trust-strip">
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> {{t('trustVerified')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> {{t('trustFast')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> {{t('trustReports')}}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> {{t('trustDonate')}}</span>
   </div>
 </section>
 
@@ -203,11 +203,11 @@
 </div></div>}
 
 @if(view()==='triage'){
-<section class="wrap page"><h2>{{t('triageTitle')}}</h2>
+<section class="wrap page triage-page"><h2>{{t('triageTitle')}}</h2>
 <div class="alert">{{t('triageAlert')}}</div>
 <button class="danger" (click)="emergency.set(true);triageResult.set(null)">{{t('emergencyBtn')}}</button>
 @if(emergency()){<div class="alert red">{{t('emergencyMsg')}}</div>}
-<div class="triage-progress"><span [class.on]="triageStep()>=0">١</span><i [class.fill]="triageStep()>=1"></i><span [class.on]="triageStep()>=1">٢</span></div><div class="grid">@for(tr of triage;track tr.symptom){<button class="sym reveal" [class.sel]="triageResult()===tr" (click)="pickTriage(tr)">{{tr.symptom}}</button>}</div>
+<div class="triage-progress"><span [class.on]="triageStep()>=0">١</span><i [class.fill]="triageStep()>=1"></i><span [class.on]="triageStep()>=1">٢</span></div><div class="grid triage-grid">@for(tr of triage;track tr.symptom){<button class="sym" [class.sel]="triageResult()===tr" (click)="pickTriage(tr)">{{tr.symptom}}</button>}</div>
 @if(triageResult()){<div class="report result"><h3>{{t('triageResult1')}} {{specName(triageResult().specialty)}} {{t('triageResult2')}}</h3>
 <p>{{triageResult().note}}</p>
 <button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">{{t('seeDoctors')}} {{specName(triageResult().specialty)}} {{t('seeDoctorsIn')}} {{areaName(area())}}</button></div>}
@@ -328,7 +328,7 @@
 </section>}
 
 @if(view()==='auth'){
-<section class="wrap page auth-page"><div class="auth-card"><img class="logo" src="logo.svg" alt="Hayat" width="64" height="64"><h2>{{t('authT')}}</h2><p class="demo">{{t('slogan2')}}</p>
+<section class="wrap page auth-page"><div class="auth-card"><span class="auth-logo" role="img" aria-label="Hayat"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="authBar" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2EE6A8"/><stop offset=".45" stop-color="#009688"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#07181C"/><rect x="140" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><rect x="300" y="108" width="72" height="296" rx="34" fill="url(#authBar)"/><path d="M96 256h92l34-84 58 168 38-84h98" fill="none" stroke="#2EE6A8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>{{t('authT')}}</h2><p class="demo">{{t('slogan2')}}</p>
 <input [placeholder]="t('phone')" inputmode="tel" autocomplete="tel" [ngModel]="authPhone()" (ngModelChange)="authPhone.set($event)">
 @if(!otpSent()){<button class="primary big" (click)="sendOtp()">{{t('otpSend')}}</button>}@else{
 <input [placeholder]="t('otpCode')" inputmode="numeric" autocomplete="one-time-code" [ngModel]="otp()" (ngModelChange)="otp.set($event)">
