@@ -1,6 +1,6 @@
 // Demo data layer — structured 1:1 with supabase/migrations schema.
 // Swap these arrays for Supabase queries (doctors/appointments/reports tables)
-// when the Medic Supabase project is created. Demo doctors are labelled in UI.
+// when the Hayat Supabase project is created. Demo doctors are labelled in UI.
 export interface Doctor{id:number;name:string;specialty:string;area:string;district:string;fee:number;rating:number;reviews:number;wait:string;phone:string;verified:boolean;slots:string[];bio:string}
 export const AREAS=['شبرا الخيمة','القاهرة','بنها','قليوب'];
 export const SPECIALTIES=['الكل','باطنة','أطفال','أسنان','عظام','جلدية','نساء وتوليد','عيون','أنف وأذن'];

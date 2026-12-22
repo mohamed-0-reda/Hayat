@@ -1,4 +1,4 @@
--- Medic schema + RLS. Apply to a NEW Supabase project (never Mirsad's).
+-- Hayat schema + RLS. Apply to a NEW Supabase project (never Mirsad's).
 create type user_role as enum ('patient','doctor','admin');
 create table profiles(id uuid primary key references auth.users, role user_role not null, full_name text, area text, created_at timestamptz default now());
 create table areas(id serial primary key, governorate text, city text, district text, unique(city,district));

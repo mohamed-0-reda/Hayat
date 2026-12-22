@@ -1,90 +1,122 @@
 <header class="top">
-  <div class="brand"><span class="logo">✚</span><div><b>Medic</b><small>عيادتك في منطقتك</small></div></div>
+  <div class="brand"><img class="logo" src="logo.svg" alt="Hayat حياة" width="42" height="42"><div><b>Hayat · حياة</b><small>{{t('tagline')}}</small></div></div>
   <nav>
-    <button [class.on]="view()==='home'" (click)="go('home')">الدكاترة</button>
-    <button [class.on]="view()==='triage'" (click)="go('triage')">أروح لمين؟</button>
-    <button [class.on]="view()==='reports'" (click)="go('reports')">تقاريري</button>
-    <button [class.on]="view()==='doctor'" (click)="go('doctor')">لوحة الدكتور</button>
-    <button [class.on]="view()==='admin'" (click)="go('admin')">الأدمن</button>
+    <button [class.on]="view()==='home'" (click)="go('home')">{{t('doctors')}}</button>
+    <button [class.on]="view()==='triage'" (click)="go('triage')">{{t('triage')}}</button>
+    <button [class.on]="view()==='reports'" (click)="go('reports')">{{t('reports')}}</button>
+    <button [class.on]="view()==='doctor'" (click)="go('doctor')">{{t('doctorDash')}}</button>
+    <button [class.on]="view()==='admin'" (click)="go('admin')">{{t('admin')}}</button>
+    <button class="donate-nav" [class.on]="view()==='donate'" (click)="go('donate')">❤️ {{t('donate')}}</button>
   </nav>
+  <div class="prefs">
+    <button class="pref" (click)="toggleTheme()" [attr.aria-label]="theme()==='light'?t('dark'):t('light')">{{theme()==='light'?'🌙':'☀️'}}<span>{{theme()==='light'?t('dark'):t('light')}}</span></button>
+    <button class="pref" (click)="toggleLang()" aria-label="Language">{{lang()==='ar'?'EN':'عربي'}}</button>
+  </div>
 </header>
 
 @if(toast()){<div class="toast">{{toast()}}</div>}
 
 @if(view()==='home'){
 <section class="hero">
-  <h1>احجز كشفك عند دكتور<br><span>في منطقتك انت</span></h1>
-  <p>انت في <b>{{area()}}</b>؟ هتشوف دكاترة {{area()}} بس — مش هنبعتك القاهرة وانت تعبان.</p>
-  <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)">📍 {{a}}</button>}</div>
-  <div class="search"><input placeholder="دوّر باسم الدكتور أو التخصص…" [ngModel]="query()" (ngModelChange)="query.set($event)">
-  <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">الأعلى تقييمًا</option><option value="fee">الأقل سعرًا</option></select></div>
-  <div class="chips">@for(s of specialties;track s){<button [class.on]="specialty()===s" (click)="specialty.set(s)">{{s}}</button>}</div>
+  <h1>{{t('hero1')}}<br><span>{{t('hero2')}}</span></h1>
+  <p>{{t('heroP1')}} <b>{{areaName(area())}}</b>{{t('heroP2')}} {{areaName(area())}} {{t('heroP3')}}</p>
+  <div class="areas">@for(a of areas;track a){<button [class.on]="area()===a&&!widened()" (click)="setArea(a)">📍 {{areaName(a)}}</button>}</div>
+  <div class="search"><input [placeholder]="t('searchPh')" [ngModel]="query()" (ngModelChange)="query.set($event)">
+  <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="rating">{{t('sortRating')}}</option><option value="fee">{{t('sortFee')}}</option></select></div>
+  <div class="chips">@for(s of specialties;track s){<button [class.on]="specialty()===s" (click)="specialty.set(s)">{{specName(s)}}</button>}</div>
 </section>
 
 <section class="wrap">
-  <div class="row"><h2>{{widened()?'دكاترة كل المناطق':'دكاترة '+area()}} <small>({{doctors().length}})</small></h2>
-  @if(!widened()){<button class="ghost" (click)="widened.set(true)">وسّع البحث لمناطق قريبة</button>}@else{<button class="ghost" (click)="widened.set(false)">ارجع لمنطقتي بس</button>}</div>
-  <p class="demo">نسخة عرض — الدكاترة دول بيانات تجريبية لحد ما الدكاترة الحقيقيين يتوثقوا بكارنيه النقابة.</p>
-  @if(doctors().length===0){<div class="empty">مفيش دكاترة {{specialty()}} في {{area()}} دلوقتي. <button class="ghost" (click)="widened.set(true)">وسّع البحث</button></div>}
+  <div class="row"><h2>{{widened()?t('allAreas'):t('doctorsIn')+' '+areaName(area())}} <small>({{doctors().length}})</small></h2>
+  @if(!widened()){<button class="ghost" (click)="widened.set(true)">{{t('widen')}}</button>}@else{<button class="ghost" (click)="widened.set(false)">{{t('backArea')}}</button>}</div>
+  <p class="demo">{{t('demo')}}</p>
+  @if(doctors().length===0){<div class="empty">{{t('none1')}} {{specName(specialty())}} {{t('none2')}} {{areaName(area())}} {{t('none3')}} <button class="ghost" (click)="widened.set(true)">{{t('widenShort')}}</button></div>}
   <div class="grid">
   @for(d of doctors();track d.id){
     <article class="card">
       <div class="avatar">{{d.name.slice(3,4)}}</div>
       <div class="info"><h3>{{d.name}} <span class="ver" title="موثّق">✔</span></h3>
-      <p>{{d.specialty}} · {{d.bio}}</p>
-      <p class="mut">📍 {{d.area}} — {{d.district}} · الانتظار {{d.wait}}</p>
-      <p class="rate">★ {{d.rating}} <small>({{d.reviews}} تقييم)</small> · <b>{{d.fee}} ج</b> كشف</p></div>
-      <div class="actions"><button class="primary" (click)="selected.set(d)">احجز كشف</button>
-      <a class="wa" [href]="'https://wa.me/2'+d.phone" target="_blank" rel="noopener">واتساب</a></div>
+      <p>{{specName(d.specialty)}} · {{d.bio}}</p>
+      <p class="mut">📍 {{areaName(d.area)}} — {{d.district}} · {{t('wait')}} {{d.wait}}</p>
+      <p class="rate">★ {{d.rating}} <small>({{d.reviews}} {{t('reviews')}})</small> · <b>{{d.fee}} {{t('fee')}}</b> {{t('visit')}}</p></div>
+      <div class="actions"><button class="primary" (click)="selected.set(d)">{{t('book')}}</button>
+      <a class="wa" [href]="'https://wa.me/2'+d.phone" target="_blank" rel="noopener">{{t('whatsapp')}}</a></div>
     </article>}
   </div>
-  @if(booked().length){<h2>حجوزاتي</h2>@for(b of booked();track $index){<div class="report">✅ {{b.name}} — {{b.doctor}} · {{b.slot}} · {{b.area}}</div>}}
+  @if(booked().length){<h2>{{t('myBookings')}}</h2>@for(b of booked();track $index){<div class="report">✅ {{b.name}} — {{b.doctor}} · {{b.slot}} · {{areaName(b.area)}}</div>}}
 </section>
 }
 
 @if(selected()){
 <div class="modal" (click)="selected.set(null)"><div class="sheet" (click)="$event.stopPropagation()">
-  <h3>حجز عند {{selected()!.name}}</h3><p class="mut">{{selected()!.specialty}} · {{selected()!.area}} — {{selected()!.district}} · {{selected()!.fee}} ج</p>
-  <input placeholder="اسم المريض" [ngModel]="patientName()" (ngModelChange)="patientName.set($event)">
+  <h3>{{t('bookAt')}} {{selected()!.name}}</h3><p class="mut">{{specName(selected()!.specialty)}} · {{areaName(selected()!.area)}} — {{selected()!.district}} · {{selected()!.fee}} {{t('fee')}}</p>
+  <input [placeholder]="t('patientName')" [ngModel]="patientName()" (ngModelChange)="patientName.set($event)">
   <div class="slots">@for(s of selected()!.slots;track s){<button [class.on]="slot()===s" (click)="slot.set(s)">{{s}}</button>}</div>
-  <button class="primary big" (click)="book()">أكّد الحجز</button>
-  <button class="ghost" (click)="selected.set(null)">إلغاء</button>
+  <button class="primary big" (click)="book()">{{t('confirm')}}</button>
+  <button class="ghost" (click)="selected.set(null)">{{t('cancel')}}</button>
 </div></div>}
 
 @if(view()==='triage'){
-<section class="wrap"><h2>تعبان من إيه؟ نقولك تروح لمين</h2>
-<div class="alert">⚠️ ده توجيه للتخصص المناسب بس، مش تشخيص، ومش بيغني عن الدكتور. لو عندك وجع صدر، ضيق نفس، نزيف شديد أو فقدان وعي — اتصل بالطوارئ <b>123</b> فورًا.</div>
-<button class="danger" (click)="emergency.set(true);triageResult.set(null)">🚨 عندي عرض طارئ</button>
-@if(emergency()){<div class="alert red">اتصل بـ <b>123</b> دلوقتي أو روح أقرب طوارئ. متستناش حجز كشف.</div>}
-<div class="grid">@for(t of triage;track t.symptom){<button class="sym" (click)="pickTriage(t)">{{t.symptom}}</button>}</div>
-@if(triageResult()){<div class="report"><h3>الأعراض دي غالبًا بتتابع مع دكتور {{triageResult().specialty}}</h3>
+<section class="wrap"><h2>{{t('triageTitle')}}</h2>
+<div class="alert">{{t('triageAlert')}}</div>
+<button class="danger" (click)="emergency.set(true);triageResult.set(null)">{{t('emergencyBtn')}}</button>
+@if(emergency()){<div class="alert red">{{t('emergencyMsg')}}</div>}
+<div class="grid">@for(tr of triage;track tr.symptom){<button class="sym" (click)="pickTriage(tr)">{{tr.symptom}}</button>}</div>
+@if(triageResult()){<div class="report"><h3>{{t('triageResult1')}} {{specName(triageResult().specialty)}} {{t('triageResult2')}}</h3>
 <p>{{triageResult().note}}</p>
-<button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">شوف دكاترة {{triageResult().specialty}} في {{area()}}</button></div>}
+<button class="primary" (click)="specialty.set(triageResult().specialty);go('home')">{{t('seeDoctors')}} {{specName(triageResult().specialty)}} {{t('seeDoctorsIn')}} {{areaName(area())}}</button></div>}
 </section>}
 
 @if(view()==='reports'){
-<section class="wrap"><h2>تقاريري وروشتاتي</h2>
+<section class="wrap"><h2>{{t('reportsTitle')}}</h2>
 @for(r of reports;track r.title){<article class="report"><small>{{r.date}} · {{r.doctor}}</small><h3>{{r.title}}</h3><p>{{r.body}}</p><p class="rx">💊 {{r.rx}}</p></article>}
 </section>}
 
 @if(view()==='doctor'){
-<section class="wrap"><h2>لوحة الدكتور <small>(عرض)</small></h2>
-<div class="stats"><div><b>١٢</b><span>حجز النهاردة</span></div><div><b>٤.٨ ★</b><span>تقييمي</span></div><div><b>٣</b><span>متابعات مستحقة</span></div></div>
+<section class="wrap"><h2>{{t('doctorTitle')}} <small>{{t('demoTag')}}</small></h2>
+<div class="stats"><div><b>١٢</b><span>{{t('todayBookings')}}</span></div><div><b>٤.٨ ★</b><span>{{t('myRating')}}</span></div><div><b>٣</b><span>{{t('followups')}}</span></div></div>
 @for(b of booked();track $index){<div class="report">🗓 {{b.name}} — {{b.slot}}</div>}
 <div class="report">🗓 مريض تجريبي — النهاردة ٦:٠٠ م · كشف باطنة</div>
 <div class="report">📝 اكتب تقرير المتابعة والروشتة بعد الكشف، وهتوصل للمريض في ملفه على طول.</div>
 </section>}
 
 @if(view()==='admin'){
-<section class="wrap"><h2>لوحة الأدمن <small>(عرض)</small></h2>
-<div class="stats"><div><b>٧</b><span>دكتور موثّق</span></div><div><b>١</b><span>طلب توثيق</span></div><div><b>٤</b><span>مناطق</span></div></div>
+<section class="wrap"><h2>{{t('adminTitle')}} <small>{{t('demoTag')}}</small></h2>
+<div class="stats"><div><b>٧</b><span>{{t('verifiedDoctors')}}</span></div><div><b>١</b><span>{{t('verifyRequests')}}</span></div><div><b>٤</b><span>{{t('areasCount')}}</span></div></div>
 <div class="report">طلب توثيق: د. نور الدين — أنف وأذن، بنها. مستني مراجعة كارنيه النقابة قبل الظهور للمرضى.</div>
 </section>}
 
-<footer>Medic © 2026 — إنشاء بواسطة Eng || Mohamed Reda · التوجيه للتخصص مش تشخيص · الطوارئ 123</footer>
+@if(view()==='donate'){
+<section class="wrap donate-wrap">
+  <div class="donate-card">
+    <div class="donate-heart">❤️</div>
+    <h2>{{t('donateTitle')}}</h2>
+    <p>{{t('donateP')}}</p>
+    <h3>{{t('donateAmount')}}</h3>
+    <div class="amounts">
+      @for(a of [50,100,200,500];track a){<button [class.on]="donateAmount()===a" (click)="donateAmount.set(a)">{{a}} {{t('fee')}}</button>}
+    </div>
+    <input type="number" min="1" [placeholder]="t('donateCustom')" [ngModel]="donateAmount()" (ngModelChange)="donateAmount.set($event)">
+    <h3>{{t('donateMethod')}}</h3>
+    <div class="methods">
+      <button [class.on]="donateMethod()==='instapay'" (click)="donateMethod.set('instapay')">InstaPay</button>
+      <button [class.on]="donateMethod()==='paymob'" (click)="donateMethod.set('paymob')">Paymob · {{lang()==='ar'?'كارت / محفظة':'Card / Wallet'}}</button>
+    </div>
+    <button class="primary big" (click)="donate()">{{t('donateNow')}} · {{donateAmount()}} {{t('fee')}}</button>
+    <p class="demo">{{t('donateSoon')}}</p>
+  </div>
+  <div class="report">
+    <h3>{{t('donateWhere')}}</h3>
+    <p>🖥️ {{t('donateWhere1')}}</p>
+    <p>✔ {{t('donateWhere2')}}</p>
+    <p>🩺 {{t('donateWhere3')}}</p>
+  </div>
+</section>}
+
+<footer>Hayat · حياة © 2026 — {{t('footer')}}</footer>
 <nav class="bottom">
-  <button [class.on]="view()==='home'" (click)="go('home')">🏠<span>الدكاترة</span></button>
-  <button [class.on]="view()==='triage'" (click)="go('triage')">🩺<span>أروح لمين؟</span></button>
-  <button [class.on]="view()==='reports'" (click)="go('reports')">📋<span>تقاريري</span></button>
-  <button [class.on]="view()==='doctor'" (click)="go('doctor')">👨‍⚕️<span>الدكتور</span></button>
+  <button [class.on]="view()==='home'" (click)="go('home')">🏠<span>{{t('doctors')}}</span></button>
+  <button [class.on]="view()==='triage'" (click)="go('triage')">🩺<span>{{t('triage')}}</span></button>
+  <button [class.on]="view()==='reports'" (click)="go('reports')">📋<span>{{t('reports')}}</span></button>
+  <button [class.on]="view()==='donate'" (click)="go('donate')">❤️<span>{{t('donate')}}</span></button>
 </nav>

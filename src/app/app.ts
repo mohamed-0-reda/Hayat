@@ -2,25 +2,136 @@ import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AREAS, DOCTORS, REPORTS, SPECIALTIES, TRIAGE, Doctor } from './core/medic-data';
 
-@Component({selector:'app-root',imports:[FormsModule],templateUrl:'./app.html',styleUrl:'./app.css'})
-export class App{
-  areas=AREAS; specialties=SPECIALTIES; triage=TRIAGE; reports=REPORTS;
-  view=signal<'home'|'triage'|'reports'|'doctor'|'admin'>('home');
-  area=signal('شبرا الخيمة'); widened=signal(false);
-  specialty=signal('الكل'); query=signal(''); sort=signal('rating');
-  selected=signal<Doctor|null>(null); slot=signal(''); patientName=signal(''); booked=signal<any[]>([]);
-  toast=signal(''); triageResult=signal<any>(null); emergency=signal(false);
-  doctors=computed(()=>{
-    let list=DOCTORS.filter(d=>d.verified);
-    if(!this.widened()) list=list.filter(d=>d.area===this.area());
-    if(this.specialty()!=='الكل') list=list.filter(d=>d.specialty===this.specialty());
-    if(this.query()) list=list.filter(d=>d.name.includes(this.query())||d.specialty.includes(this.query()));
-    return [...list].sort((a,b)=>this.sort()==='fee'?a.fee-b.fee:b.rating-a.rating);
+type Lang = 'ar' | 'en';
+type Theme = 'light' | 'dark';
+
+const STR: Record<string, { ar: string; en: string }> = {
+  tagline: { ar: 'عيادتك في منطقتك', en: 'Your clinic in your area' },
+  doctors: { ar: 'الدكاترة', en: 'Doctors' },
+  triage: { ar: 'أروح لمين؟', en: 'Who do I see?' },
+  reports: { ar: 'تقاريري', en: 'My reports' },
+  doctorDash: { ar: 'لوحة الدكتور', en: 'Doctor dashboard' },
+  admin: { ar: 'الأدمن', en: 'Admin' },
+  donate: { ar: 'اتبرع', en: 'Donate' },
+  hero1: { ar: 'احجز كشفك عند دكتور', en: 'Book your visit with a doctor' },
+  hero2: { ar: 'في منطقتك انت', en: 'in your own area' },
+  heroP1: { ar: 'انت في', en: 'You are in' },
+  heroP2: { ar: '؟ هتشوف دكاترة', en: '? You will only see doctors in' },
+  heroP3: { ar: 'بس — مش هنبعتك القاهرة وانت تعبان.', en: '— we will not send you across the city while you are unwell.' },
+  searchPh: { ar: 'دوّر باسم الدكتور أو التخصص…', en: 'Search by doctor name or specialty…' },
+  sortRating: { ar: 'الأعلى تقييمًا', en: 'Highest rated' },
+  sortFee: { ar: 'الأقل سعرًا', en: 'Lowest fee' },
+  allAreas: { ar: 'دكاترة كل المناطق', en: 'Doctors in all areas' },
+  doctorsIn: { ar: 'دكاترة', en: 'Doctors in' },
+  widen: { ar: 'وسّع البحث لمناطق قريبة', en: 'Widen search to nearby areas' },
+  backArea: { ar: 'ارجع لمنطقتي بس', en: 'Back to my area only' },
+  demo: { ar: 'نسخة عرض — الدكاترة دول بيانات تجريبية لحد ما الدكاترة الحقيقيين يتوثقوا بكارنيه النقابة.', en: 'Demo version — these doctors are sample data until real doctors are verified with their syndicate card.' },
+  none1: { ar: 'مفيش دكاترة', en: 'No' },
+  none2: { ar: 'في', en: 'doctors in' },
+  none3: { ar: 'دلوقتي.', en: 'right now.' },
+  widenShort: { ar: 'وسّع البحث', en: 'Widen search' },
+  wait: { ar: 'الانتظار', en: 'Wait' },
+  reviews: { ar: 'تقييم', en: 'reviews' },
+  fee: { ar: 'ج', en: 'EGP' },
+  visit: { ar: 'كشف', en: 'visit' },
+  book: { ar: 'احجز كشف', en: 'Book a visit' },
+  whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
+  myBookings: { ar: 'حجوزاتي', en: 'My bookings' },
+  bookAt: { ar: 'حجز عند', en: 'Book with' },
+  patientName: { ar: 'اسم المريض', en: 'Patient name' },
+  confirm: { ar: 'أكّد الحجز', en: 'Confirm booking' },
+  cancel: { ar: 'إلغاء', en: 'Cancel' },
+  needName: { ar: 'اكتب اسمك واختار معاد الأول', en: 'Enter your name and pick a time first' },
+  bookedOk: { ar: 'اتحجز معادك بنجاح ✅ هنبعتلك تأكيد واتساب', en: 'Booked successfully ✅ We will send a WhatsApp confirmation' },
+  triageTitle: { ar: 'تعبان من إيه؟ نقولك تروح لمين', en: 'What hurts? We will point you to the right doctor' },
+  triageAlert: { ar: '⚠️ ده توجيه للتخصص المناسب بس، مش تشخيص، ومش بيغني عن الدكتور. لو عندك وجع صدر، ضيق نفس، نزيف شديد أو فقدان وعي — اتصل بالطوارئ 123 فورًا.', en: '⚠️ This only points you to the right specialty — it is not a diagnosis and does not replace a doctor. Chest pain, breathing trouble, heavy bleeding or fainting: call emergency 123 now.' },
+  emergencyBtn: { ar: '🚨 عندي عرض طارئ', en: '🚨 I have an emergency symptom' },
+  emergencyMsg: { ar: 'اتصل بـ 123 دلوقتي أو روح أقرب طوارئ. متستناش حجز كشف.', en: 'Call 123 now or go to the nearest emergency room. Do not wait for a booking.' },
+  triageResult1: { ar: 'الأعراض دي غالبًا بتتابع مع دكتور', en: 'These symptoms are usually followed by a' },
+  triageResult2: { ar: '', en: 'doctor' },
+  seeDoctors: { ar: 'شوف دكاترة', en: 'See' },
+  seeDoctorsIn: { ar: 'في', en: 'doctors in' },
+  reportsTitle: { ar: 'تقاريري وروشتاتي', en: 'My reports & prescriptions' },
+  doctorTitle: { ar: 'لوحة الدكتور', en: 'Doctor dashboard' },
+  adminTitle: { ar: 'لوحة الأدمن', en: 'Admin dashboard' },
+  demoTag: { ar: '(عرض)', en: '(demo)' },
+  todayBookings: { ar: 'حجز النهاردة', en: 'bookings today' },
+  myRating: { ar: 'تقييمي', en: 'my rating' },
+  followups: { ar: 'متابعات مستحقة', en: 'follow-ups due' },
+  verifiedDoctors: { ar: 'دكتور موثّق', en: 'verified doctors' },
+  verifyRequests: { ar: 'طلب توثيق', en: 'verification requests' },
+  areasCount: { ar: 'مناطق', en: 'areas' },
+  footer: { ar: 'إنشاء بواسطة Eng || Mohamed Reda · التوجيه للتخصص مش تشخيص · الطوارئ 123', en: 'Built by Eng || Mohamed Reda · Specialty guidance is not a diagnosis · Emergency 123' },
+  doctorShort: { ar: 'الدكتور', en: 'Doctor' },
+  dark: { ar: 'ليلي', en: 'Dark' },
+  light: { ar: 'نهاري', en: 'Light' },
+  donateTitle: { ar: 'اتبرع لدعم حياة ❤️', en: 'Donate to support Hayat ❤️' },
+  donateP: { ar: 'تبرعك بيساعدنا نوصل مرضى أكتر بدكاترة موثّقين في مناطقهم، ونطوّر المنصة ونخليها مجانية للمرضى.', en: 'Your donation helps us connect more patients with verified doctors in their own areas, and keeps the platform free for patients.' },
+  donateAmount: { ar: 'اختار مبلغ التبرع (جنيه)', en: 'Choose a donation amount (EGP)' },
+  donateCustom: { ar: 'مبلغ تاني', en: 'Other amount' },
+  donateMethod: { ar: 'طريقة الدفع', en: 'Payment method' },
+  donateNow: { ar: 'اتبرع دلوقتي', en: 'Donate now' },
+  donateSoon: { ar: 'الدفع الإلكتروني لسه بيتربط — بوابات Paymob وInstaPay هتتفعل قريب، ومفيش أي مبلغ هيتخصم دلوقتي.', en: 'Online payment is still being connected — Paymob and InstaPay will be enabled soon, and nothing will be charged now.' },
+  donateThanks: { ar: 'شكرًا لدعمك حياة ❤️', en: 'Thank you for supporting Hayat ❤️' },
+  donateWhere: { ar: 'تبرعك بيروح فين؟', en: 'Where does your donation go?' },
+  donateWhere1: { ar: 'تشغيل المنصة واستضافتها', en: 'Running and hosting the platform' },
+  donateWhere2: { ar: 'توثيق الدكاترة ومراجعة كارنيهاتهم', en: 'Verifying doctors and reviewing their cards' },
+  donateWhere3: { ar: 'دعم كشوفات للحالات غير القادرة', en: 'Supporting visits for patients who cannot afford them' },
+};
+
+const AREA_EN: Record<string, string> = { 'شبرا الخيمة': 'Shubra El Kheima', 'القاهرة': 'Cairo', 'بنها': 'Benha', 'قليوب': 'Qalyub' };
+const SPEC_EN: Record<string, string> = { 'الكل': 'All', 'باطنة': 'Internal medicine', 'أطفال': 'Pediatrics', 'أسنان': 'Dentistry', 'عظام': 'Orthopedics', 'جلدية': 'Dermatology', 'نساء وتوليد': 'OB/GYN', 'عيون': 'Ophthalmology', 'أنف وأذن': 'ENT' };
+
+@Component({ selector: 'app-root', imports: [FormsModule], templateUrl: './app.html', styleUrl: './app.css' })
+export class App {
+  areas = AREAS; specialties = SPECIALTIES; triage = TRIAGE; reports = REPORTS;
+  view = signal<'home' | 'triage' | 'reports' | 'doctor' | 'admin' | 'donate'>('home');
+  area = signal('شبرا الخيمة'); widened = signal(false);
+  specialty = signal('الكل'); query = signal(''); sort = signal('rating');
+  selected = signal<Doctor | null>(null); slot = signal(''); patientName = signal(''); booked = signal<any[]>([]);
+  toast = signal(''); triageResult = signal<any>(null); emergency = signal(false);
+  lang = signal<Lang>((localStorage.getItem('hayat-lang') as Lang) || 'ar');
+  theme = signal<Theme>((localStorage.getItem('hayat-theme') as Theme) || 'light');
+  donateAmount = signal(100); donateMethod = signal('instapay');
+
+  constructor() {
+    const q = new URLSearchParams(location.search);
+    const ql = q.get('lang'), qt = q.get('theme'), qv = q.get('view');
+    if (ql === 'ar' || ql === 'en') this.lang.set(ql);
+    if (qt === 'light' || qt === 'dark') this.theme.set(qt);
+    if (qv && ['home', 'triage', 'reports', 'doctor', 'admin', 'donate'].includes(qv)) this.view.set(qv as any);
+    this.applyPrefs();
+  }
+
+  t(key: string) { return STR[key]?.[this.lang()] ?? key; }
+  areaName(a: string) { return this.lang() === 'en' ? (AREA_EN[a] ?? a) : a; }
+  specName(s: string) { return this.lang() === 'en' ? (SPEC_EN[s] ?? s) : s; }
+
+  applyPrefs() {
+    const l = this.lang(), th = this.theme();
+    document.documentElement.lang = l === 'ar' ? 'ar-EG' : 'en';
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dataset['theme'] = th;
+    localStorage.setItem('hayat-lang', l);
+    localStorage.setItem('hayat-theme', th);
+  }
+  toggleLang() { this.lang.set(this.lang() === 'ar' ? 'en' : 'ar'); this.applyPrefs(); }
+  toggleTheme() { this.theme.set(this.theme() === 'light' ? 'dark' : 'light'); this.applyPrefs(); }
+
+  doctors = computed(() => {
+    let list = DOCTORS.filter(d => d.verified);
+    if (!this.widened()) list = list.filter(d => d.area === this.area());
+    if (this.specialty() !== 'الكل') list = list.filter(d => d.specialty === this.specialty());
+    if (this.query()) list = list.filter(d => d.name.includes(this.query()) || d.specialty.includes(this.query()));
+    return [...list].sort((a, b) => this.sort() === 'fee' ? a.fee - b.fee : b.rating - a.rating);
   });
-  setArea(a:string){this.area.set(a);this.widened.set(false);}
-  pickTriage(t:any){this.emergency.set(false);this.triageResult.set(t);}
-  book(){ if(!this.selected()||!this.slot()||!this.patientName().trim()){this.toast.set('اكتب اسمك واختار معاد الأول');return;}
-    this.booked.update(b=>[{doctor:this.selected()!.name,slot:this.slot(),name:this.patientName(),area:this.selected()!.area},...b]);
-    this.toast.set('اتحجز معادك بنجاح ✅ هنبعتلك تأكيد واتساب'); this.selected.set(null); this.slot.set(''); }
-  go(v:any){this.view.set(v);window.scrollTo({top:0,behavior:'smooth'});}
+  setArea(a: string) { this.area.set(a); this.widened.set(false); }
+  pickTriage(t: any) { this.emergency.set(false); this.triageResult.set(t); }
+  book() {
+    if (!this.selected() || !this.slot() || !this.patientName().trim()) { this.toast.set(this.t('needName')); return; }
+    this.booked.update(b => [{ doctor: this.selected()!.name, slot: this.slot(), name: this.patientName(), area: this.selected()!.area }, ...b]);
+    this.toast.set(this.t('bookedOk')); this.selected.set(null); this.slot.set('');
+  }
+  donate() { this.toast.set(this.t('donateSoon') + ' ' + this.t('donateThanks')); }
+  go(v: any) { this.view.set(v); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }
