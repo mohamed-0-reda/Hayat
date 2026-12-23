@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Hayat حياة — دكتورك في منطقتك في كل وقت">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07181C"/><stop offset=".55" stop-color="#0D2A30"/><stop offset="1" stop-color="#0077B6"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2EE6A8"/><stop offset="1" stop-color="#009688"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="1060" cy="40" r="190" fill="#2EE6A8" opacity=".12"/>
+  <circle cx="90" cy="340" r="150" fill="#0077B6" opacity=".25"/>
+  <path d="M0 252 H330 L380 252 420 176 478 316 522 252 H1200" fill="none" stroke="url(#pulse)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <text x="600" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" fill="#FFFFFF">Hayat <tspan fill="#2EE6A8">حياة</tspan></text>
+  <text x="600" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="600" fill="#D8FFF3">دكتورك في منطقتك.. في كل وقت</text>
+  <text x="600" y="326" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#BFE9E2">حياة.. اطمئنانك يبدأ من هنا</text>
+</svg>
